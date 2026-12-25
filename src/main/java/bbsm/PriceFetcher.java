@@ -6,6 +6,10 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 import org.slf4j.Logger;
@@ -17,10 +21,12 @@ final class PriceFetcher {
 	private static final long BAZAAR_EVERY = 60_000;
 	private static final long RETRY_AFTER = 60_000;
 	private static final long GUIDE_EVERY = 5 * 60_000;
+	private static final long USUAL_EVERY = 60 * 60_000;
 
 	private final Prices prices;
 	private HttpClient client;
 	private long nextBazaar, nextItems, nextGuide;
+	private final Map<String, Long> nextUsual = new HashMap<>();
 	private volatile boolean failed;
 
 	PriceFetcher(Prices prices) {
@@ -29,7 +35,6 @@ final class PriceFetcher {
 
 	/** Call this often while prices are wanted. */
 	void update(long now) {
-		if (client == null) client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
 		if (now >= nextBazaar) {
 			nextBazaar = now + BAZAAR_EVERY;
 			get("https://api.hypixel.net/v2/skyblock/bazaar", prices::readBazaar);
@@ -50,12 +55,21 @@ final class PriceFetcher {
 		get("https://sky.coflnet.com/api/tasks", prices::readMethods);
 	}
 
+	/** Call this often while the usual price of this item is wanted. */
+	void updateUsual(String id, long now) {
+		if (now < nextUsual.getOrDefault(id, 0L)) return;
+		nextUsual.put(id, now + (prices.usual(id) == null ? RETRY_AFTER : USUAL_EVERY));
+		Instant end = Instant.ofEpochMilli(now).truncatedTo(ChronoUnit.HOURS);
+		get("https://sky.coflnet.com/api/bazaar/" + id + "/history?start=" + end.minus(7, ChronoUnit.DAYS) + "&end=" + end, json -> prices.readUsual(id, json));
+	}
+
 	/** Whether the last try went wrong. Older prices stay in use. */
 	boolean failed() {
 		return failed;
 	}
 
 	private void get(String url, Consumer<String> reader) {
+		if (client == null) client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
 		HttpRequest request = HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(30)).build();
 		CompletableFuture<HttpResponse<String>> answer = client.sendAsync(request, HttpResponse.BodyHandlers.ofString());
 		answer.thenAccept(response -> {

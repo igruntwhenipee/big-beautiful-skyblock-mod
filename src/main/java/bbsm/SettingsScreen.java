@@ -101,6 +101,8 @@ final class SettingsScreen extends Screen {
 		search.setMaxLength(24);
 		search.setValue(before);
 		search.setResponder(text -> {
+			// Typing leads back to the list of shards.
+			if (inShards() && !text.isBlank() && guideView.isPageOpen()) guideView.open(null);
 			scroll = shownScroll = 0;
 			layOut();
 		});
@@ -110,7 +112,12 @@ final class SettingsScreen extends Screen {
 	}
 
 	private boolean searching() {
-		return !search.getValue().isBlank();
+		return !search.getValue().isBlank() && !inShards();
+	}
+
+	/** There the search looks for shards, not settings. */
+	private boolean inShards() {
+		return categories.get(category).name().equals(Config.SHARDS);
 	}
 
 	private boolean guideOpen() {
@@ -120,7 +127,7 @@ final class SettingsScreen extends Screen {
 	private void layOut() {
 		cards.clear();
 		if (guideOpen()) {
-			listHeight = guideView.layOut(categories.get(category).name(), listRight() - listLeft());
+			listHeight = guideView.layOut(categories.get(category).name(), listRight() - listLeft(), search.getValue());
 			scrollTo(scroll);
 			// If the page got shorter, don't show what is below its end.
 			shownScroll = Math.min(shownScroll, furthest());
@@ -668,6 +675,11 @@ final class SettingsScreen extends Screen {
 	/** The middle of a method's row on the open page. */
 	int[] guideMethod(String name) {
 		return inGuide(guideView.method(name));
+	}
+
+	/** The middle of the last thing on the page, like the last step of a fusion. */
+	int[] guideStep() {
+		return inGuide(guideView.last());
 	}
 
 	/** The middle of one of the two buttons above the mining guide's list. */

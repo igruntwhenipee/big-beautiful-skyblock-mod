@@ -1,3 +1,11 @@
+## 1.14.0
+
+- New tab: **Shard Fusion**. Click any attribute shard and it says if you should buy it or fuse it, and what that saves
+- It draws the crafting tree and lists every step. Click a step to check it off
+- Prices are live and count every offer you would use up, so the total is what you really pay
+- It warns you when a price is much higher than in the last week
+- It knows your attribute levels once you opened the Attribute Menu, so it only counts what you still need
+- In this tab the search on top finds shards, by name or by what they do
 ## 1.13.0
 
 - New: **Tree Route**. On Galatea a guide line leads you around one fixed round of fig, mangrove or helix trees

@@ -59,7 +59,7 @@ final class GuideView {
 	private static final int LARGE_MARGIN = 8, LARGE_FOOTER = 14;
 	private static final long JUST_NOW = 60_000, LIVE = 15 * 60_000;
 
-	private interface Drawing {
+	interface Drawing {
 		void draw(GuiGraphicsExtractor graphics, int x, int y, boolean hovered);
 	}
 
@@ -82,6 +82,7 @@ final class GuideView {
 	private final GuidePictures pictures = new GuidePictures();
 	/** Called when another page or list is opened. */
 	private final Runnable turned;
+	final ShardView shards;
 	private static final String FROM_GAME = """
 			## Where this comes from
 
@@ -123,6 +124,7 @@ final class GuideView {
 		this.money = money;
 		this.settings = settings;
 		this.turned = turned;
+		shards = new ShardView(money, gear, turned);
 		content = mining.content();
 		// Then they are ready when the player gets to their tab.
 		mining.update(now());
@@ -143,6 +145,7 @@ final class GuideView {
 		pictures.tidy();
 		folder().update(now());
 		money.updateGuidePrices();
+		if (tab.equals(Config.SHARDS)) shards.update();
 		if (tab.equals(Config.NEXT)) {
 			skyCrypt.update(settings.skyCryptKey, Minecraft.getInstance().getUser().getProfileId(), System.currentTimeMillis());
 		}
@@ -166,19 +169,26 @@ final class GuideView {
 	}
 
 	boolean isPageOpen() {
-		return page() != null;
+		return page() != null || tab.equals(Config.SHARDS) && shards.open() != null;
 	}
 
 	/** @param name null for the list */
 	void open(String name) {
+		if (tab.equals(Config.SHARDS)) {
+			shards.open(null);
+			return;
+		}
 		open.put(tab, name);
 		turned.run();
 	}
 
 	// ---- Layout ----
 
-	/** @return how tall it all is */
-	int layOut(String tab, int width) {
+	/**
+	 * @param find what to look for among the shards
+	 * @return how tall it all is
+	 */
+	int layOut(String tab, int width, String find) {
 		this.tab = tab;
 		this.width = width;
 		content = folder().content();
@@ -188,7 +198,8 @@ final class GuideView {
 		Page page = page();
 		// A page needs a little room below its name.
 		height = page == null && !tab.equals(Config.NEXT) && !tab.equals(Config.LOG) ? 0 : 4;
-		if (tab.equals(Config.UPDATES)) layOutPage(GuideText.read(updates()));
+		if (tab.equals(Config.SHARDS)) shards.layOut(this, width, find);
+		else if (tab.equals(Config.UPDATES)) layOutPage(GuideText.read(updates()));
 		else if (tab.equals(Config.NEXT)) layOutNext();
 		else if (tab.equals(Config.LOG)) layOutPage(GuideText.read(money.earnings.shafts.page(settings.npcPrices, settings.money)));
 		else if (page == null) layOutList();
@@ -206,6 +217,20 @@ final class GuideView {
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);
 		}
+	}
+
+	/** Puts something next to what is already at this height. {@link #space} goes on below it. */
+	void put(int x, int pieceWidth, int pieceHeight, Runnable click, Drawing drawing) {
+		pieces.add(new Piece(x, height, pieceWidth, pieceHeight, drawing, click));
+	}
+
+	void space(int space) {
+		height += space;
+	}
+
+	/** Written like a note. */
+	void text(String note) {
+		layOutPage(GuideText.read(note));
 	}
 
 	private void add(int space, int pieceHeight, Runnable click, Drawing drawing) {
@@ -563,10 +588,10 @@ final class GuideView {
 	/** The line above an open page. The mouse is measured from the line's top left. */
 	void drawHeading(GuiGraphicsExtractor graphics, int x, int y, int mouseX, int mouseY) {
 		Page page = page();
-		String when = when(page, note);
+		String name = page == null ? shards.open().name() : page.name(), when = page == null ? "" : when(page, note);
 		Look.text(graphics, BACK, x, y, isBack(mouseX, mouseY) ? Look.first() : Look.SOFT, true);
 		int nameX = x + Look.width(BACK, true) + 10, whenX = x + width - Look.width(when, false);
-		Look.text(graphics, Look.cut(page.name(), true, whenX - 8 - nameX), nameX, y, Look.TEXT, true);
+		Look.text(graphics, Look.cut(name, true, whenX - 8 - nameX), nameX, y, Look.TEXT, true);
 		Look.text(graphics, when, whenX, y, Look.SOFT, false);
 	}
 
@@ -632,6 +657,10 @@ final class GuideView {
 	int[] entry(String name) {
 		if (!entries.containsKey(name)) throw new IllegalArgumentException(name + " is not in " + entries.keySet());
 		return middle(entries.get(name));
+	}
+
+	int[] last() {
+		return middle(pieces.getLast());
 	}
 
 	int[] profile(boolean ironman) {

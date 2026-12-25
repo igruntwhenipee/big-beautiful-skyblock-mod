@@ -86,6 +86,11 @@ final class MoneyTracker {
 		fetcher.updateGuide(System.currentTimeMillis());
 	}
 
+	/** Call this often while the usual price of this item is wanted. */
+	void updateUsual(String id) {
+		fetcher.updateUsual(id, System.currentTimeMillis());
+	}
+
 	void onChat(Component message) {
 		long now = System.currentTimeMillis();
 		String text = message.getString();

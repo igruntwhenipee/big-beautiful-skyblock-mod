@@ -14,7 +14,7 @@ import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
 final class Config {
 	/** The categories without settings. {@link GuideView} shows them. */
 	static final String GUIDE = "Mining Guide", TREES = "HOTM Trees", NEXT = "Next Upgrade", LOG = "Mineshaft Log",
-			FORAGING = "Foraging Guide", TREE_ROUTE = "Tree Route", UPDATES = "Updates";
+			FORAGING = "Foraging Guide", TREE_ROUTE = "Tree Route", SHARDS = "Shard Fusion", UPDATES = "Updates";
 	/** The fold-out on the left, and the tabs in it. They follow each other in {@link #of}. */
 	static final String MINING = "Mining Utils";
 	static final List<String> MINING_TABS = List.of(GUIDE, TREES, NEXT, LOG, "Lines", "Tunnels", "Mineshafts", "Dwarven", "Ability", "Money");
@@ -36,6 +36,7 @@ final class Config {
 			new Tip("Money", "Your coins per hour, counted from what you really get. Type /widgets and turn on Stats to see your speed and Fortune, too."),
 			new Tip(FORAGING, "The same kind of guide for foraging: from The Park to max setup, with live prices."),
 			new Tip(TREE_ROUTE, "On Galatea the line leads you around one fixed round of trees and marks the best log to cut next."),
+			new Tip(SHARDS, "Click the attribute shard you want. It says if you should buy or fuse it, and shows every step. The search on top finds shards here."),
 			new Tip("Look", "Pick a theme, or drag the panels to where you want them. That is all, have fun!"));
 
 	/** @param icon an item of the game, by its texture's name */
@@ -241,6 +242,7 @@ final class Config {
 						new Slider("Sweep", "Only used until your tab list or the chat shows the stat.", "", 0, 3000, 50,
 								() -> now.sweep, value -> now.sweep = value, normal.sweep),
 						new Color("Tree color", "", () -> now.treeColor, value -> now.treeColor = value, normal.treeColor))),
+				new Category(SHARDS, "amethyst_shard", "Click a shard to see the cheapest way to get it.", List.of()),
 				new Category("Look", "painting", "The style of the whole mod.", List.of(
 						new Choice("Theme", "Two colors for the whole mod.",
 								Stream.concat(Look.THEMES.stream().map(Look.Theme::name), Stream.of("My own")).toList(),

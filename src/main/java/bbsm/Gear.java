@@ -218,6 +218,14 @@ final class Gear {
 		changed();
 	}
 
+	/** The level of an attribute. 0 if the player does not have it, -1 if their menu was never open. */
+	int attribute(String name) {
+		List<Thing> things = all(ATTRIBUTES);
+		if (things.isEmpty()) return -1;
+		return things.stream().map(thing -> ATTRIBUTE.matcher(thing.name())).filter(found -> found.matches() && found.group(1).equals(name))
+				.mapToInt(found -> Math.max(0, Profile.NUMERALS.indexOf(found.group(2).toLowerCase(Locale.ROOT)))).findFirst().orElse(0);
+	}
+
 	/** Null as long as the HOTM level is not known. */
 	Profile profile(boolean ironman) {
 		int hotm = hotm();

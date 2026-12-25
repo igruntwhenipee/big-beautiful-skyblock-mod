@@ -13,6 +13,10 @@ tree-scenery.txt
 How the parts of a tree are told apart was learned from
   https://github.com/DebugSticq/foraging-planner (MIT)
 
+shards.txt, fusions.txt (converted on 2026-12-25)
+  https://github.com/Campionnn/SkyShards
+  Copyright (c) 2026 Campion
+
 tree-spots.txt (LGPL-3.0, so it is not in the public code or downloads)
   https://github.com/sme6en/Skyblock21, by sme6en
 

@@ -1,6 +1,7 @@
 package bbsm;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -9,6 +10,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
 
 /** What items sell for, at the Bazaar and to an NPC. For the mining guide also at auctions, and what each way of mining earns. */
@@ -19,6 +21,9 @@ public final class Prices {
 	private static final double LEAST_HOURS = 20;
 
 	private record Bazaar(double sell, double buy) {}
+
+	/** The middle price of the last week for one piece: bought at once, and with a buy order. */
+	record Usual(double buy, double order) {}
 
 	/** A way to make money, as SkyCofl describes it. The names are the ones in its answer. */
 	record Method(String name, String category, String where, double coinsPerHour, double communityTrackedHours, int contributors,
@@ -33,23 +38,58 @@ public final class Prices {
 		}
 	}
 
+	private static final String SHARD = "SHARD_";
+
 	private volatile Map<String, Bazaar> bazaar = Map.of();
+	/** Only for shards: how many are offered at which price, the cheapest first. */
+	private volatile Map<String, double[][]> offers = Map.of();
+	private final Map<String, Usual> usual = new ConcurrentHashMap<>();
 	private volatile Map<String, Double> npc = Map.of();
 	private volatile Map<String, String> idByName = Map.of();
 	private volatile Map<String, Double> auctions = Map.of();
 	private volatile List<Method> methods = List.of();
 	/** When each of them was read last. */
-	private volatile long bazaarTime, auctionTime, methodTime;
+	private volatile long bazaarTime, auctionTime, methodTime, usualTime;
 
 	/** Reads Hypixel's answer to /v2/skyblock/bazaar. */
 	public void readBazaar(String json) {
 		Map<String, Bazaar> read = new HashMap<>();
+		Map<String, double[][]> shards = new HashMap<>();
 		for (Map.Entry<String, JsonElement> product : successful(json).getAsJsonObject("products").entrySet()) {
 			JsonObject status = product.getValue().getAsJsonObject().getAsJsonObject("quick_status");
 			read.put(product.getKey(), new Bazaar(status.get("sellPrice").getAsDouble(), status.get("buyPrice").getAsDouble()));
+			JsonArray sold = product.getValue().getAsJsonObject().getAsJsonArray("buy_summary");
+			if (sold != null && product.getKey().startsWith(SHARD)) {
+				shards.put(product.getKey(), sold.asList().stream().map(JsonElement::getAsJsonObject)
+						.map(offer -> new double[] {offer.get("amount").getAsDouble(), offer.get("pricePerUnit").getAsDouble()}).toArray(double[][]::new));
+			}
 		}
+		offers = shards;
 		bazaar = read;
 		bazaarTime = System.currentTimeMillis();
+	}
+
+	/** Reads SkyCofl's answer to /api/bazaar/{id}/history. */
+	void readUsual(String id, String json) {
+		List<JsonObject> times = JsonParser.parseString(json).getAsJsonArray().asList().stream().map(JsonElement::getAsJsonObject).toList();
+		double buy = middle(times, "buy"), order = middle(times, "sell");
+		if (buy <= 0 || order <= 0) return;
+		usual.put(id, new Usual(buy, order));
+		usualTime = System.currentTimeMillis();
+	}
+
+	private static double middle(List<JsonObject> times, String price) {
+		double[] sorted = times.stream().filter(time -> time.has(price)).mapToDouble(time -> time.get(price).getAsDouble()).filter(each -> each > 0).sorted().toArray();
+		return sorted.length == 0 ? 0 : sorted[sorted.length / 2];
+	}
+
+	/** Null if unknown. */
+	Usual usual(String id) {
+		return usual.get(id);
+	}
+
+	double[][] offers(String id) {
+		return offers.getOrDefault(id, new double[0][]);
 	}
 
 	/** Reads the list of lb.tricked.pro: the cheapest auction of every item. */
@@ -155,7 +195,7 @@ public final class Prices {
 
 	/** Another number whenever something new was read. */
 	long version() {
-		return bazaarTime + auctionTime + methodTime;
+		return bazaarTime + auctionTime + methodTime + usualTime;
 	}
 
 	private double single(String id, boolean toNpc) {

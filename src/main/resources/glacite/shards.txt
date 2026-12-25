@@ -1,0 +1,325 @@
+C1|Grove|common|0|2|SHARD_GROVE|Global|Nature Elemental|Grants 2-20 Health.
+C2|Mist|common|0|2|SHARD_MIST|Global|Fog Elemental|Grants 1-10 Intelligence.
+C3|Flash|common|0|2|SHARD_FLASH|Global|Light Elemental|Grants 1-10 Strength.
+C4|Phanpyre|common|0|5|SHARD_PHANPYRE|Foraging|Nocturnal Animal|Grants 1-10 Sweep during the night.
+C5|Cod|common|0|5|SHARD_COD|Fishing|Cheapstake|Gain 1-10% more Coins from fishing treasures.
+C6|Howling Spirit|common|0|5|SHARD_HOWLING_SPIRIT|Combat|Animal Resistance|Grants 4-40 Defense against Animal mobs.
+C7|Phanflare|common|0|5|SHARD_PHANFLARE|Foraging|Moonglade Mastery|Grants 10-100 Fig Fortune and 10-100 Mangrove Fortune.
+C8|Dumpster Diver|common|0|5|SHARD_DUMPSTER_DIVER|Combat|Aquatic Resistance|Grants 4-40 Defense against Aquatic mobs.
+C9|Lapis Zombie|common|0|5|SHARD_LAPIS_ZOMBIE|Enchanting|Experience|Grants 10-100% more experience orbs from killing mobs.
+C10|Hideonleaf|common|0|5|SHARD_HIDEONLEAF|Mining|Mossy Box|Grants 5-50 Block Fortune.
+C11|Verdant|common|0|5|SHARD_VERDANT|Fishing|Forest Fishing|Grants 3-30 Fishing Speed while on Foraging Islands.
+C12|Chill|common|0|5|SHARD_CHILL|Combat|Skeletal Ruler|Increase damage to Skeletal mobs by 3-30%.
+C13|Fly|common|0|5|SHARD_FLY|Farming|Fortunate Farmer|Grants 2.5-25 Farming Fortune.
+C14|Bogged|common|0|5|SHARD_SEA_ARCHER|Fishing|Creature Fisher|Grants 0.5-5 Sea Creature Chance.
+C15|Voracious Spider|common|0|5|SHARD_VORACIOUS_SPIDER|Combat|Arthropod Resistance|Grants 4-40 Defense against Arthropod mobs.
+C16|Hideongift|common|0|5|SHARD_HIDEONGIFT|Global|Happy Box|Grants a 2-20% chance to obtain an extra Winter Gift when finding one.
+C17|Birries|common|0|5|SHARD_BIRRIES|Foraging|Yummy|Grants a 10-100% chance to drop double Berries and Sea Lumies.
+C18|Tank Zombie|common|0|5|SHARD_TANK_ZOMBIE|Combat|Undead Resistance|Grants 4-40 Defense against Undead mobs.
+C19|Crow|common|0|5|SHARD_CROW|Foraging|Fig Sharpening|Grants 5-50 Sweep towards Fig Trees. Buffed by Echo of Sharpening attribute.
+C20|Tadgang|common|0|2|SHARD_TADGANG|Hunting|Unity is Strength|Grants 0.02-0.2 Sweep for each unique Common Attribute you own.
+C21|Zealot|common|0|5|SHARD_ZEALOT|Combat|Ender Resistance|Grants 4-40 Defense against Ender mobs.
+C22|Rabbit Mafioso|common|0|5|SHARD_RABBIT_MAFIOSO|Global|Hitman Cooldown|The cooldown of the Rabbit Hitman is reduced by 2.5-25%.
+C23|Coralot|common|0|2|SHARD_CORALOT|Fishing|Bucket Lover|You have a 5-50% chance to gain extra Chums.
+C24|Harpy|common|0|5|SHARD_HARPY|Hunting|Tree Lurker|Increases the odds of finding monsters from Tree Gifts by 5-50%.
+C25|Mudworm|common|0|5|SHARD_MUDWORM|Farming|Visitor Speed|Garden Visitors arrive 1-10% faster.
+C26|Lotusfish|common|0|5|SHARD_LOTUS_FISH|Fishing|Lotus Trophy|Grants 1-10 Trophy Chance while in the Lotus Atoll.
+C27|Golden Ghoul|common|0|5|SHARD_GOLDEN_GHOUL|Global|Midas Touch|Grants 1-10 Coins per kill.
+C28|Locust|common|0|5|SHARD_LOCUST|Farming|Crop Speed|Grants 1-10 Crop Growth while in The Garden.
+C29|Azure|common|0|5|SHARD_AZURE|Combat|Forest Strength|Grants 5-50 Strength while on Foraging Islands.
+C30|Bezal|common|0|5|SHARD_BEZAL|Combat|Blazing Resistance|Grants 4-40 Defense against Infernal mobs.
+C31|Stag Beetle|common|0|5|SHARD_STAG_BEETLE|Combat|Woodland Resistance|Grants 4-40 Defense against Woodland mobs.
+C32|Inkling|common|0|5|SHARD_NIGHT_SQUID|Fishing|Fisherman|Has a 1-10% chance not to consume any bait.
+C33|Yog|common|0|5|SHARD_YOG|Global|Yog Membrane|Grants 1-10 Heat Resistance.
+C34|Boreal Owl|common|0|5|SHARD_BOREAL_OWL|Taming|Owl Friend|Your pets gain 2-20% more Pet EXP from Fann.
+C35|Newt|common|1|2|SHARD_NEWT|Hunting|Decent Karma|Grants 2-20 Hunting Fortune towards COMMON Attributes.
+C36|Miner Zombie|common|0|5|SHARD_MINER_ZOMBIE|Mining|Rotten Pickaxe|Grants 3-30 Mining Speed.
+C37|Flitter|common|0|5|SHARD_FLITTER|Mining|Fortunate Miner|Grants 2.5-25 Mining Fortune.
+C38|Tepid|common|0|5|SHARD_TEPID|Fishing|Lake Fishing|Grants 3-30 Fishing Speed while on Fishing Islands.
+C39|Cretan Bull|common|0|5|SHARD_CRETAN_BULL|Combat|Mythological Resistance|Grants 4-40 Defense against Mythological mobs.
+C40|Ant|common|0|5|SHARD_ANT|Hunting|Queen Tracker|Grants 0.5-5 Tracking towards Queen Ants.
+C41|Cavernfish|common|0|5|SHARD_CAVERNFISH|Fishing|Cave Fishing|Grants 3-30 Fishing Speed while on Mining Islands.
+C42|Strongarm|common|0|5|SHARD_STRONGARM|Combat|Frozen Resistance|Grants 4-40 Defense against Frozen mobs.
+C43|Hideonsun|common|0|5|SHARD_HIDEONSUN|Mining|Gold Box|Grants 5-50 Ore Fortune.
+C44|Haggard|common|0|5|SHARD_HAGGARD|Combat|Skeletal Resistance|Grants 4-40 Defense against Skeletal mobs.
+C45|Honeyhog|common|0|5|SHARD_HONEYHOG|Foraging|Honey Speed|Trees lathered with Honeycomb attract mobs 1-10% faster.
+C46|Shyworm|common|0|5|SHARD_SHYWORM|Global|Subterranean Resistance|Grants 4-40 Defense against Subterranean mobs.
+C47|Brineling|common|0|5|SHARD_BRINELING|Combat|Arcane Resistance|Grants 4-40 Defense against Arcane mobs.
+C48|Chocobun|common|0|5|SHARD_CHOCOBUN|Global|Rabbit Youth|Rabbit Bro, Cousin, and Sis can have 1-10 extra levels.
+C49|Foxtrot|common|0|5|SHARD_FOXTROT|Global|Foraging Speed|Grants 3-30 Speed while on Foraging Islands.
+C52|Firefox|common|0|5|SHARD_FIREFOX|Foraging|Torrhus Mastery|Grants 10-100 Helix Fortune.
+C55|Groundhog|common|0|5|SHARD_GROUNDHOG|Foraging|Diurnal Animal|Grants 1-10 Sweep during the day.
+C56|Timil|common|0|5|SHARD_TIMIL|Fishing|Torrhus Diver|Grants 0.5-5 Pressure Resistance while on Torrhus Canyon.
+C58|Blue Jay|common|0|5|SHARD_BLUE_JAY|Combat|Airborne Resistance|Grants 4-40 Defense against Airborne mobs.
+C61|Bunbun|common|0|5|SHARD_BUNBUN|Global|Chocolate Speed|Increases your Chocolate Factory speed by 0.25-2.5%.
+C64|Honeybuzz|common|0|5|SHARD_HONEYBUZZ|Foraging|Honey Haul|Honeyhives have a 2.5-25% chance to contain double the Honeycomb.
+C67|Pollendart|common|0|5|SHARD_POLLENDART|Foraging|Honey Luck|Trees lathered with Honeycomb have a 5-50% chance to attract a second mob.
+U1|Bramble|uncommon|0|2|SHARD_BRAMBLE|Global|Wood Elemental|Grants 2-20 Health.
+U2|Tide|uncommon|0|2|SHARD_TIDE|Global|Water Elemental|Grants 1-10 Intelligence.
+U3|Quake|uncommon|0|2|SHARD_QUAKE|Global|Stone Elemental|Grants 1-10 Strength.
+U4|Sparrow|uncommon|0|5|SHARD_SPARROW|Foraging|Fig Collector|Grants 1-10 Fig Fortune for every digit in your Fig Log collection. (Max 10M collection)
+U5|Goldfin|uncommon|0|5|SHARD_GOLDFIN|Fishing|Gold Bait|The cooldown of Golden Fish is reduced by 30-300s.
+U6|Troglobyte|uncommon|0|5|SHARD_TROGLOBYTE|Mining|Mountain Climber|Commissions grant 1-10% more HOTM Exp.
+U7|Hideoncave|uncommon|0|5|SHARD_HIDEONCAVE|Mining|Bigger Box|Grants a 5-50% chance to find an extra item in Treasure Chests and the Crystal Nucleus.
+U8|Salamander|uncommon|1|2|SHARD_SALAMANDER|Hunting|Good Karma|Grants 2-20 Hunting Fortune towards UNCOMMON Attributes.
+U9|Cuboa|uncommon|1|2|SHARD_CUBOA|Hunting|Echo of Boxes|Your "Box" Attributes are 2-20% stronger.
+U10|Field Mouse|uncommon|0|5|SHARD_PEST|Farming|Pest Luck|Grants 0.5-5 Overbloom on Pests.
+U11|Mossybit|uncommon|0|2|SHARD_MOSSYBIT|Hunting|Forest Trap|Forest Shards get caught by Traps 1-10% faster.
+U12|Rain Slime|uncommon|0|5|SHARD_RAIN_SLIME|Combat|Mana Steal|Regain 0.5-5 Mana every time you hit a monster. Cooldown: 0.5s
+U14|Wetwing|uncommon|0|5|SHARD_WETWING|Combat|Humanoid Ruler|Grants 3-30% more Damage against Humanoid mobs.
+U15|Seer|uncommon|0|5|SHARD_SEER|Combat|Dragon Shortbow Improvement|Your Dragon Shortbow gains 2-20% more Damage while in The End.
+U16|Heron|uncommon|0|5|SHARD_HERON|Foraging|Mangrove Sharpening|Grants 10-100 Sweep towards Mangrove Trees. Buffed by Echo of Sharpening attribute.
+U17|Sea Witch|uncommon|0|5|SHARD_SEA_WITCH|Alchemy|Witch's Fortune|Increases your chance of dropping Ingredients during the Year of the Witch by 1-10%.
+U18|Obsidian Defender|uncommon|0|5|SHARD_OBSIDIAN_DEFENDER|Global|Speed|Grants 1-10 Speed.
+U19|Cricket|uncommon|0|5|SHARD_CRICKET|Farming|Pest Fortune|Grants 5-50 Farming Fortune on Pests.
+U20|Salmon|uncommon|0|5|SHARD_SALMON|Fishing|Lost and Found|Grants a 0.1-1% chance to find a Wet Book when fishing a Treasure.
+U21|Viper|uncommon|1|2|SHARD_VIPER|Hunting|Hunter's Fang|Your Hunting Axes gain 1-10% more stats from the weapon they hold.
+U22|Praying Mantis|uncommon|0|5|SHARD_PRAYING_MANTIS|Combat|Pest Ruler|Grants 3-30% more Damage against Pest mobs.
+U23|Lotum|uncommon|0|2|SHARD_LOTUM|Fishing|Lily Tracker|Grants 1-10 Tracking on Exploding Lily Pads.
+U24|Zombie Soldier|uncommon|0|5|SHARD_ZOMBIE_SOLDIER|Combat|Undead Ruler|Grants 3-30% more Damage against Undead mobs.
+U25|Bambuleaf|uncommon|0|5|SHARD_BAMBULEAF|Foraging|Strong Arms|Your Axe gains 3-30 Sweep on throws.
+U26|Treasure Hoarder|uncommon|0|5|SHARD_TREASURE_HOARDER|Mining|Dwarven Training|Gain 1-10% more Heart of the Mountain Exp.
+U27|Sycophant|uncommon|0|5|SHARD_SYCOPHANT|Combat|Life Recovery|Heals for 0.1-1% of your max health each time you kill a mob. Cooldown: 0.5s
+U28|Seagull|uncommon|0|5|SHARD_SEAGULL|Foraging|Mangrove Collector|Grants 1-10 Mangrove Fortune for every digit in your Mangrove Log collection. (Max 10M collection)
+U29|Ent|uncommon|0|5|SHARD_ENT|Combat|Woodland Ruler|Grants 3-30% more Damage against Woodland mobs.
+U30|Soul of the Alpha|uncommon|0|5|SHARD_SOUL_OF_THE_ALPHA|Combat|Combo|Deal 0.1-1% more Damage per Grandma Wolf pet combo. (Max 50 combo)
+U31|Mochibear|uncommon|0|5|SHARD_MOCHIBEAR|Foraging|Strong Legs|Your Axe gains 3-30 Sweep on melee.
+U32|Magma Slug|uncommon|0|5|SHARD_MAGMA_SLUG|Fishing|Infection|Increases the chance of catching corrupted Sea Creatures by 0.2-2%.
+U33|Flaming Spider|uncommon|0|5|SHARD_FLAMING_SPIDER|Combat|Arthropod Ruler|Grants 3-30% more Damage against Arthropod mobs.
+U34|Kiwi|uncommon|0|5|SHARD_KIWI|Taming|Kat's Favorite|Kat takes 1-10% less time to upgrade a Pet.
+U36|Zealot Bruiser|uncommon|0|5|SHARD_BRUISER|Combat|Ender Ruler|Grants 3-30% more Damage against Ender mobs.
+U38|Stridersurfer|uncommon|0|5|SHARD_STRIDER_SURFER|Combat|Magmatic Ruler|Grants 3-30% more Damage against Magmatic mobs.
+U39|Rana|uncommon|0|2|SHARD_RANA|Taming|Battle Frog|Your Frog Pet gains 3-30 Strength.
+U40|Earthworm|uncommon|0|5|SHARD_TERMITE|Farming|Infiltration|Grants 3-30 Farming Fortune if your Garden Plot currently has a Pest in it.
+U41|Flipflopper|uncommon|0|5|SHARD_FLIP_FLOPPER|Fishing|Golden Frog|Trophy Frogs are 0.5-5% more likely to be GOLD.
+U42|Polaris|uncommon|0|5|SHARD_POLARIS|Combat|Frozen Ruler|Grants 3-30% more Damage against Frozen mobs.
+U43|Treefrog|uncommon|0|2|SHARD_TREEFROG|Foraging|Foraging Frog|Your Frog Pet gains 1-10 Foraging Fortune.
+U44|Bayou Sludge|uncommon|0|5|SHARD_BAYOU_SLUDGE|Farming|Compost Speed|Your Composter works 1-10% faster.
+U45|Areita|uncommon|0|5|SHARD_AREITA|Taming|Battle Arachnid|Your Spider Pet and Tarantula Pet gain 2-20 Crit Damage.
+U46|Bluebird|uncommon|0|5|SHARD_BLUEBIRD|Combat|Airborne Ruler|Grants 3-30% more Damage against Airborne mobs.
+U47|Osedax|uncommon|0|5|SHARD_OSEDAX|Fishing|Flexible Fisher|Increases your chance of catching Flexbones by 2.5-25% while in the Tomb Floodway.
+U48|Duplico|uncommon|0|5|SHARD_DUPLICO|Combat|Arcane Ruler|Grants 3-30% more Damage against Arcane mobs.
+U49|Litterbug|uncommon|0|5|SHARD_LITTERBUG|Fishing|Buckle Fisher|Junk catches are 1-10% more likely to be GREAT.
+U50|Water Snake|uncommon|1|2|SHARD_WATER_SNAKE|Fishing|Titanoboa Tracker|Grants 0.5-5 Tracking towards Titanoboa.
+U51|Gazer|uncommon|0|5|SHARD_GAZER|Combat|Zealot Tracker|Grants 0.5-5 Tracking towards Special Zealots.
+U52|Honeybug|uncommon|0|5|SHARD_HONEYBUG|Farming|Visitor Honey|Garden Visitors have a 0.25-2.5% chance to bring Honey Jar.
+U53|Shuddersquid|uncommon|0|5|SHARD_SHUDDERSQUID|Fishing|Yeti Tracker|Grants 0.5-5 Tracking towards Yeti.
+U55|Solsnatcher|uncommon|0|5|SHARD_SOLSNATCHER|Combat|Soul Snatcher|Mobs are 1-10% more likely to drop their soul when killed.
+U56|Sepialot|uncommon|0|2|SHARD_SEPIALOT|Fishing|Bucket Greed|Your Chums give 10-100% extra Coins when deposited into any bucket.
+U57|Honey Badger|uncommon|0|5|SHARD_HONEY_BADGER|Hunting|Honey Serendipity|Grants a 0.5-5% chance to instantly attract a mob when lathering a Tree with Honeycomb.
+U58|Driftling|uncommon|0|5|SHARD_DRIFTLING|Combat|Subterranean Ruler|Grants 3-30% more Damage against Subterranean mobs.
+U59|Tewtil|uncommon|1|2|SHARD_TEWTIL|Fishing|Lily Puncher|Punching Exploding Lily Pads applies 5-50% more force.
+U60|Minos Hunter|uncommon|0|5|SHARD_MINOS_HUNTER|Combat|Mythological Ruler|Grants 3-30% more Damage against Mythological mobs.
+U61|Woodchucker|uncommon|0|5|SHARD_WOODCHUCKER|Global|Builder Discount|Reduces the cost of items in the Builder's Shop by 1-10%.
+U62|Solar|uncommon|0|5|SHARD_SOLAR|Foraging|Starlyn Training|Gain 0.5-5% more points in Starlyn Contests.
+U63|Parched|uncommon|0|5|SHARD_PARCHED|Farming|Visitor Compost|Garden Visitors have a 0.25-2.5% chance to bring Compost.
+U64|Bloodbat|uncommon|0|5|SHARD_BLOODBAT|Global|Bartender Discount|Reduces the cost of items in the Bartender's Shop by 1-10%.
+U65|Dustybit|uncommon|0|5|SHARD_DUSTYBIT|Hunting|Combat Trap|Combat Shards get caught by Traps 1-10% faster.
+U67|Woodlouse|uncommon|0|5|SHARD_WOODLOUSE|Farming|Visitor Cheese|Garden Visitors have a 0.25-2.5% chance to bring Tasty Cheese.
+U68|Ember|uncommon|0|5|SHARD_EMBER|Foraging|Galatea Training|Gain 1-10% more Heart of the Forest Exp.
+U69|Cheeky Tiki|uncommon|0|5|SHARD_CHEEKY_TIKI|Fishing|Bayou Treasure|Grants 0.1-1 Treasure Chance while in the Backwater Bayou.
+U70|Red Panda|uncommon|0|5|SHARD_RED_PANDA|Farming|Visitor Plant|Garden Visitors have a 0.25-2.5% chance to bring Plant Matter.
+U71|Sprawl|uncommon|0|5|SHARD_SPRAWL|Combat|Animal Ruler|Grants 3-30% more Damage against Animal mobs.
+U72|Sneaky Tiki|uncommon|0|5|SHARD_SNEAKY_TIKI|Fishing|Tiki Tracker|Grants 0.5-5 Tracking towards Wiki Tiki.
+U73|Packrat|uncommon|0|5|SHARD_PACKRAT_SKULL|Mining|Fiesta Fortune|Grants 5-50 Gemstone Fortune while Mayor Cole's Mining Fiesta perk is active.
+U75|Shrieky Tiki|uncommon|0|5|SHARD_SHRIEKY_TIKI|Combat|Construct Ruler|Grants 3-30% more Damage against Construct mobs.
+U76|Woodpecker|uncommon|0|5|SHARD_WOODPECKER|Foraging|Helix Timber|Grants 0.1-1 Timber on Helix Trees.
+U78|Honeymite|uncommon|0|5|SHARD_HONEYMITE|Mining|Mite Spawner|Grants a 2.5-25% chance to spawn an additional Nest Endermite when mining Ender Nodes.
+U79|Queen Ant|uncommon|0|5|SHARD_QUEEN_ANT|Combat|Elusive Ruler|Grants 3-30% more Damage against Elusive mobs.
+U82|Hawk|uncommon|0|5|SHARD_HAWK|Foraging|Helix Collector|Grants 1-10 Helix Fortune for every digit in your Helix Log collection. (Max 10M collection)
+U85|June Bug|uncommon|0|5|SHARD_JUNE_BUG|Global|Ticket Discount|Upgrading Safari Tickets at the Safari Manager costs 1-10% less Forest Essence.
+U88|Dung Beetle|uncommon|0|5|SHARD_DUNG_BEETLE|Farming|Visitor Dung|Garden Visitors have a 0.25-2.5% chance to bring Dung.
+U91|Rat|uncommon|0|5|SHARD_RAT|Farming|Sprayonator Serendipity|Grants a 1-10% chance for Pests to drop an extra Sprayonator Material.
+U94|Keeled Slug|uncommon|0|5|SHARD_KEELED_SLUG|Farming|Bonus Pest Chance|Grants 1-10 Bonus Pest Chance.
+U97|Mite|uncommon|0|5|SHARD_MITE|Global|Filter Upgrade|Increases the effects of your Atmospheric Filter by 2-20%.
+U100|Moth|uncommon|0|5|SHARD_MOTH|Farming|Pest Cooldown|Reduces the spawn cooldown of Pests by 0.5-5s.
+U103|Mosquito|uncommon|0|5|SHARD_MOSQUITO|Farming|Enchanted Farmer|Grants a 0.001-0.01% chance to find an Enchanted Crop while Farming.
+U106|Rabbit Cat|uncommon|0|5|SHARD_RABBIT_CAT|Global|Legendary Rabbit Luck|Increases your chance of finding LEGENDARY Rabbits during Hoppity's Hunt by 1-10%.
+R1|Sylvan|rare|0|2|SHARD_SYLVAN|Global|Forest Elemental|Grants 2-20 Health.
+R2|Cascade|rare|0|2|SHARD_CASCADE|Global|Torrent Elemental|Grants 1-10 Intelligence.
+R3|Bolt|rare|0|2|SHARD_BOLT|Global|Lightning Elemental|Grants 1-10 Strength.
+R4|Bambloom|rare|0|5|SHARD_BAMBLOOM|Foraging|Animal Expertise|Grants 10-100 Foraging Fortune.
+R5|Toad|rare|0|2|SHARD_TOAD|Hunting|Frog Legs|Frogs have a 10-100% chance to jump 1 less time.
+R6|Glacite Walker|rare|0|5|SHARD_GLACITE_WALKER|Global|Essence of Ice|Gain 1-10% more Ice Essence.
+R7|Beaconmite|rare|0|5|SHARD_BEACONMITE|Foraging|Beacon Zealot|The effects of Galatea's beacons are 10-100% stronger on you. Gain a 0.1-1% chance to find Signal Enhancers in Tree Gifts.
+R8|Lizard King|rare|1|2|SHARD_LIZARD_KING|Hunting|Great Karma|Grants 1-10 Hunting Fortune towards RARE Attributes.
+R9|Python|rare|1|2|SHARD_PYTHON|Hunting|Hunter's Pressure|Your Black Holes capture creatures 5-50% faster.
+R10|Invisibug|rare|0|5|SHARD_INVISIBUG|Farming|Fancy Visit|RARE and above Garden Visitors have a 1-10% higher chance to arrive.
+R11|Piranha|rare|0|5|SHARD_PIRANHA|Global|Moonglade Serendipity|Increases the odds of finding rare items in Tree Gifts at Moonglade Marsh by 2-20%.
+R13|Hideongeon|rare|0|5|SHARD_HIDEONGEON|Global|Catacombs Box|Increases the quality of boss rewards in The Catacombs by 1-10.
+R15|Lapis Skeleton|rare|0|5|SHARD_LAPIS_SKELETON|Enchanting|Bone Font|Grants a 2-20% extra chance of finding Level 6+ books or higher in Superpairs.
+R16|Beetle|rare|0|5|SHARD_CROPEETLE|Farming|Crop Bug|Grants 1-10 Overbloom which increases your chances of dropping RARE CROPS.
+R18|Drowned|rare|0|5|SHARD_DROWNED|Combat|Undead Fortune|Grants 0.5-5 Magic Find against Undead mobs.
+R19|Vulture|rare|0|5|SHARD_VULTURE|Foraging|Helix Sharpening|Grants 15-150 Sweep towards Helix Trees. Buffed by Echo of Sharpening attribute.
+R21|Star Sentry|rare|0|5|SHARD_STAR_SENTRY|Mining|Atomized Mithril|Gain 1-10% extra Mithril Powder.
+R22|Hideondra|rare|0|5|SHARD_HIDEONDRA|Global|Kuudra's Box|Gives 5-50% chance to have an extra Kuudra Teeth in the Paid Reward Chest.
+R23|Abyssal Lanternfish|rare|0|5|SHARD_ABYSSAL_LANTERN|Global|Dwarven Serendipity|Increases the chance to find Golden and Diamond Goblins by 10-100%.
+R24|Arachne|rare|0|5|SHARD_ARACHNE|Global|Essence of Arthropods|Gain 1-10% more Spider Essence.
+R25|Bitbug|rare|0|5|SHARD_BITBUG|Global|Cookie Eater|5-50% of your Booster Cookie Bits are gained up front.
+R26|Lava Leech|rare|0|5|SHARD_LAVA_LEECH|Global|Essence of Crimson|Gain 1-10% more Crimson Essence.
+R27|Revenant|rare|0|5|SHARD_REVENANT|Global|Essence of Unliving|Gain 1-10% more Undead Essence.
+R28|Folf|rare|0|5|SHARD_FOLF|Combat|Catacombs Cap|Increases your Speed Cap by 5-50 while in The Catacombs.
+R29|Silentdepth|rare|0|5|SHARD_SILENTDEPTH|Mining|Crystal Serendipity|Treasure Chests you find in the Crystal Hollows have a 1-10% chance to double their loot.
+R30|Skeletor|rare|0|5|SHARD_SKELETOR|Combat|Deadeye|Increases damage from ranged weapons by 2.5-25%.
+R31|Thyst|rare|0|5|SHARD_THYST|Mining|Atomized Crystals|Gain 1-10% extra Gemstone Powder.
+R32|Seashine|rare|0|5|SHARD_SEA_SHINE|Fishing|Diamond Frog|Trophy Frogs are 0.5-5% more likely to be DIAMOND.
+R33|Quartzfang|rare|0|5|SHARD_QUARTZFANG|Mining|Quartz Speed|Grants 10-100 Mining Speed while any Weather is active.
+R34|Hideonring|rare|0|5|SHARD_HIDEONRING|Global|Accessory Size|Grants 1-10 extra Accessory Bag slots.
+R35|Snowfin|rare|0|5|SHARD_SNOWFIN|Global|Winter's Serendipity|Increases the odds of finding rare items in Winter Gifts by 2-20%.
+R36|Kada Knight|rare|0|5|SHARD_KADA_KNIGHT|Combat|Lifeline|When under 20% maximum HP, your Damage and Defense increase by 2.5-25%.
+R37|Hummingbird|rare|0|5|SHARD_HUMMINGBIRD|Foraging|Chop|Grants a 10-100% chance to Chop an extra log, on top of the ones you swept.
+R38|Carrot King|rare|0|5|SHARD_CARROT_KING|Global|Rabbit Crew|Your Chocolate Factory gains 5-50 more Chocolate per second.
+R39|Wither Spectre|rare|0|5|SHARD_WITHER_SPECTER|Combat|Breeze|When you haven't been damaged in the last 5s or more, your mana costs are decreased by 1-10%.
+R40|Badger|rare|0|5|SHARD_BADGER|Hunting|Battle Tracker|Grants 0.5-5 Tracking while on Combat Islands.
+R42|Matcho|rare|0|5|SHARD_MATCHO|Combat|Ignition|Increases the duration of fire damage that you inflict on enemies by 30-300%.
+R43|Ladybug|rare|0|5|SHARD_LADYBUG|Farming|Visitor Copper|Gain 1-10% more Copper from Garden Visitors.
+R44|Lumisquid|rare|0|5|SHARD_LUMISQUID|Global|Extreme Pressure|Grants 1-10 Pressure Resistance.
+R45|Crocodile|rare|1|2|SHARD_CROCODILE|Hunting|Pure Reptile|Grants a 2-20% chance to double shards from a Reptile Fusion.
+R46|Wild Hog|rare|0|5|SHARD_WILD_HOG|Combat|Animal Fortune|Grants 0.5-5 Magic Find against Animal mobs.
+R47|Bullfrog|rare|0|2|SHARD_BULLFROG|Foraging|Berry Enjoyer|Berries have a 10-100% chance to grant you double points in Starlyn Contests.
+R49|Dreadwing|rare|0|5|SHARD_DREADWING|Global|Essence of the Forest|Gain 1-10% more Forest Essence.
+R50|Joydive|rare|0|5|SHARD_JOYDIVE|Global|Deep Diving|Grants 1-10 Respiration.
+R51|Stalagmight|rare|0|5|SHARD_STALAGMIGHT|Mining|Atomized Glacite|Gain 1-10% extra Glacite Powder.
+R52|Fungloom|rare|0|5|SHARD_FUNGLOOM|Mining|Fungy Luck|Gain a 10-100% chance to gain an additional Chisel charge upon starting the Fossil Excavator.
+R53|Eel|rare|0|2|SHARD_EEL|Hunting|Eelastic|Increase Pull by 1-10 when using your Fishing Nets.
+R54|King Cobra|rare|1|2|SHARD_KING_COBRA|Hunting|Hunter's Grasp|Your Black Holes gain 1-10% Hunting Fortune.
+R55|Hewver|rare|0|5|SHARD_HEWVER|Combat|Critter Fortune|Grants 0.5-5 Magic Find against Critter mobs.
+R56|Lava Flame|rare|0|5|SHARD_LAVA_FLAME|Fishing|Blazing Fortune|Grants 1-10 Magic Find on Magmatic mobs.
+R57|Draconic|rare|0|5|SHARD_DRACONIC|Global|Essence of Dragons|Gain 1-10% more Dragon Essence.
+R58|Falcon|rare|0|5|SHARD_FALCON|Taming|Battle Experience|Pets gain 1-10% more EXP from Combat.
+R59|Inferno Koi|rare|0|5|SHARD_INFERNO_KOI|Global|Crimson Serendipity|Increase the odds of finding a Vanquisher by 2-20%.
+R60|Wither|rare|0|5|SHARD_WITHER|Global|Essence of Wither|Gain 1-10% more Wither Essence.
+R61|Gecko|rare|1|2|SHARD_GECKO|Hunting|Echo of Sharpening|Your Sharpening Attributes are 2-20% stronger.
+R62|Wiki Tiki|rare|0|5|SHARD_WIKI_TIKI|Combat|Construct Fortune|Grants 0.5-5 Magic Find against Construct mobs.
+R63|Minotaur|rare|0|5|SHARD_MINOTAUR|Combat|Mythological Fortune|Grants 0.5-5 Magic Find against Mythological mobs.
+R64|Hivethief|rare|0|5|SHARD_HIVETHIEF|Combat|Cubic Fortune|Grants 0.5-5 Magic Find against Cubic mobs.
+R65|Maggot|rare|0|5|SHARD_MAGGOT|Fishing|Boot Fisher|Junk catches are 1-10% more likely to be OUTSTANDING.
+R66|Snoozle|rare|0|5|SHARD_SNOOZLE|Mining|Sleepy Spread|Grants 1-10 Mining Spread.
+R67|Parakeet|rare|0|5|SHARD_PARAKEET|Combat|Flying Fortune|Grants 0.5-5 Magic Find on Airborne mobs.
+R68|Thunder|rare|0|5|SHARD_THUNDER|Global|Thunder Speed|Your Thunder, Storm, and Hurricane Bottles fill 1-10% faster.
+R69|Rockmite|rare|0|5|SHARD_ROCKMITE|Hunting|Cavernous Tracker|Grants 0.5-5 Tracking while on Mining Islands.
+R70|Anteater|rare|0|5|SHARD_ANTEATER|Global|Floor Fortune|Grants a 0.1-1% chance to gain double loot from Floor Drops.
+R72|Scrappy|rare|0|5|SHARD_SCRAPPY|Mining|Scrap Chance|Increases your chance of finding a Suspicious Scrap while mining in the Glacite Mineshafts by 1-10%.
+R73|Hideyho|rare|0|5|SHARD_HIDEYHO|Combat|Elusive Fortune|Grants 0.5-5 Magic Find on Elusive mobs.
+R74|Mantis Shrimp|rare|0|5|SHARD_MANTIS_SHRIMP|Fishing|Great Treasure|Treasure catches are 1-10% more likely to be GREAT.
+R75|Chuckwalla|rare|1|2|SHARD_CHUCKWALLA|Combat|Subterranean Fortune|Grants 0.5-5 Magic Find on Subterranean mobs.
+R76|Hideonfloor|rare|0|5|SHARD_HIDEONFLOOR|Combat|Woodland Fortune|Grants 0.5-5 Magic Find on Woodland mobs.
+R77|Gimmiegold|rare|0|5|SHARD_GIMMIEGOLD|Taming|Greedy Goblin|Your Goblin Pet gains 1-10 Ore Fortune.
+R78|Billygoat|rare|0|5|SHARD_BILLYGOAT|Combat|Frozen Fortune|Grants 0.5-5 Magic Find on Frozen mobs.
+R79|Hideonwall|rare|0|5|SHARD_HIDEONWALL|Combat|Arcane Fortune|Grants 0.5-5 Magic Find on Arcane mobs.
+R80|Nozzlenose|rare|0|5|SHARD_NOZZLENOSE|Hunting|Underwater Tracker|Grants 0.5-5 Tracking while on Fishing Islands.
+R81|Stoneworm|rare|0|5|SHARD_STONEWORM|Mining|Refined Luck|Increases your chance of finding Refined Minerals during Mining Fiestas by 1-10%.
+R82|Fluffling|rare|0|5|SHARD_FLUFFLING|Foraging|Foraging Tracker|Grants 0.5-5 Tracking while on Foraging Islands.
+R83|Stingray|rare|0|5|SHARD_STINGRAY|Foraging|Torrhus Serendipity|Increases the odds of finding rare items in Tree Gifts at Torrhus Canyon by 2-20%.
+R84|Zombuddy|rare|0|5|SHARD_ZOMBUDDY|Farming|Mutation Serendipity|Mutations have a 0.1-1% chance to instantly re-mutate at their first growth phase when harvested.
+R85|Puck|rare|0|5|SHARD_PUCK|Foraging|Forest Serendipity|Grants a 0.1-1% chance for Tree Gifts to contain double loot.
+R86|Troodon|rare|0|5|SHARD_TROODON|Global|Essence of Fossils|Gain 1-10% more Fossil Essence.
+R87|Black Widow|rare|0|5|SHARD_BLACK_WIDOW|Combat|Arthropod Fortune|Grants 0.5-5 Magic Find against Arthropod mobs.
+R88|Pangolin|rare|0|5|SHARD_PANGOLIN|Foraging|Atomized Whispers|Gain 1-10% extra Whispers.
+R89|Giant Water Bug|rare|0|5|SHARD_GIANT_WATER_BUG|Combat|Aquatic Fortune|Grants 0.5-5 Magic Find against Aquatic mobs.
+R91|Murkbat|rare|0|5|SHARD_MURKBAT|Global|Rekindle|Killing a Bat has a 10-100% chance to add 1 Bonus Score to your Dungeon Run. Limit of +1 Score per run
+R92|Goldolot|rare|0|2|SHARD_GOLDOLOT|Fishing|Echo of Buckets|Your "Bucket" Attributes are 2-20% stronger.
+R94|Rabbit Neighbor|rare|0|5|SHARD_RABBIT_NEIGHBOR|Global|Mythic Rabbit Luck|Increases your chance of finding MYTHIC Rabbits during Hoppity's Hunt by 1-10%.
+R95|Torrid|rare|0|5|SHARD_TORRID|Foraging|First Sweep|Your first Sweep on each Tree is 1-10% more effective.
+R97|Drybark|rare|0|5|SHARD_DRYBARK|Foraging|Axe Cooldown|Reduces the cooldown of throwing your Axe by 1-10%.
+E1|Terra|epic|0|2|SHARD_TERRA|Global|Earth Elemental|Grants 2-20 Health.
+E2|Cryo|epic|0|2|SHARD_CRYO|Global|Frost Elemental|Grants 1-10 Intelligence.
+E3|Aero|epic|0|2|SHARD_AERO|Global|Wind Elemental|Grants 1-10 Strength.
+E4|Pandarai|epic|0|5|SHARD_PANDARAI|Foraging|Foraging Wisdom|Grants 0.5-5 Foraging Wisdom.
+E5|Leviathan|epic|1|2|SHARD_LEVIATHAN|Hunting|Excellent Karma|Grants 1-10 Hunting Fortune towards EPIC Attributes.
+E6|Alligator|epic|1|2|SHARD_ALLIGATOR|Hunting|Echo of Resistance|Your Resistance Attributes are 2-20% stronger.
+E7|Fenlord|epic|0|2|SHARD_FENLORD|Hunting|Berry Mogul|Your Salts last 1-10% longer.
+E8|Abyssal Miner|epic|0|5|SHARD_ABYSSAL_MINER|Mining|Pickaxe Cooldown|Reduces the cooldown of your Pickaxe Ability by 1-10%.
+E9|Basilisk|epic|1|2|SHARD_BASILISK|Hunting|Hunter's Suppress|Lassos deplete Stamina 2-20% faster.
+E10|Iguana|epic|1|2|SHARD_IGUANA|Hunting|Echo of Atomized|Your Atomized Attributes are 2-20% stronger.
+E11|Moray Eel|epic|0|2|SHARD_MORAY_EEL|Hunting|Lucky Rod|Fish Treasure Shards are 1-10% easier to find.
+E12|Special Zealot|epic|0|5|SHARD_SPECIAL_ZEALOT|Combat|Special Upgrades|Summoning Eyes you drop have a 0.5-5% chance to be recombobulated. Placing recombobulated Summoning Eyes increases your chance of spawning a Superior Dragon.
+E13|Lunar Moth|epic|0|5|SHARD_LUNAR_MOTH|Farming|Lunar Power|Grants 5-50 Farming Fortune during the night.
+E14|Fire Eel|epic|0|2|SHARD_FIRE_EEL|Fishing|Trophy Hunter|Grants 2-20 Trophy Chance.
+E15|Bal|epic|0|5|SHARD_BAL|Mining|Deep Technique|Each block you mine has a 1-10% chance to grant 1 extra Pristine for that block.
+E16|Hideonsack|epic|0|5|SHARD_HIDEONSACK|Global|Sack Size|Your sacks can hold 1-10% more items.
+E17|Water Hydra|epic|0|5|SHARD_WATER_HYDRA|Fishing|Fishing Speed|Grants 3-30 Fishing Speed.
+E18|Flare|epic|0|5|SHARD_FLARE|Combat|Infernal Ruler|Grants 3-30% more Damage against Infernal mobs.
+E19|Murderwing|epic|0|5|SHARD_MURDERWING|Global|Sky High|Increases the distance you can fall before taking fall damage by 0.5-5 blocks.
+E20|Loch Emperor|epic|0|5|SHARD_SEA_EMPEROR|Fishing|Sea Wisdom|Grants 0.5-5 Fishing Wisdom.
+E21|Prince|epic|0|5|SHARD_PRINCE|Global|Reborn|Killing a Prince has a 10-100% chance to add 1 Bonus Score to your Dungeon Run. Limit of +1 Score per run
+E22|Komodo Dragon|epic|1|2|SHARD_KOMODO_DRAGON|Hunting|Echo of Essence|Your Essence Attributes are 2-20% stronger.
+E23|Blue Crab|epic|0|5|SHARD_BLUE_CRAB|Fishing|Outstanding Fisher|Treasure catches are 1-10% more likely to be OUTSTANDING.
+E24|Mimic|epic|0|5|SHARD_MIMIC|Combat|Faker|Dungeon Blessings are 1-10% stronger on you.
+E25|Wolverine|epic|0|5|SHARD_WOLVERINE|Combat|Slayer Progress|Slayer Quests start 1-10% complete.
+E26|Shellwise|epic|1|2|SHARD_SHELLWISE|Combat|Shell|Gain a 10-100% chance to negate knockback.
+E27|Barbarian Duke X|epic|0|5|SHARD_BARBARIAN_DUKE_X|Combat|Warrior|Increases melee damage dealt by 2.5-25%.
+E28|Toucan|epic|0|5|SHARD_TOUCAN|Taming|Why Not More|Your pet's EXP Share grants 1-10% more EXP.
+E30|Caiman|epic|1|2|SHARD_CAIMAN|Hunting|Echo of Ruler|Your Ruler Attributes are 2-20% stronger.
+E31|Firefly|epic|0|5|SHARD_FIREFLY|Farming|Solar Power|Grants 5-50 Farming Fortune during the day.
+E32|Sea Serpent|epic|0|2|SHARD_SEA_SERPENT|Hunting|Echo of Hunter|Your Hunter Attributes are 2-20% stronger.
+E33|Ghost|epic|0|5|SHARD_GHOST|Combat|Veil|Grants 1-10 True Defense.
+E34|XYZ|epic|0|5|SHARD_XYZ|Global|Mana Regeneration|Increases your Mana regeneration by 1-10%.
+E35|Leatherback|epic|1|2|SHARD_LEATHERBACK|Hunting|Hunt Wisdom|Grants 0.5-5 Hunting Wisdom.
+E36|Cavernshade|epic|0|5|SHARD_CAVERNSHADE|Mining|Cavern Wisdom|Grants 0.5-5 Mining Wisdom.
+E37|Dragonfly|epic|0|5|SHARD_DRAGONFLY|Farming|Garden Wisdom|Grants 0.5-5 Farming Wisdom.
+E39|Sphinx|epic|0|5|SHARD_SPHINX|Combat|Mythological Tracker|Grants 0.5-5 Tracking on Griffin Burrows.
+E42|King Minos|epic|0|5|SHARD_KING_MINOS|Combat|King of Greed|Increases Coin gain from Griffin Burrows by 2.5-25%.
+E43|Dive Ghast|epic|0|5|SHARD_DIVE_GHAST|Global|Ghastly Distraction|Pacifies enemies for 1-10s after mining Opal Gemstones in the Smoldering Tomb. Does not work on Slayer Bosses, Slayer Minibosses. Attacking an enemy ends effect early.
+E44|Silkbreeze|epic|0|5|SHARD_SILKBREEZE|Combat|Forager's Fortune|Grants 0.5-5 Magic Find while on Foraging Islands.
+E45|Gemzie|epic|0|5|SHARD_GEMZIE|Mining|Devouring Spread|Grants 0.25-2.5 Gemstone Spread.
+E46|Rabbit Godmother|epic|0|5|SHARD_RABBIT_GODMOTHER|Global|Divine Rabbit Luck|Increases your chance of finding DIVINE Rabbits during Hoppity's Hunt by 1-10%.
+E47|Giant Isopod|epic|0|5|SHARD_GIANT_ISOPOD|Fishing|Fisher's Fortune|Grants 0.5-5 Magic Find while on Fishing Islands.
+E48|Inferno Demonlord|epic|0|5|SHARD_BURNINGSOUL|Combat|Attack Speed|Grants 1-10 Attack Speed.
+E49|Queen Bee|epic|0|5|SHARD_QUEEN_BEE|Foraging|Honey Refill|Honeyhives have a 0.5-5% chance to refill instantly.
+E51|Bonzo|epic|0|5|SHARD_BONZO|Combat|Catacombs Explorer|Grants 1-10% more Catacombs XP.
+E52|Beeheemoth|epic|0|5|SHARD_BEEHEEMOTH|Foraging|Lathering Greed|Gain 10-100% more Honeycomb from hunting mobs spawned from Trees lathered with Honeycomb.
+E54|Scarf|epic|0|5|SHARD_SCARF|Combat|Catacombs Graduate|Gain 2-20% more Dungeons class experience.
+E57|Thorn|epic|0|5|SHARD_THORN|Combat|Dominance|Gain 1.5-15% more Damage when at full health.
+E58|Mountain Goat|epic|0|5|SHARD_MOUNTAIN_GOAT|Global|Social Wisdom|Grants 0.5-5 Social Wisdom.
+E60|Scatha|epic|0|5|SHARD_SCATHA|Mining|Glossy Fortune|Increases your chance of finding Glossy Gemstones during Mining Fiestas by 1-10%.
+E63|Nilbog|epic|0|5|SHARD_NILBOG|Mining|Royal Riches|Grants 5-50 Mining Speed and 2.5-25 Ore Fortune while in the Mines of Divan.
+E66|Littlefoot|epic|0|5|SHARD_LITTLEFOOT|Mining|Freezing Spread|Grants +0.5 Gemstone Spread for every 29-20 Cold Resistance you have while in the Glacite Mineshafts.
+L1|Tenebris|legendary|0|2|SHARD_TENEBRIS|Global|Shadow Elemental|Grants 2-20 Health.
+L2|Blizzard|legendary|0|2|SHARD_BLIZZARD|Global|Snow Elemental|Grants 1-10 Intelligence.
+L3|Tempest|legendary|0|2|SHARD_TEMPEST|Global|Storm Elemental|Grants 1-10 Strength.
+L4|Chameleon|legendary|1|1|SHARD_CHAMELEON|Hunting|Reptiloid|Fusing a Chameleon with a Shard grants the next 3 Shards from that Shard's ID line as a result.
+L5|Nessie|legendary|1|2|SHARD_NESSIE|Fishing|Loch Hook|Grants 0.5-5 Double Hook Chance while on Foraging Islands.
+L6|Tiamat|legendary|1|2|SHARD_TIAMAT|Hunting|Echo of Echoes|Your "Echo" Attributes are 5-50% stronger.
+L7|Wyvern|legendary|1|2|SHARD_WYVERN|Hunting|Echo of Wisdom|Your Wisdom Attributes are 2-20% stronger.
+L8|Tortoise|legendary|1|2|SHARD_TORTOISE|Hunting|Cloak Improvement|Your David's Cloak gains 1-10 True Defense.
+L9|End Stone Protector|legendary|0|5|SHARD_ENDSTONE_PROTECTOR|Combat|Unlimited Fortitude|Your Defense is increased by 0.2-2%.
+L10|Rabbit Godfather|legendary|0|5|SHARD_RABBIT_GODFATHER|Global|Egg Finder|Finds a Hitman Egg every 750-300s during Hoppity's Hunt.
+L11|Naga|legendary|0|2|SHARD_NAGA|Hunting|Charmed|Grants 0.05-0.5 Charm Chance.
+L12|Lapis Creeper|legendary|0|5|SHARD_LAPIS_CREEPER|Enchanting|Book Wisdom|Grants 0.5-5 Enchanting Wisdom.
+L13|Wartybug|legendary|0|5|SHARD_WARTYBUG|Farming|Wart Eater|Grants a 0.01-0.1% chance to obtain a Warty when breaking Nether Warts.
+L14|Spike|legendary|0|5|SHARD_SPIKE|Combat|Payback|When hit, your next hit deals 2-20% damage
+L15|Kraken|legendary|0|5|SHARD_KRAKEN|Global|Vitality|Grants 1-10 Vitality.
+L17|Taurus|legendary|0|5|SHARD_TAURUS|Combat|Unlimited Torment|Your Intelligence is increased by 0.1-1%.
+L18|Daemon|legendary|0|5|SHARD_DAEMON|Global|Pity|Your RNG Meter fills 1-10% faster.
+L20|Moltenfish|legendary|0|5|SHARD_MOLTENFISH|Global|Star Bait|Grants a 0.1-1% chance to fish a Shinyfish.
+L21|Doomspiral|legendary|0|2|SHARD_DOOMSPIRAL|Global|Echo of Tracking|Your "Tracker" Attributes are 2-20% stronger.
+L22|Macaw|legendary|0|5|SHARD_MACAW|Hunting|Splendor|Grants a 2.5-25% chance to get a bonus Rainbow Feather when hunting a SPARKLING Critter in the Critter Safari.
+L23|Shinyfish|legendary|0|5|SHARD_SHINYFISH|Combat|Help From Above|Grants 1.25-12.5 Health Regen.
+L24|Ananke|legendary|0|5|SHARD_ANANKE|Global|Wings of Destiny|Increases the odds of finding Ananke Feathers by 2-20%.
+L25|Hideonbox|legendary|0|5|SHARD_HIDEONBOX|Global|Tuning Box|Grants 1-10Tuning Points.
+L26|Lord Jawbus|legendary|0|5|SHARD_LORD_JAWBUS|Fishing|Crimson Hook|Grants 0.5-5 Double Hook Chance while on Combat Islands.
+L27|Hellwisp|legendary|0|5|SHARD_HELLWISP|Combat|Matriarch Cubs|Grants a 2-20% chance to get a second Heavy Pearl.
+L28|Cinderbat|legendary|0|5|SHARD_CINDER_BAT|Global|Magic Find|Grants 0.5-5 Magic Find.
+L29|Megalith|legendary|1|2|SHARD_MEGALITH|Hunting|Hunter's Karma|Grants 1-10 Hunting Fortune.
+L30|Power Dragon|legendary|0|5|SHARD_POWER_DRAGON|Combat|Elite|Grants 3-30% more Damage against Minibosses, Bosses, Slayer Minibosses, and Slayer Bosses.
+L31|Condor|legendary|0|5|SHARD_CONDOR|Taming|Pet Wisdom|Grants 0.5-5 Taming Wisdom.
+L32|Sun Fish|legendary|0|5|SHARD_SUN_FISH|Global|Starborn|The effect of Starborn Temples is 1-10% stronger on you.
+L33|Apex Dragon|legendary|0|5|SHARD_APEX_DRAGON|Combat|Veteran|Grants 1-10 Combat Wisdom.
+L34|Dodo|legendary|0|5|SHARD_DODO|Global|Tracking|Grants 0.5-5 Tracking.
+L35|Queen Snake|legendary|1|2|SHARD_QUEEN_SNAKE|Global|Queenly Echo|Your "Visitor" Attributes are 5-50% stronger.
+L36|Jormung|legendary|0|5|SHARD_JORMUNG|Global|Unlimited Power|Your Strength is increased by 0.1-1%.
+L38|Ghost Crab|legendary|0|5|SHARD_GHOST_CRAB|Fishing|Treasure Fisher|Grants 0.1-1 Treasure Chance.
+L39|Etherdrake|legendary|0|5|SHARD_ETHERDRAKE|Global|Unlimited Energy|Your Crit Damage is increased by 0.1-1%.
+L40|Grizzly Bear|legendary|0|5|SHARD_GRIZZLY_BEAR|Foraging|Tough Claws|Whenever you cut a Tree with an Axe, reduce its Toughness by 0.1-1.
+L41|Galaxy Fish|legendary|0|5|SHARD_GALAXY_FISH|Global|Ultimate DNA|Grants 1-10 Mining Fortune, Farming Fortune, and Foraging Fortune.
+L42|Molthorn|legendary|0|5|SHARD_MOLTHORN|Global|Almighty Echo|Your "Unlimited" Attributes are 5-50% stronger.
+L44|Starborn|legendary|0|2|SHARD_STARBORN|Global|Echo of Elemental|Buffs all other shards in the Elemental Family by 2-20%.
+L45|Primordial|legendary|0|5|SHARD_PRIMORDIAL|Combat|Cocoon Chance|Increases the chance of The Primordial cocooning Slayer Bosses and Slayer Minibosses by 0.5-5%.
+L46|Cocoaleech|legendary|0|5|SHARD_COCOALEECH|Hunting|Groovy Radar|Pests have a 2.5-25% chance to drop a second Vinyl.
+L47|Titanoboa|legendary|1|2|SHARD_TITANOBOA|Fishing|Bayou Hook|Grants 0.5-5 Double Hook Chance while on Fishing Islands.
+L49|Rainbug|legendary|0|5|SHARD_RAINBUG|Global|Miracle Chance|Increases your chance of finding Dyes by 0.1-1%.
+L52|Flora|legendary|0|5|SHARD_FLORA|Farming|Unique Bonus|Counts as 1-10 towards the Unique Crop Bonus in your Greenhouse.
+L54|Paragon|legendary|0|5|SHARD_PARAGON|Combat|Slayer Discount|Grants a 0.5-5% discount on starting Slayer Quests.
+L57|Timestalk Clone|legendary|0|5|SHARD_TIMESTALK_CLONE|Farming|Greenhouse Speed|Grants 0.1-1% Growth Speed in your Greenhouse.
+L60|Wumpa|legendary|0|5|SHARD_WUMPA|Global|Cold Resistance|Grants 0.5-5 Cold Resistance.
