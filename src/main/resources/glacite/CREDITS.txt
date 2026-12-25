@@ -32,3 +32,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 Font: Nunito, Copyright 2014 The Nunito Project Authors, SIL Open Font License 1.1.
 The license is in licenses/Nunito-OFL.txt
+
+Mining and foraging guide: written for this mod, with numbers from the SkyBlock Wiki (https://hypixelskyblock.minecraft.wiki).
+Many of the HOTM trees are from the experts of the Mining Cult Discord. The pictures were drawn for this mod.

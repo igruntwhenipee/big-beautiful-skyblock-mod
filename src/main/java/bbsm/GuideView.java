@@ -15,6 +15,7 @@ import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
@@ -46,7 +47,7 @@ import net.minecraft.world.item.ItemStack;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/** The tabs Mining Guide and HOTM Trees: a list of the guide's pages, or the page that is open. {@link SettingsScreen} does the scrolling. */
+/** The tabs Mining Guide, HOTM Trees and Foraging Guide: a list of the guide's pages, or the page that is open. {@link SettingsScreen} does the scrolling. */
 final class GuideView {
 	private static final Logger LOGGER = LoggerFactory.getLogger(Look.ID);
 	private static final String BACK = "< Back";
@@ -71,7 +72,9 @@ final class GuideView {
 	/** The open page's name in each tab, or null for the list. Kept while the game runs, so the guide opens where it was closed. */
 	private static final Map<String, String> open = new HashMap<>();
 
-	private final GuideFolder folder;
+	private final GuideFolder mining, foraging;
+	/** The folders to open. The guides that come with the mod are not in them. */
+	private final Path ownMining, ownForaging;
 	private final MoneyTracker money;
 	private final SkyCrypt skyCrypt;
 	private final Gear gear;
@@ -100,7 +103,7 @@ final class GuideView {
 	private final Map<String, Piece> methods = new HashMap<>();
 	/** The pages in the list by their name. */
 	private final Map<String, Piece> entries = new HashMap<>();
-	/** {@link Config#GUIDE} or {@link Config#TREES} */
+	/** The open tab, one without settings. */
 	private String tab = Config.GUIDE;
 	private Content content;
 	private long priceVersion, profileVersion, gearVersion;
@@ -110,16 +113,25 @@ final class GuideView {
 	/** The file of the picture that fills the window, or null. */
 	private String large;
 
-	GuideView(GuideFolder folder, MoneyTracker money, SkyCrypt skyCrypt, Gear gear, Settings settings, Runnable turned) {
+	GuideView(GuideFolder mining, Path ownMining, GuideFolder foraging, Path ownForaging, MoneyTracker money, SkyCrypt skyCrypt, Gear gear, Settings settings, Runnable turned) {
 		this.gear = gear;
 		this.skyCrypt = skyCrypt;
-		this.folder = folder;
+		this.mining = mining;
+		this.ownMining = ownMining;
+		this.foraging = foraging;
+		this.ownForaging = ownForaging;
 		this.money = money;
 		this.settings = settings;
 		this.turned = turned;
-		content = folder.content();
-		// Then it is ready when the player gets to this tab.
-		folder.update(now());
+		content = mining.content();
+		// Then they are ready when the player gets to their tab.
+		mining.update(now());
+		foraging.update(now());
+	}
+
+	/** Where the open tab's pages are. */
+	private GuideFolder folder() {
+		return tab.equals(Config.FORAGING) ? foraging : mining;
 	}
 
 	private static long now() {
@@ -129,16 +141,16 @@ final class GuideView {
 	/** Looks for changes. Call this once per frame. @return whether there is something new to lay out */
 	boolean update() {
 		pictures.tidy();
-		folder.update(now());
+		folder().update(now());
 		money.updateGuidePrices();
 		if (tab.equals(Config.NEXT)) {
 			skyCrypt.update(settings.skyCryptKey, Minecraft.getInstance().getUser().getProfileId(), System.currentTimeMillis());
 		}
-		if (content == folder.content() && priceVersion == money.prices.version() && profileVersion == skyCrypt.version()
+		if (content == folder().content() && priceVersion == money.prices.version() && profileVersion == skyCrypt.version()
 				&& gearVersion == gear.version()) return false;
 		gearVersion = gear.version();
 		profileVersion = skyCrypt.version();
-		content = folder.content();
+		content = folder().content();
 		priceVersion = money.prices.version();
 		if (large != null && content.picture(large) == null) large = null;
 		return true;
@@ -169,6 +181,7 @@ final class GuideView {
 	int layOut(String tab, int width) {
 		this.tab = tab;
 		this.width = width;
+		content = folder().content();
 		pieces.clear();
 		methods.clear();
 		entries.clear();
@@ -212,11 +225,10 @@ final class GuideView {
 	}
 
 	List<Page> pages(boolean ironman) {
-		return shown(content.pages(), folder.folder(), tab, ironman);
+		return shown(content.pages(), folder().folder(), tab, ironman);
 	}
 
 	private void layOutList() {
-		Path home = tab.equals(Config.TREES) ? folder.folder().resolve(tab) : folder.folder();
 		List<Page> pages = pages(settings.guideIronman);
 		if (!pages.equals(pages(!settings.guideIronman))) {
 			profile("Normal", 0, false);
@@ -236,7 +248,10 @@ final class GuideView {
 		if (pages.isEmpty()) {
 			layOutPage(GuideText.read("Nothing here yet. Notes (.md) and pictures (.png, .jpg) in the folder below show up here by themselves."));
 		}
-		entry("item_frame", null, "Open the folder", () -> "", () -> {
+		Path own = tab.equals(Config.FORAGING) ? ownForaging : ownMining;
+		boolean builtIn = !folder().folder().equals(own);
+		Path home = tab.equals(Config.TREES) && !builtIn ? own.resolve(tab) : own;
+		entry("item_frame", null, builtIn ? "Use my own guide" : "Open the folder", () -> builtIn ? "Put your notes in this folder" : "", () -> {
 			try {
 				Files.createDirectories(home);
 				Blaze3D.openPath(home);
@@ -272,7 +287,7 @@ final class GuideView {
 			entry("experience_bottle", null, "My HOTM level", () -> gear.ownHotm() == 0 ? "Click to set it" : "" + gear.ownHotm(), gear::nextOwnHotm);
 		}
 		if (profile != null) {
-			Path home = folder.folder();
+			Path home = mining.folder();
 			note = new LiveNote(Upgrades.page(profile, money.prices, step -> shown(content.pages(), home, Config.GUIDE, profile.ironman).stream()
 					.filter(page -> ("Step " + step).equals(page.step())).map(page -> page.step() + ": " + title(page.name()))
 					.findFirst().orElse("Step " + step)), money.prices);
@@ -488,7 +503,7 @@ final class GuideView {
 	}
 
 	/** Points down if open, else to the right. */
-	private static void arrow(GuiGraphicsExtractor graphics, int x, int y, boolean open, int color) {
+	static void arrow(GuiGraphicsExtractor graphics, int x, int y, boolean open, int color) {
 		for (int i = 0; i < 4; i++) {
 			if (open) graphics.fill(x + i, y + 2 + i, x + 7 - i, y + 3 + i, color);
 			else graphics.fill(x + 1 + i, y + i, x + 2 + i, y + 7 - i, color);
@@ -535,6 +550,8 @@ final class GuideView {
 		boolean priced = note.since > 0;
 		long time = priced ? note.since : page.version().time(), age = System.currentTimeMillis() - time;
 		if (priced && age < LIVE) return "Live prices";
+		// A file in the mod has no real date.
+		if (!priced && page.file().getFileSystem() != FileSystems.getDefault()) return "";
 		String what = priced ? "Prices from " : "Updated ";
 		if (age < JUST_NOW) return what + "just now";
 		ZonedDateTime at = Instant.ofEpochMilli(time).atZone(ZoneId.systemDefault());

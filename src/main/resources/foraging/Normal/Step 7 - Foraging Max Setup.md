@@ -1,0 +1,54 @@
+---
+saved prices: 2026-12-24, live in the game
+---
+> **Goal:** the best of everything. Go from top to bottom, the best for your coins comes first.
+
+## 1. Axe and armor
+
+| Buy | Price | Gives |
+| --- | --- | --- |
+| **Five stars** on axe and armor | 1.5M%%=7500 * buy:ESSENCE_FOREST%% | 10% more stats. 1,500 Forest Essence each |
+| **Forest Pledge V**, four books | 6.6M%%=4 * buy:ENCHANTMENT_FOREST_PLEDGE_5%% | Fortune on every armor piece |
+| **Karma V** | 2.6M%%=buy:ENCHANTMENT_KARMA_5%% | 5% chance for double Tree Gifts |
+| **Groovy reforge**, four times | 3.7M%%=4 * buy:MANGROVE_GEM + 400000%% | 20 Fortune |
+| **Absorb** | 5.4M%%=buy:ENCHANTMENT_ABSORB_1%% | Grows while you cut. Put it on early |
+| **Petalfall V** | 8.0M%%=buy:ENCHANTMENT_PETALFALL_5%% | 1% chance to fell a whole tree with the first cut |
+| **Uncommon Sweep Boosters** on axe and armor | 7.5M%%=5 * buy:FIGSTONE + 5 * buy:MANGCORE + 5 * buy:HELIXIS%% | 17 Sweep more. From Maxim |
+| **Recombobulators** on axe and armor | 51.8M%%=5 * buy:RECOMBOBULATOR_3000%% | Better reforges and gems |
+| **10 Flawless Citrine** | 31.0M%%=10 * buy:FLAWLESS_CITRINE_GEM%% | 100 Fortune |
+| **10 Perfect Citrine** instead | 154.8M%%=10 * buy:PERFECT_CITRINE_GEM%% | 120 Fortune |
+
+- Opening the gem slots costs 60 Fine Citrine and 150,000 coins for each piece.
+
+## 2. Pet
+
+| Buy | Price | Gives |
+| --- | --- | --- |
+| **Winding Ivy** | 5.9M%%=bin:WINDING_IVY%% | 10 Sweep, for any pet |
+| **Legendary Sloth** for contests | 10.7M%%=bin:PET-SLOTH-LEGENDARY%% | 25 Sweep and Fortune, 20% more points from trees |
+| **Jade Dragon** | 640.0M%%=bin:PET-JADE_DRAGON-LEGENDARY%% | The best foraging pet by far, and 1 Timber. Grows with your mangrove collection |
+
+- **Save on the Sloth:** a Common one costs 20 coupons, the claws up to Legendary 180.
+
+## 3. Equipment
+
+| Buy | Price | Gives |
+| --- | --- | --- |
+| **Honeycomb Necklace** at Foraging 30 | 28.5M%%=bin:HONEYCOMB_NECKLACE%% | 5 Sweep, 25 Fortune |
+| **Veilshroom Bracelet** at Foraging 30 | 34.9M%%=bin:VEILSHROOM_BRACELET%% | 5 Sweep, 25 Fortune |
+| **Torrhus Belt** at Foraging 24 | 30.5M%%=bin:TORRHUS_BELT%% | 2 Sweep, 10 Fortune, 10% more contest points |
+| **Torrhus Artifact** | 2.1M%%=bin:TORRHUS_ARTIFACT%% | 15 Fortune on helix |
+
+- These cost a lot for little. Buy the shards below first.
+- **David's Cloak** can't be bought. Its Sweep comes from your Hunting milestones.
+
+## 4. The last shards
+
+| Buy | Price | Gives |
+| --- | --- | --- |
+| **48 Bambloom** | 8.7M%%=48 * buy:SHARD_BAMBLOOM%% | 100 Fortune on every tree |
+| **64 Hawk** | 17.1M%%=64 * buy:SHARD_HAWK%% | Up to 80 Fortune on helix, grows with your collection |
+| **64 Woodpecker** | 18.9M%%=64 * buy:SHARD_WOODPECKER%% | 1% chance to fell a whole helix tree |
+| **48 Gecko**, from Kiara | 28.8M | Vulture, Crow and Heron get 20% stronger |
+
+> **Done when:** Helix gear with stars, gems and boosters, a Jade Dragon, and every shard here maxed.

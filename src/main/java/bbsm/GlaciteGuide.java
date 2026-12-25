@@ -171,7 +171,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 	private final MoneyTracker money = new MoneyTracker(settings);
 	private final SkyCrypt skyCrypt = new SkyCrypt();
 	private final Gear gear = new Gear();
-	private GuideFolder guideFolder;
+	private GuideFolder guideFolder, foragingFolder;
 	private boolean onSkyblock;
 	private KeyMapping skipKey;
 	private KeyMapping settingsKey;
@@ -389,16 +389,41 @@ public final class GlaciteGuide implements ClientModInitializer {
 		}
 	}
 
-	/** The mining guide's notes and pictures. */
-	GuideFolder guideFolder() {
-		Path wanted = folder.resolve("guide");
+	/** Where players can put a guide of their own. */
+	Path ownGuide() {
 		try {
-			if (!settings.guideFolder.isEmpty()) wanted = Path.of(settings.guideFolder);
+			if (!settings.guideFolder.isEmpty()) return Path.of(settings.guideFolder);
 		} catch (InvalidPathException e) {
 			LOGGER.warn("This can't be a folder: {}", settings.guideFolder);
 		}
+		return folder.resolve("guide");
+	}
+
+	/** The mining guide's notes and pictures: the player's own, or else the ones that come with the mod. */
+	GuideFolder guideFolder() {
+		Path wanted = ownGuide();
+		String[] own = wanted.toFile().list();
+		if (settings.guideFolder.isEmpty() && (own == null || own.length == 0)) {
+			wanted = FabricLoader.getInstance().getModContainer(Look.ID).flatMap(mod -> mod.findPath("guide")).orElse(wanted);
+		}
 		if (guideFolder == null || !guideFolder.folder().equals(wanted)) guideFolder = new GuideFolder(wanted, Util.nonCriticalIoPool());
 		return guideFolder;
+	}
+
+	/** Next to the mining guide. */
+	Path ownForaging() {
+		return ownGuide().toAbsolutePath().resolveSibling(Config.FORAGING);
+	}
+
+	/** Like {@link #guideFolder}, for the foraging guide. */
+	GuideFolder foragingFolder() {
+		Path wanted = ownForaging();
+		String[] own = wanted.toFile().list();
+		if (own == null || own.length == 0) {
+			wanted = FabricLoader.getInstance().getModContainer(Look.ID).flatMap(mod -> mod.findPath("foraging")).orElse(wanted);
+		}
+		if (foragingFolder == null || !foragingFolder.folder().equals(wanted)) foragingFolder = new GuideFolder(wanted, Util.nonCriticalIoPool());
+		return foragingFolder;
 	}
 
 	boolean hasJadeRoute() {

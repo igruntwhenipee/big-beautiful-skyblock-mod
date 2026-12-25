@@ -1,3 +1,10 @@
+## 1.12.0
+
+- New tab: **Foraging Guide**. Step by step from The Park to max setup, for Normal and Ironman, with live prices, the Heart of the Forest and all shards.
+- All mining tabs are now under **Mining Utils** on the left. Click it to fold them in or out.
+- The mining guide and all HOTM trees come with the mod now, so nobody has to add them.
+- You can still use your own: click **Use my own guide** in the Mining Guide tab.
+
 ## 1.11.1
 
 - Fixed: Next Upgrade kept asking for the stats menu after you had opened it with /stats.

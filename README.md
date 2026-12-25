@@ -1,10 +1,12 @@
 # Big Beautiful SkyBlock Mod
 
-A mining mod for Hypixel SkyBlock, for Minecraft 26.3 with Fabric. Everything is in one screen: `/bbsm`. The **Mod tutorial** button there shows you around.
+A mining and foraging mod for Hypixel SkyBlock, for Minecraft 26.3 with Fabric. Everything is in one screen: `/bbsm`. The **Mod tutorial** button there shows you around.
 
 - **Guide lines** in the Glacite Tunnels and in mineshafts: tungsten, corpses and gemstones, around walls instead of through them.
 - **Mine it or skip it:** says when you enter a mineshaft if it is worth your time.
 - **Mineshaft Log:** remembers every mineshaft and shows which kind pays best for you.
+- **Mining Guide:** step by step from the first day to max setup, for Normal and Ironman, with live prices and a picture of every HOTM tree.
+- **Foraging Guide:** the same for foraging, from The Park to max setup, with the Heart of the Forest and all shards.
 - **Next Upgrade:** what to get next. It looks at your gear and at the menus you open, and needs no API key.
 - **Money per hour**, measured from what you really get.
 - **Best mithril or titanium block** in the Dwarven Mines.
@@ -43,7 +45,7 @@ With Java 25: `./gradlew build`. The mod is then in `build/libs`.
 
 ## Credits
 
-Coordinates come from [SkyHanni-REPO](https://github.com/hannibal002/SkyHanni-REPO) and [ShaftHelperMod](https://github.com/NotWilcode/ShaftHelperMod), both MIT. Many numbers are from the [SkyBlock Wiki](https://hypixelskyblock.minecraft.wiki). Prices are from Hypixel, Tricked and SkyCofl, profiles from [SkyCrypt](https://sky.shiiyu.moe). The font is Nunito (SIL Open Font License). More in [CREDITS.txt](src/main/resources/glacite/CREDITS.txt).
+Coordinates come from [SkyHanni-REPO](https://github.com/hannibal002/SkyHanni-REPO) and [ShaftHelperMod](https://github.com/NotWilcode/ShaftHelperMod), both MIT. Many numbers are from the [SkyBlock Wiki](https://hypixelskyblock.minecraft.wiki). Many HOTM trees are from the experts of the Mining Cult Discord. Prices are from Hypixel, Tricked and SkyCofl, profiles from [SkyCrypt](https://sky.shiiyu.moe). The font is Nunito (SIL Open Font License). More in [CREDITS.txt](src/main/resources/glacite/CREDITS.txt).
 
 The code was written with Claude Code. License: [MIT](LICENSE).
 

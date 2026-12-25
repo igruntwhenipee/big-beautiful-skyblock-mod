@@ -13,15 +13,19 @@ import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
 /** Everything on the settings screen. To add a setting, add it to a category here. */
 final class Config {
 	/** The categories without settings. {@link GuideView} shows them. */
-	static final String GUIDE = "Mining Guide", TREES = "HOTM Trees", NEXT = "Next Upgrade", LOG = "Mineshaft Log", UPDATES = "Updates";
+	static final String GUIDE = "Mining Guide", TREES = "HOTM Trees", NEXT = "Next Upgrade", LOG = "Mineshaft Log",
+			FORAGING = "Foraging Guide", UPDATES = "Updates";
+	/** The fold-out on the left, and the tabs in it. They follow each other in {@link #of}. */
+	static final String MINING = "Mining Utils";
+	static final List<String> MINING_TABS = List.of(GUIDE, TREES, NEXT, LOG, "Lines", "Tunnels", "Mineshafts", "Dwarven", "Ability", "Money");
 
 	/** One stop of the tutorial. */
 	record Tip(String tab, String text) {}
 
 	static final List<Tip> TUTORIAL = List.of(
 			new Tip("General", "Everything is on this screen. Type /bbsm to open it. Here you can switch the guide lines off and set keys."),
-			new Tip(GUIDE, "Shows the notes in your guide folder, with live prices. Follow them step by step."),
-			new Tip(TREES, "Pictures of the HOTM trees from your guide folder. Click one to make it big."),
+			new Tip(GUIDE, "Everything for mining is under Mining Utils. This is the way from zero to max setup, with live prices. Pick Normal or Ironman, then follow the steps."),
+			new Tip(TREES, "Which perks to take, for every kind of mining. Click a picture to make it big."),
 			new Tip(NEXT, "Open the menus it lists once. After that it says what to get next for your mining."),
 			new Tip(LOG, "Remembers every mineshaft you enter and shows which kind pays best for you."),
 			new Tip("Lines", "These lines lead you to the next thing to mine. Change their style, color and width here."),
@@ -30,7 +34,8 @@ final class Config {
 			new Tip("Dwarven", "At a mithril or titanium vein, the block that earns most is marked. Mine that one."),
 			new Tip("Ability", "This bar fills up while your pickaxe ability recharges. Text pops up when it is ready."),
 			new Tip("Money", "Your coins per hour, counted from what you really get. Type /widgets and turn on Stats to see your speed and Fortune, too."),
-			new Tip("Look", "Pick a theme, or drag the panels to where you want them. That is all, have fun mining!"));
+			new Tip(FORAGING, "The same kind of guide for foraging: from The Park to max setup, with live prices."),
+			new Tip("Look", "Pick a theme, or drag the panels to where you want them. That is all, have fun!"));
 
 	/** @param icon an item of the game, by its texture's name */
 	record Category(String name, String icon, String help, List<Option> options) {}
@@ -155,7 +160,7 @@ final class Config {
 							Minecraft client = Minecraft.getInstance();
 							client.gui.setScreen(new KeyBindsScreen(client.gui.screen(), client.options));
 						}))),
-				new Category(GUIDE, "written_book", "Updates by itself when the guide folder or prices change.", List.of()),
+				new Category(GUIDE, "written_book", "Step by step to max setup. The prices update by themselves.", List.of()),
 				new Category(TREES, "heart_of_the_sea", "Follow the numbers. Click a picture to make it big.", List.of()),
 				new Category(NEXT, "nether_star", "What is missing on your drill, and what to get next.", List.of()),
 				new Category(LOG, "map", "Every mineshaft you were in, and which ones pay for you.", List.of()),
@@ -224,6 +229,7 @@ final class Config {
 						new Toggle("Stats and pet", "Read live from your tab list. Turn on Stats there with /widgets.",
 								() -> now.moneyStats, on -> now.moneyStats = on, normal.moneyStats),
 						new Action("Start over", "Measure your earnings from zero.", "Reset", () -> guide.money().reset()))),
+				new Category(FORAGING, "diamond_axe", "Step by step to max setup. The prices update by themselves.", List.of()),
 				new Category("Look", "painting", "The style of the whole mod.", List.of(
 						new Choice("Theme", "Two colors for the whole mod.",
 								Stream.concat(Look.THEMES.stream().map(Look.Theme::name), Stream.of("My own")).toList(),
