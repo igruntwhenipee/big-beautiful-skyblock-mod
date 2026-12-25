@@ -30,7 +30,7 @@ class TreeGuideTest {
 		}
 	}
 
-	/** The mod's files without the borrowed spots, like in the public version. */
+	/** The mod's files without the known spots, as if every tree still had to be found. */
 	private static List<String> publicOnly(String name) {
 		return name.equals("tree-spots.txt") ? List.of() : resource(name);
 	}

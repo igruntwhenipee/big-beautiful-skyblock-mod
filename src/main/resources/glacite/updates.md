@@ -1,3 +1,8 @@
+## 1.15.0
+
+- **Glacite spots for Pickobulus** in the Glacite Tunnels: a line leads you to where to stand, and marks what to blow up. Route by **SoSeaL1** from the Mining Cult Discord, remade for Waypointer by **go9o**
+- **Tree Route** now knows the trees on Galatea from the start, you don't have to find them first. Tree places by **sme6en** (Skyblock21)
+
 ## 1.14.1
 
 - Shard Fusion shows the real head of every shard: in the list, in the tree and at every step

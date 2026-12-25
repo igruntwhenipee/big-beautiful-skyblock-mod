@@ -19,11 +19,17 @@ shards.txt, fusions.txt (converted on 2026-12-25)
 Which head each shard has, from
   https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO (MIT)
 
-tree-spots.txt (LGPL-3.0, so it is not in the public code or downloads)
+tree-spots.txt (LGPL-3.0, not MIT)
   https://github.com/sme6en/Skyblock21, by sme6en
+  Changed: only the places of the trees, written in another text format on 2026-12-24.
+  The licence is in licenses/tree-spots-LGPL-3.0.txt and licenses/tree-spots-GPL-3.0.txt
 
-glacite-spots.txt, jade-route.txt (no licence stated, so they are not in the public code or downloads)
-  https://waypointermod.com/r/WevIn_Z3hjhNyUBN7fg_-g, original by SoSeal1, remade by go9o
+glacite-spots.txt (not under the MIT licence of this mod)
+  "pickobulus glacite 20 waypoint" by SoSeaL1, posted in the Mining Cult Discord (https://discord.gg/mining)
+  Taken over from the Waypointer remake by go9o, https://waypointermod.com/r/WevIn_Z3hjhNyUBN7fg_-g
+  If you made it and don't want it here, tell us and it comes out.
+
+jade-route.txt (not in the public code or downloads)
   https://waypointermod.com/r/V4QDKd_v8eobbu3cagh_6A, by go9o
 
 MIT License (for the MIT projects above)
