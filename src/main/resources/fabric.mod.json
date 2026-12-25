@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "big-beautiful-skyblock-mod",
+	"version": "${version}",
+	"name": "Big Beautiful SkyBlock Mod",
+	"icon": "assets/big-beautiful-skyblock-mod/icon.png",
+	"description": "Guide lines for the Glacite Tunnels: tungsten while your pickaxe ability recharges, glacite when it is ready. Also shows your money per hour.",
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["bbsm.GlaciteGuide"],
+		"modmenu": ["bbsm.ModMenuButton"]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

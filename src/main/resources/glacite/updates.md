@@ -1,0 +1,88 @@
+## 1.10.0
+
+- New tab: Mineshaft Log. It remembers every mineshaft with its corpses, time and coins, and shows which kind pays best for you. The money panel has to be on.
+- New: Next Upgrade shows what is missing on your drill, such as enchantments, reforge and parts. That part needs no SkyCrypt key.
+- Next Upgrade now knows the Haste Artifact, enchantments, reforges, Recombobulators, pet items and Treasure Hoarder shards.
+
+## 1.9.0
+
+- New tab: Next Upgrade. It reads your own profile from SkyCrypt and says which step of the guide you are on and what to get next, for Normal and Ironman. It needs a free SkyCrypt key of your own, and stays off without one.
+
+## 1.8.0
+
+- New: the Mining Guide can go step by step. Pages named Step 1, Step 2 and so on come first with their number in color, everything else follows under Extras.
+
+## 1.7.0
+
+- New: click any method in the list of best money methods to see what to mine there, and which materials earn the coins. The numbers are live.
+- New: big text when you enter a mineshaft, MINE IT or SKIP IT, by its gem and its corpses. You can turn it off under Mineshafts.
+- Mineshaft gems: no more Pickobulus aim. At the vein the marker says Use Mining Speed Boost when your ability is ready. Glacite in the tunnels keeps Pickobulus.
+- Jade, amber, sapphire and amethyst mineshafts now need 4 corpses instead of 3.
+
+## 1.6.0
+
+- New: this list of updates.
+- New: the best money method in the Mining Guide says what to mine there.
+- Tungsten: only the single best block is marked. The marker stays on it until it is mined.
+- Best block: blocks you already started no longer count, because Mining Spread takes them last.
+- Mineshafts: every gemstone works now. The line only goes to the gems if there are enough corpses to make it pay, and tells you when to leave.
+- Money panel: corpse loot and used keys are shown as totals, each on its own line. One expensive key no longer looks like a huge loss per hour.
+- Fixed: the glacite marker stayed on a spot that was already mined.
+
+## 1.5.0
+
+- New: the HOTM Trees tab, with pictures of a tree for every job.
+
+## 1.4.0
+
+- New: Normal and Ironman buttons in the Mining Guide tab.
+
+## 1.3.0
+
+- Prices and the best money methods in the Mining Guide tab update by themselves.
+
+## 1.2.0
+
+- New: the Mining Guide tab. It shows the notes and pictures from your own guide folder.
+
+## 1.1.0
+
+- New: the best mithril and titanium block in the Dwarven Mines.
+- Stats are read live from the tab list.
+- Guide lines only show in the Glacite Tunnels and in mineshafts.
+- The only command is `/bbsm`.
+
+## 1.0.0
+
+- New name: Big Beautiful SkyBlock Mod.
+- New look, with a smooth font, themes, your own colors and four line styles.
+
+## 0.10
+
+- New: a bar for the cooldown of your pickaxe ability, and a text when it is ready.
+- Guide lines start at the crosshair.
+
+## 0.9
+
+- One fixed route past every tungsten vein. A vein is done when 80% is mined.
+- Only clay counts as tungsten, because it gives the most.
+- New settings screen.
+
+## 0.8
+
+- Mineshafts: one route past the gemstones, with the best place to use Pickobulus.
+- Glacite no longer counts in mineshafts.
+
+## 0.7
+
+- New: the money panel, with coins per hour at live prices.
+
+## 0.6
+
+- Mineshafts: a route to the places where corpses can be.
+
+## 0.5 and older
+
+- Guide lines to tungsten and glacite in the Glacite Tunnels.
+- The best tungsten block for your Mining Spread.
+- The jade route.

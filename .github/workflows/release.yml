@@ -1,0 +1,36 @@
+# GitHub builds the mod from the code in this repository, so everybody can see where the download comes from.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: Build and test
+        run: bash gradlew assemble test --console=plain
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: build/libs/big-beautiful-skyblock-mod-*.jar
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          jar="build/libs/big-beautiful-skyblock-mod-${TAG#v}.jar"
+          test -f "$jar"
+          awk -v start="## ${TAG#v}" '$0 == start {on = 1; next} /^## / {on = 0} on' src/main/resources/glacite/updates.md > notes.md
+          printf '\nSHA-256: `%s`\n' "$(sha256sum "$jar" | cut -d' ' -f1)" >> notes.md
+          gh release create "$TAG" "$jar" --title "$TAG" --notes-file notes.md

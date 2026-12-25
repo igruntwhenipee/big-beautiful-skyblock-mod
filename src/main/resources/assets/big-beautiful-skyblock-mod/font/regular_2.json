@@ -1,0 +1,5 @@
+{"providers": [
+	{"type": "ttf", "file": "big-beautiful-skyblock-mod:nunito-400.ttf", "size": 10, "oversample": 2, "shift": [0, 0]},
+	{"type": "reference", "id": "minecraft:include/default"},
+	{"type": "reference", "id": "minecraft:include/unifont"}
+]}
