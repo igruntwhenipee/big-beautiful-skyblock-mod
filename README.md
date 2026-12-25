@@ -1,5 +1,7 @@
 # Big Beautiful SkyBlock Mod
 
+**[Join the Discord](https://discord.gg/3k6Y5eaEDU)** for help, bug reports, ideas and news.
+
 A mining and foraging mod for Hypixel SkyBlock, for Minecraft 26.3 with Fabric. Everything is in one screen: `/bbsm`. The **Mod tutorial** button there shows you around.
 
 - **Guide lines** in the Glacite Tunnels and in mineshafts: tungsten, corpses and gemstones, around walls instead of through them.
