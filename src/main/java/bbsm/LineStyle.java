@@ -33,6 +33,7 @@ final class LineStyle {
 				case GLACITE -> settings.glaciteColor;
 				case GEMSTONE -> settings.gemstoneColor;
 				case CORPSE -> settings.corpseColor;
+				case TREE -> settings.treeColor;
 			};
 		};
 	}

@@ -10,6 +10,7 @@ public final class AbilityTracker {
 			+ "|Anomalous Desire|Hazardous Miner|Tunnel Vision|Vein Seeker";
 	/** Chat mods may add a counter such as "(2)" to repeated messages. */
 	private static final String REPEAT = "(?: \\(\\d+\\))?$";
+	private static final Pattern SWEEP = Pattern.compile("^Sweep(?: Details)?: \\D*([\\d,]+).*$");
 	private static final Pattern SPREAD = Pattern.compile("^Mining Spread: \\D*([\\d,]+).*$");
 	private static final Pattern TAB = Pattern.compile("^(?:" + NAMES + "): (.+)$");
 	private static final Pattern USED = Pattern.compile("^You used your .+ Pickaxe Ability!" + REPEAT);
@@ -160,8 +161,17 @@ public final class AbilityTracker {
 
 	/** The Mining Spread shown in the tab list, or -1. */
 	static int miningSpread(List<String> lines) {
+		return stat(SPREAD, lines);
+	}
+
+	/** The Sweep shown in the tab list, or in the chat line about a cut, or -1. */
+	static int sweep(List<String> lines) {
+		return stat(SWEEP, lines);
+	}
+
+	private static int stat(Pattern pattern, List<String> lines) {
 		for (String line : lines) {
-			Matcher matcher = SPREAD.matcher(clean(line));
+			Matcher matcher = pattern.matcher(clean(line));
 			if (matcher.matches()) return (int) Math.min(10_000, Long.parseLong(matcher.group(1).replace(",", "")));
 		}
 		return -1;

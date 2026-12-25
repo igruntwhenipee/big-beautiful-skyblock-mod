@@ -25,7 +25,7 @@ Prices are for all shards up to level 10, bought at once.
 
 | Shard | Price | Gives | Where |
 | --- | --- | --- | --- |
-| **Crow** | 16.3M%%=96 * buy:SHARD_CROW%% | 50 Sweep on figs | Agatha, 15 coupons each |
+| **Crow** | 16.3M%%=96 * buy:SHARD_CROW%% | 50 Sweep on figs. **Useless from 234 Sweep** | Agatha, 15 coupons each |
 | **Heron** | 11.0M%%=64 * buy:SHARD_HERON%% | 100 Sweep on mangroves | Agatha, 15 coupons each |
 | **Vulture** | 25.1M%%=48 * buy:SHARD_VULTURE%% | 150 Sweep on helix | Miria, 25 coupons each |
 | **Phanflare** | 5.4M%%=96 * buy:SHARD_PHANFLARE%% | 100 Fortune on figs and mangroves | Fig and mangrove Tree Gifts, Lasso |
@@ -35,7 +35,7 @@ Prices are for all shards up to level 10, bought at once.
 | **Seagull** | 14.2M%%=64 * buy:SHARD_SEAGULL%% | The same on mangroves | Mangrove collection 7 |
 | **Hawk** | 17.1M%%=64 * buy:SHARD_HAWK%% | The same on helix | Helix collection 7 |
 
-- **Gecko** makes Crow, Heron and Vulture 20% stronger. It costs a lot for 10 to 30 Sweep, so buy it last.
+- **Gecko** makes Crow, Heron and Vulture 20% stronger. It costs a lot for 30 Sweep on helix, so buy it last.
 
 ## To progress faster
 

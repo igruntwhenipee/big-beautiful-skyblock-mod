@@ -10,6 +10,11 @@
 
 All other trees: as you like.
 
+**The mod shows you:** on Galatea a line leads to the next tree of a fixed round, and one log is marked. Cut that one. It is in the right part of the tree and takes the most logs with your Sweep. Settings: `/bbsm`, **Tree Route**.
+
+- It remembers every tree you look at. So walk through the area once, then the round is complete.
+- Trees with a **Tree Protection Order** can't be cut. The round leaves them out.
+
 ## How much Sweep you need
 
 This many logs fall with one cut:
@@ -20,8 +25,11 @@ This many logs fall with one cut:
 | 5 | 21 | 90 | 230 |
 | 10 | 62 | 230 | 540 |
 | 13 | 102 | 405 | 890 |
+| 16 | 154 | 655 | 1,390 |
+| **20, the most there is** | **234** | **1,055** | **2,190** |
 
 - **Below 300 Sweep cut only figs.** Helix from about 600.
+- **234 Sweep is all you need on figs.** From there you cut 20 logs at once, and they break at once. More Sweep only helps on mangroves and helix.
 - **Don't throw the axe** if you can reach the log. A throw only has half your Sweep.
 
 ## Sweep also makes the axe faster

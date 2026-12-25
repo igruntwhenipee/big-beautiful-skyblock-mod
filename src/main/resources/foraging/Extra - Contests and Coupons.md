@@ -41,7 +41,7 @@ A contest runs for 20 minutes, then the next one starts. Talk to Agatha or Miria
 | **Talisman, Ring, Artifact**, at both | 90 each | 15 Fortune each |
 | **Vulture shards**, Miria | 1,200 | 150 Sweep on helix |
 | **Foraging levels**, at both | 750 each, and 7 prizes | 2 levels each |
-| **Crow or Heron shards**, Agatha | 1,440 or 960 | 50 Sweep on figs or 100 on mangroves |
+| **Heron shards**, Agatha | 960 | 100 Sweep on mangroves. Skip the Crow ones for figs |
 | **Tree Fortune**, for each tree | 4,755, and a lot of logs | 200 Fortune on that tree. The first levels are cheap, the last ones are for the very end |
 
 ## Milestones

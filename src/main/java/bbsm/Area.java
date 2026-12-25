@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Set;
 
 public enum Area {
-	NONE, DWARVEN_MINES, BASE_CAMP, TUNNELS, MINESHAFT;
+	NONE, DWARVEN_MINES, BASE_CAMP, TUNNELS, MINESHAFT, MOONGLADE, TORRHUS;
 
 	/** Places in the Dwarven Mines, for players whose tab list does not show the area. */
 	private static final Set<String> DWARVEN_PLACES = Set.of("Dwarven Mines", "Dwarven Village", "Dwarven Tavern", "The Forge",
@@ -13,7 +13,12 @@ public enum Area {
 			"Palace Bridge", "Royal Palace", "Aristocrat Passage", "Hanging Court", "Grand Library", "Barracks of Heroes",
 			"Miner's Guild", "C&C Minecarts Co.");
 
-	/** Whether the guide lines work here. */
+	/** Whether the guide lines lead to trees here. */
+	public boolean hasTrees() {
+		return this == MOONGLADE || this == TORRHUS;
+	}
+
+	/** Whether the guide lines lead to ore here. */
 	public boolean hasLines() {
 		return this == TUNNELS || this == MINESHAFT;
 	}
@@ -25,6 +30,8 @@ public enum Area {
 			String text = AbilityTracker.clean(line);
 			if (!text.startsWith("Area:")) continue;
 			if (text.contains("Mineshaft")) return MINESHAFT;
+			if (text.contains("Torrhus Canyon")) return TORRHUS;
+			if (text.contains("Moonglade Marsh") || text.contains("Galatea")) return MOONGLADE;
 			if (text.contains("Dwarven Mines")) dwarven = true;
 		}
 		for (String line : sidebar) {

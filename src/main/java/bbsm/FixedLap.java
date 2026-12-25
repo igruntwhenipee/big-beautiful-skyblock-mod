@@ -6,24 +6,32 @@ import java.util.List;
 import java.util.function.IntPredicate;
 import java.util.function.IntToDoubleFunction;
 
-/** One fixed lap past every published tungsten vein. It is always the same, wherever the player starts. */
-final class TungstenRoute {
+/** One fixed lap past every published tungsten vein, or past some trees. It is always the same, wherever the player starts. */
+final class FixedLap {
 	/** For veins the route map does not connect. */
 	private static final double NO_WAY = 2000;
 
 	private final List<Integer> order;
 	private int index = -1;
 
-	TungstenRoute(RouteMap map) {
+	FixedLap(RouteMap map) {
 		order = shortestLap(map);
 	}
 
-	/** The veins as places in the route map, in the order to visit them. */
+	/**
+	 * @param way how far it is between any two places
+	 * @param size how many of the places to visit, those that make the shortest lap
+	 */
+	FixedLap(double[][] way, int size) {
+		order = shortestLap(way, Math.min(size, way.length));
+	}
+
+	/** The numbers of the places, in the order to visit them. */
 	List<Integer> order() {
 		return order;
 	}
 
-	/** The number of the next vein, or 0 before the route was joined. */
+	/** Which stop of the lap comes next, or 0 before the lap was joined. */
 	int position() {
 		return index + 1;
 	}
@@ -34,10 +42,10 @@ final class TungstenRoute {
 	}
 
 	/**
-	 * The next vein of the lap.
+	 * The next place of the lap.
 	 *
-	 * @param distance how far the player is from a place in the route map
-	 * @param skip veins that are mined or out of reach
+	 * @param distance how far the player is from a place
+	 * @param skip places that are used up or out of reach
 	 * @return -1 if all are to be skipped
 	 */
 	int next(IntToDoubleFunction distance, IntPredicate skip) {
@@ -74,22 +82,26 @@ final class TungstenRoute {
 		for (int a = 0; a < count; a++) {
 			for (int b = 0; b < a; b++) way[a][b] = way[b][a] = Math.min(way[a][b], way[b][a]);
 		}
-		List<Integer> best = null;
+		return shortestLap(way, count).stream().map(veins::get).toList();
+	}
+
+	private static List<Integer> shortestLap(double[][] way, int size) {
+		List<Integer> best = List.of();
 		double shortest = Double.MAX_VALUE;
-		for (int start = 0; start < count; start++) {
-			List<Integer> lap = improve(closestFirst(start, way), way);
+		for (int start = 0; start < way.length && size > 0; start++) {
+			List<Integer> lap = improve(closestFirst(start, way, size), way);
 			double length = length(lap, way);
 			if (length < shortest - 1e-6) {
 				shortest = length;
 				best = lap;
 			}
 		}
-		return best == null ? List.of() : best.stream().map(veins::get).toList();
+		return best;
 	}
 
-	private static List<Integer> closestFirst(int start, double[][] way) {
+	private static List<Integer> closestFirst(int start, double[][] way, int size) {
 		List<Integer> lap = new ArrayList<>(List.of(start));
-		while (lap.size() < way.length) {
+		while (lap.size() < size) {
 			int best = -1;
 			for (int i = 0; i < way.length; i++) {
 				if (!lap.contains(i) && (best < 0 || way[lap.getLast()][i] < way[lap.getLast()][best])) best = i;

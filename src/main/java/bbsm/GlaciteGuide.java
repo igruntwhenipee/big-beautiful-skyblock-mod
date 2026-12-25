@@ -159,7 +159,8 @@ public final class GlaciteGuide implements ClientModInitializer {
 			resource("mineshaft-corpses.txt"));
 	private final List<Stop> glaciteSpots = JadeRoute.read(resource("glacite-spots.txt"));
 	private final JadeRoute jadeRoute = new JadeRoute(resource("jade-route.txt"));
-	private final TungstenRoute tungstenRoute = new TungstenRoute(tunnelRoutes);
+	private final FixedLap tungstenRoute = new FixedLap(tunnelRoutes);
+	private final TreeGuide trees = new TreeGuide(GlaciteGuide::resource);
 	private final Set<OreKind> hinted = EnumSet.noneOf(OreKind.class);
 	private final Random random = new Random();
 
@@ -212,6 +213,8 @@ public final class GlaciteGuide implements ClientModInitializer {
 	private int shaftMost;
 	private int nothingInView;
 	private int tabSpread = -1;
+	/** From the tab list or the last cut, or -1. */
+	private int sweep = -1;
 	private boolean spreadHinted;
 	/** Seen veins the player has skipped, by the block that was targeted. */
 	private final Map<BlockPos, Long> startedUntil = new HashMap<>();
@@ -324,7 +327,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 
 	/** Where the ability is of use, and elsewhere while it recharges. */
 	private boolean showAbility() {
-		return onSkyblock && (area != Area.NONE || ability.known() && !ability.isReady());
+		return onSkyblock && (area != Area.NONE && !area.hasTrees() || ability.known() && !ability.isReady());
 	}
 
 	AbilityTracker ability() {
@@ -343,7 +346,11 @@ public final class GlaciteGuide implements ClientModInitializer {
 		return path;
 	}
 
-	TungstenRoute tungstenRoute() {
+	TreeGuide trees() {
+		return trees;
+	}
+
+	FixedLap tungstenRoute() {
 		return tungstenRoute;
 	}
 
@@ -439,6 +446,8 @@ public final class GlaciteGuide implements ClientModInitializer {
 	private void onMessage(Component message, boolean overlay) {
 		if (overlay) return;
 		ability.onChat(message.getString());
+		int cutWith = AbilityTracker.sweep(List.of(message.getString()));
+		if (cutWith >= 0) sweep = cutWith;
 		money.onChat(message);
 		gear.onText(message.getString());
 		LocalPlayer player = Minecraft.getInstance().player;
@@ -465,6 +474,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 			brokenUntil.clear();
 			mostIce.clear();
 			tungstenRoute.restart();
+			trees.leave();
 			shaftVein = null;
 			shaftMost = 0;
 			visited.clear();
@@ -495,6 +505,8 @@ public final class GlaciteGuide implements ClientModInitializer {
 			List<String> sidebar = sidebarLines(level.getScoreboard());
 			ability.onTabList(tabList);
 			tabSpread = AbilityTracker.miningSpread(tabList);
+			int shownSweep = AbilityTracker.sweep(tabList);
+			if (shownSweep >= 0) sweep = shownSweep;
 			money.stats.onTabList(tabList);
 			Objective title = level.getScoreboard().getDisplayObjective(DisplaySlot.SIDEBAR);
 			onSkyblock = title != null && AbilityTracker.clean(title.getDisplayName().getString()).contains("SKYBLOCK");
@@ -513,6 +525,10 @@ public final class GlaciteGuide implements ClientModInitializer {
 		if (settings.mithril && area == Area.DWARVEN_MINES) {
 			mithril.tick(level, player, hitAt.keySet(), miningSpread(), money.stats.get("Mining Speed"), money.prices, settings.npcPrices, ticks);
 		} else mithril.clear();
+		if (settings.enabled && settings.trees && area.hasTrees()) {
+			followTrees(level, player, System.currentTimeMillis());
+			return;
+		}
 		if (!settings.enabled || !area.hasLines()) {
 			setTarget(null);
 			return;
@@ -555,6 +571,29 @@ public final class GlaciteGuide implements ClientModInitializer {
 		}
 		followPath(level, player);
 		if (ticks % SAVE_EVERY_TICKS == 0) save();
+	}
+
+	/** On Galatea: the line to the next tree of the round, and the log to cut. */
+	private void followTrees(ClientLevel level, LocalPlayer player, long now) {
+		try {
+			trees.enter(area, folder);
+			look(level, player, now);
+			if (target != null && level.isLoaded(target.pos()) && target.pos().closerToCenterThan(player.getEyePosition(), RECHECK_RANGE)
+					&& !trees.isLog(level, target.pos())) repick = true;
+			if (ticks % 10 == 0 || repick) {
+				repick = false;
+				tunnelSearch = trees.map().search(player.position().add(0, 0.6, 0), (a, b) -> clear(level, player, a, b));
+				TreeKind kind = area == Area.TORRHUS ? TreeKind.HELIX : settings.mangrove ? TreeKind.MANGROVE : TreeKind.FIG;
+				setTarget(trees.pick(level, player.getEyePosition(), kind, settings.treeRound, sweep >= 0 ? sweep : settings.sweep,
+						target == null ? null : target.pos(), now));
+				if (target == null && ticks % 100 == 0 && hinted.add(OreKind.TREE)) {
+					say(player, "No " + kind.label.toLowerCase() + " trees known here yet. Look at some and I will remember them.");
+				}
+			}
+		} catch (IOException e) {
+			LOGGER.warn("Could not read or write the trees", e);
+		}
+		followPath(level, player);
 	}
 
 	// ---- Choosing a target ----
@@ -946,7 +985,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 	}
 
 	/** Blocks with an open side, the others can't be hit yet. */
-	private static List<BlockPos> exposed(ClientLevel level, Collection<BlockPos> ore) {
+	static List<BlockPos> exposed(ClientLevel level, Collection<BlockPos> ore) {
 		List<BlockPos> result = new ArrayList<>();
 		for (BlockPos pos : ore) {
 			for (Direction side : Direction.values()) {
@@ -1012,7 +1051,8 @@ public final class GlaciteGuide implements ClientModInitializer {
 	void skip() {
 		if (target == null) return;
 		long now = System.currentTimeMillis();
-		if (target.kind() == OreKind.GLACITE && spot != null) markSpotUsed(now);
+		if (target.kind() == OreKind.TREE) trees.skip(now);
+		else if (target.kind() == OreKind.GLACITE && spot != null) markSpotUsed(now);
 		else if (target.kind() == OreKind.CORPSE) corpses.skip(target.pos());
 		else if (target.kind() == OreKind.GEMSTONE && area == Area.MINESHAFT) {
 			visited.add(target.pos());
@@ -1139,7 +1179,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 		// Nearby the exact path takes over, so only a route that was left or is old gets replaced.
 		boolean oldRoute = newGoal || line == null || ticks - pathTick >= REFRESH_TICKS * 3 || offPath > OFF_PATH * 2;
 		if (!pathIsExact && tunnelSearch != null && oldRoute && (newGoal || ticks % 10 == 0)) {
-			List<Vec3> route = tunnelSearch.pathTo(tunnelRoutes.nearest(goal));
+			List<Vec3> route = tunnelSearch.pathTo((area.hasTrees() ? trees.map() : tunnelRoutes).nearest(goal));
 			if (!route.isEmpty()) {
 				route.add(Vec3.atCenterOf(goal));
 				setPath(PathSearch.round(route, (a, b) -> clear(level, player, a, b)));
@@ -1226,6 +1266,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 			BlockHitResult hit = level.clip(new ClipContext(eye, end, shape, ClipContext.Fluid.NONE, player));
 			if (hit.getType() == HitResult.Type.BLOCK) remember(level, hit.getBlockPos(), now);
 		}
+		if (area.hasTrees()) return;
 		// Blocks mined to air no longer stop a ray, so check the ones within arm's reach directly.
 		for (BlockPos pos : memory.within(eye.x, eye.y, eye.z, RECHECK_RANGE)) {
 			if (kindOf(level.getBlockState(pos)) == null) memory.sawMined(pos, now);
@@ -1241,6 +1282,10 @@ public final class GlaciteGuide implements ClientModInitializer {
 	}
 
 	private void remember(ClientLevel level, BlockPos pos, long now) {
+		if (area.hasTrees()) {
+			trees.saw(level, pos);
+			return;
+		}
 		OreKind kind = kindOf(level.getBlockState(pos));
 		if (kind != null) {
 			memory.saw(pos, kind);
@@ -1455,6 +1500,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 		return switch (target.kind()) {
 			case GLACITE -> spot != null ? "Aim Pickobulus" : "Glacite x" + target.size();
 			case TUNGSTEN -> "Tungsten";
+			case TREE -> trees.label() + (target.size() > 1 ? " x" + target.size() : "");
 			case GEMSTONE -> area != Area.MINESHAFT ? "Jade route"
 					: ability.isReady() && Vec3.atCenterOf(target.pos()).distanceTo(camera) < BOOST_RANGE ? "Use Mining Speed Boost" : Mineshafts.gemName(layout) + (target.size() > 1 ? " x" + target.size() : "");
 			case CORPSE -> corpseLabel(corpses == null ? null : corpses.spots().stream()
@@ -1488,6 +1534,10 @@ public final class GlaciteGuide implements ClientModInitializer {
 		MithrilPlan.Pick best = mithril.best();
 		if (target == null && best == null) return List.of();
 		List<InfoPanel.Line> lines = new ArrayList<>();
+		if (target != null && target.kind() == OreKind.TREE) {
+			return List.of(new InfoPanel.Line("Tree Route", Look.TEXT), new InfoPanel.Line(label() + "  " + Math.round(remaining) + "m", panelAccent()),
+					new InfoPanel.Line(trees.progress(), 0xFFFFFFFF));
+		}
 		lines.add(new InfoPanel.Line("Mining Guide", Look.TEXT));
 		if (best != null) lines.add(new InfoPanel.Line(mithrilName(best) + ", breaks " + best.blocks(), panelAccent()));
 		else lines.add(new InfoPanel.Line(label() + "  " + Math.round(remaining) + "m", panelAccent()));
@@ -1563,6 +1613,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 									+ ", target: " + (target == null ? "none" : target.kind() + " at "
 									+ target.pos().toShortString())
 									+ ", path points: " + path.size()
+									+ (area.hasTrees() ? ", Sweep: " + sweep + ", " + trees.progress() + ", trees known: " + trees.trees().size() : "")
 									+ (corpses == null ? "" : ", corpses left: " + corpses.leftText(true))
 									+ ", blocks seen: " + memory.count(OreKind.TUNGSTEN) + " tungsten, "
 									+ memory.count(OreKind.GLACITE) + " glacite"));
@@ -1576,10 +1627,17 @@ public final class GlaciteGuide implements ClientModInitializer {
 							return 1;
 						})))
 						.then(ClientCommands.literal("clear").executes(context -> {
+							if (area.hasTrees()) {
+								try {
+									trees.forget();
+								} catch (IOException e) {
+									LOGGER.warn("Could not forget the trees", e);
+								}
+							}
 							memory.clear();
 							setTarget(null);
 							save();
-							context.getSource().sendFeedback(text("Forgot the veins seen here"));
+							context.getSource().sendFeedback(text(area.hasTrees() ? "Forgot the trees seen here" : "Forgot the veins seen here"));
 							return 1;
 						}))));
 	}

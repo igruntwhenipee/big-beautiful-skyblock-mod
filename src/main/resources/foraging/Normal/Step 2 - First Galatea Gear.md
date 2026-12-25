@@ -8,7 +8,7 @@ saved prices: 2026-12-24, live in the game
 1. Talk to **Swoop** in Tangleburg, he explains Sweep. He gives you a free axe, keep the Treecapitator.
 2. Talk to **Hina**, she opens the Heart of the Forest. Put the token in **Sweep**.
 3. Do David's hunting lessons for **David's Cloak**. It gets up to 100 Sweep, for how many **different** attributes you have. So take one of every shard you can get: [[Extra - Hunting|Hunting]].
-4. Cut **only fig trees**. How: [[Extra - How to Cut Trees|How to Cut Trees]].
+4. Cut **only fig trees**, in the round the mod shows you. How: [[Extra - How to Cut Trees|How to Cut Trees]].
 5. Type `/chapters` and follow the list. Chapters 1 to 4 are easy and give 5,500 HotF XP.
 6. Join **Agatha's contests** from the first day. Even the lowest bracket gives 10,000 Foraging XP, as much as 670 fig logs.
 

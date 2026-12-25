@@ -12,11 +12,11 @@ import java.util.function.BiPredicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
 
-/** The walkable routes of the Glacite Tunnels, with the published tungsten veins marked on them. */
+/** The walkable routes of an area, with the published tungsten veins or the protected trees marked on them. */
 public final class RouteMap {
 	private static final int ENTRY_POINTS = 8;
 
-	public record Node(BlockPos pos, boolean tungsten, int[] next) {
+	public record Node(BlockPos pos, boolean tungsten, boolean blocked, int[] next) {
 		Vec3 point() {
 			return new Vec3(pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5);
 		}
@@ -24,7 +24,7 @@ public final class RouteMap {
 
 	private final List<Node> nodes = new ArrayList<>();
 
-	/** Lines are "id x y z TUNGSTEN|- neighbour,neighbour". */
+	/** Lines are "id x y z TUNGSTEN|PROTECTED|- neighbour,neighbour". */
 	public RouteMap(List<String> lines) {
 		Map<String, Integer> index = new HashMap<>();
 		for (String line : lines) index.put(line.split(" ")[0], index.size());
@@ -33,7 +33,7 @@ public final class RouteMap {
 			int[] next = parts.length < 6 ? new int[0]
 					: Arrays.stream(parts[5].split(",")).filter(index::containsKey).mapToInt(index::get).toArray();
 			nodes.add(new Node(new BlockPos(Integer.parseInt(parts[1]), Integer.parseInt(parts[2]),
-					Integer.parseInt(parts[3])), parts[4].equals("TUNGSTEN"), next));
+					Integer.parseInt(parts[3])), parts[4].equals("TUNGSTEN"), parts[4].equals("PROTECTED"), next));
 		}
 	}
 

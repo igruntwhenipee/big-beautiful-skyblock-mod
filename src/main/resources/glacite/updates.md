@@ -1,3 +1,11 @@
+## 1.13.0
+
+- New: **Tree Route**. On Galatea a guide line leads you around one fixed round of fig, mangrove or helix trees
+- One log is marked: the one in the right part of the tree that cuts the most with your Sweep
+- The mod remembers every tree you look at. Walk through an area once and the round is complete
+- Trees with a Tree Protection Order are left out
+- Foraging Guide: figs get no better after 234 Sweep, so Crow shards are not worth buying
+- Foraging Guide: how to cut in a round, what sea creatures are worth, and what accessories cost
 ## 1.12.1
 
 - The Foraging Guide has 18 pages now. New: **Hunting**, and **Critter Safari** with all 37 critters

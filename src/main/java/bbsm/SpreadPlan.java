@@ -39,9 +39,13 @@ public final class SpreadPlan {
 	 */
 	public static Break best(Collection<BlockPos> ore, Collection<BlockPos> reachable, Set<BlockPos> started, int spread, Vec3 from,
 			BlockPos previous) {
+		return bestOf(ore, reachable, started, blocksPerHit(spread), from, previous);
+	}
+
+	/** The same with the number of blocks one hit breaks, which for logs comes from Sweep. */
+	static Break bestOf(Collection<BlockPos> ore, Collection<BlockPos> reachable, Set<BlockPos> started, int full, Vec3 from, BlockPos previous) {
 		Set<BlockPos> fresh = new HashSet<>(ore);
 		fresh.removeAll(started);
-		int full = blocksPerHit(spread);
 		int worth = (int) Math.ceil(full * WORTH);
 		if (previous != null && reachable.contains(previous) && previous.closerToCenterThan(from, KEEP_RANGE)) {
 			return new Break(previous, take(fresh, previous, full));

@@ -373,7 +373,7 @@ class GlaciteGuideTest {
 	void tungstenRouteIsOneFixedLap() throws Exception {
 		RouteMap map = new RouteMap(data("tunnels.txt"));
 		long start = System.nanoTime();
-		TungstenRoute route = new TungstenRoute(map);
+		FixedLap route = new FixedLap(map);
 		List<Integer> order = route.order();
 		double lap = 0;
 		for (int i = 0; i < order.size(); i++) {
@@ -383,7 +383,7 @@ class GlaciteGuideTest {
 				(System.nanoTime() - start) / 1_000_000);
 		assertEquals(43, order.size());
 		assertEquals(43, new HashSet<>(order).size());
-		assertEquals(order, new TungstenRoute(map).order());
+		assertEquals(order, new FixedLap(map).order());
 
 		// Joins at the closest vein, then keeps to the order however far away the next one is.
 		int first = order.get(10), second = order.get(11), third = order.get(12);

@@ -78,7 +78,7 @@ final class MoneyTracker {
 		if (busyMillis > 0 && now - busyMillis < IDLE_MILLIS) {
 			earnings.spend(now - minedMillis < SAME_MATERIAL_MILLIS ? material : null, passed);
 		}
-		shown = area != Area.NONE || busyMillis > 0 && now - busyMillis < SACK_MILLIS;
+		shown = area != Area.NONE && !area.hasTrees() || busyMillis > 0 && now - busyMillis < SACK_MILLIS;
 	}
 
 	/** Call this often while the mining guide is open. */

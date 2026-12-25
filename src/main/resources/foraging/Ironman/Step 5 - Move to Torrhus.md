@@ -27,6 +27,6 @@ One **Helixis** is 25,600 helix logs.
 4. **Winding Ivy** from milestone IV: 250 coupons, 10 Sweep for your pet.
 5. **Sloth pet:** 20 coupons, and 180 more for the claws up to Legendary.
 
-- **Light logs first, then the red ones.** The other way round you lose half.
+- **Light logs first, then the red ones.** The other way round you lose half. The mod marks the right log, and remembers every helix tree you look at for the round.
 
 > **Done when:** you hold a Helix Chopper and wear Helix Armor.

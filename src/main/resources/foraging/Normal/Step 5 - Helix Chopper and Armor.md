@@ -31,7 +31,8 @@ saved prices: 2026-12-24, live in the game
 
 ## 3. Cut helix trees the right way
 
-- **Light logs first, then the red ones.** The other way round you lose half.
+- **Light logs first, then the red ones.** The other way round you lose half. The mod marks the right log.
+- **Walk through the canyon once and look at the trees.** The mod remembers them and makes the round from the 17 that stand closest together.
 - Take the big trees in contests.
 - Buy **Miria's Power** (200 coupons, 25 Sweep) and the **Helix Personal Best** (36 coupons).
 

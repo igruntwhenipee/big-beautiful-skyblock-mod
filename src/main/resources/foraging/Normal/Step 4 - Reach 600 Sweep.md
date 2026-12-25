@@ -3,7 +3,9 @@ saved prices: 2026-12-24, live in the game
 ---
 > **Goal:** enough Sweep for helix trees. The wiki's guide says about 600.
 
-Stay on fig trees while you get these. From 300 Sweep on, mangroves work too.
+Stay on fig trees while you get these. **At 234 Sweep figs are done**, they can't get faster. What you buy after that is for mangroves and helix.
+
+- Figs pay more than mangroves per hour. Cut mangroves for the chapters and in contests, where they give twice the points: `/bbsm`, **Tree Route**, **Mangrove**.
 
 ## 1. Sweep, the best for your coins first
 
@@ -15,10 +17,9 @@ Stay on fig trees while you get these. From 300 Sweep on, mangroves work too.
 | **48 Hummingbird shards** | 1.6M%%=48 * buy:SHARD_HUMMINGBIRD%% | One log more with every cut |
 | **64 Mochibear shards** | 3.4M%%=64 * buy:SHARD_MOCHIBEAR%% | 30 Sweep when you don't throw the axe |
 | **96 Groundhog and 96 Phanpyre shards** | 10.9M%%=96 * buy:SHARD_GROUNDHOG + 96 * buy:SHARD_PHANPYRE%% | 10 Sweep, one works by day and one by night |
-| **96 Crow shards** | 16.3M%%=96 * buy:SHARD_CROW%% | 50 Sweep on fig trees |
 
 - **You can buy coupons at the Bazaar.** But every level of Agatha's Power also needs a higher milestone, and that only counts coupons from contests.
-- Crow shards cost 15 coupons each at Agatha. Compare before you buy.
+- **Skip Crow shards.** They give 50 Sweep, but only on figs, and there you are at the maximum anyway.
 - **David's Cloak is Sweep for almost nothing:** get one of every cheap shard, only the number of different attributes counts.
 - **Swoop** gives Sweep for your Tree Gifts, up to 42. Go and claim it.
 - Shards need Hunting: Common 0, Uncommon 5, Rare 10, Epic 15.

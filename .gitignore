@@ -48,5 +48,7 @@ tools/
 # Made by other players who gave no licence for them, see CREDITS.txt
 src/main/resources/glacite/glacite-spots.txt
 src/main/resources/glacite/jade-route.txt
+# Has another licence (LGPL), see CREDITS.txt
+src/main/resources/glacite/tree-spots.txt
 # Uses some of those places
 src/gametest/java/

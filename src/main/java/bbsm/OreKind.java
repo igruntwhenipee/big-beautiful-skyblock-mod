@@ -7,7 +7,8 @@ public enum OreKind {
 	// It is not known whether gemstones grow back in a mineshaft. Seeing one again makes it count again.
 	GEMSTONE("Gemstone", 0xFFFF6BD6, 1, 60 * 60_000),
 	/** Not an ore, but guided to all the same. */
-	CORPSE("Corpse", 0xFFB79CFF, 1, 0);
+	CORPSE("Corpse", 0xFFB79CFF, 1, 0),
+	TREE("Tree", 0xFF8BE36B, 1, 95_000);
 
 	public final String label;
 	public final int color;

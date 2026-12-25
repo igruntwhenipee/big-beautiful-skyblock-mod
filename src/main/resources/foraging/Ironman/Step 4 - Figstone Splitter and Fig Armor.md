@@ -1,5 +1,7 @@
 > **Goal:** the best axe and armor of the Moonglade Marsh.
 
+**At 234 Sweep figs are done**, more Sweep doesn't make them faster. From there on Fortune is all that counts. The mod shows the round of trees: `/bbsm`, **Tree Route**.
+
 One **Figstone** is 160 Enchanted Fig Logs, that is 25,600 fig logs. Foraging Fortune makes more logs out of every cut, so get Fortune early.
 
 ## 1. In this order
@@ -31,6 +33,6 @@ Every piece gives the same, so the cheap ones come first.
 - **David's Cloak:** one of every shard you catch goes in, the number of different attributes counts.
 - **Rosemary's shop,** for Forest Essence: Forest Training to 2, Lumberjack to 5, then Frog's Spirit. That one puts a double jump on your foraging boots.
 - **Frog pet:** 20 coupons for a Common one, 120 more and 260,000 coins make it Epic. Before Epic it does almost nothing.
-- **Coupons:** first Agatha's Power, then the Personal Bests, then the Frog, then Crow shards.
+- **Coupons:** first Agatha's Power, then the Personal Bests, then the Frog. Skip Crow shards, they only help on figs.
 
 > **Done when:** you have the Splitter, two or more pieces of Fig Armor and HotF 4.

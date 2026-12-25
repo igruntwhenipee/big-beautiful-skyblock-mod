@@ -3,7 +3,7 @@ saved prices: 2026-12-24, live in the game
 ---
 > **Goal:** the best of everything. Go from top to bottom, the best for your coins comes first.
 
-- **At HotF 8:** the perks Forest Speed and Forest Strength turn your Speed and Strength into Sweep and Fortune, up to 500 Speed and 1,000 Strength. At level 50 that is 50 of each from Speed and 50 from Strength. An accessory power with Strength, like Demonic, and tuning on Speed get you there.
+- **At HotF 8:** the perks Forest Speed and Forest Strength turn your Speed and Strength into Sweep and Fortune, up to 500 Speed and 1,000 Strength. At level 50 that is 50 of each from Speed and 50 from Strength. An accessory power with Strength, like Demonic, and tuning on Speed get you there. **Accessories are cheap at first:** 300 points cost about 14M, 400 about 27M, from there it gets expensive.
 
 ## 1. Axe and armor
 
@@ -54,6 +54,6 @@ saved prices: 2026-12-24, live in the game
 | **48 Bambloom** | 8.7M%%=48 * buy:SHARD_BAMBLOOM%% | 100 Fortune on every tree |
 | **64 Hawk** | 17.1M%%=64 * buy:SHARD_HAWK%% | Up to 80 Fortune on helix, grows with your collection |
 | **64 Woodpecker** | 18.9M%%=64 * buy:SHARD_WOODPECKER%% | 1% chance to fell a whole helix tree |
-| **48 Gecko**, from Kiara | 28.8M | Vulture, Crow and Heron get 20% stronger |
+| **48 Gecko**, from Kiara | 28.8M | Vulture gets 20% stronger: 30 Sweep more on helix |
 
 > **Done when:** Helix gear with stars, gems and boosters, a Jade Dragon, and every shard here maxed.

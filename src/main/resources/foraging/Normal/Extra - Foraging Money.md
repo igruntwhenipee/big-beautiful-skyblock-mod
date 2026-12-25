@@ -18,6 +18,8 @@ Sold at once at the Bazaar as enchanted logs, before tax.
 - **Good players make far more.** On the Foraging Islands Discord they say about 34 million an hour early on and 70 to 90 million with maxed gear, at 12 to 15 trees a minute.
 - So after gear, a good route counts most: an empty lobby, a fixed round of trees, and teleporting instead of walking.
 - **Use the weather.** In Moonglade it changes every hour from :35 to :55. Every third time is a Thunderstorm: 25 Fortune and 10% more Forest Whispers.
+- **Stay in one round.** `/bbsm`, **Tree Route** leads you around 17 trees. When you finish, the first one is back.
+- **Figs from 234 Sweep, helix from about 600.** On figs more Sweep earns nothing more, on helix every step does.
 - Trees in The Park pay very little. Leave them once you are Foraging 12.
 
 ## Hunting pays more than cutting at first
@@ -38,6 +40,8 @@ Measured by SkyCofl on 2026-12-24, all players together. It pays in shards, so l
 - How each one works: [[Extra - Hunting|Hunting]] and [[Extra - Critter Safari|Critter Safari]].
 - Easy to start: the **pandas**. They need no gear and no HotF.
 - Your own Sweep and route decide when cutting overtakes this.
+
+**What a sea creature is worth:** 8k in the Moonglade Marsh and 4k in the Torrhus Canyon without Magic Find. With 100 Magic Find and 100 Tracking 29k and 13k. So fish in Moonglade.
 
 ## Coupons and prizes
 
