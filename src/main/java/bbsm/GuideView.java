@@ -38,14 +38,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
-import net.minecraft.world.item.component.ItemLore;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -77,21 +74,26 @@ final class GuideView {
 	private final GuideFolder folder;
 	private final MoneyTracker money;
 	private final SkyCrypt skyCrypt;
+	private final Gear gear;
 	private final Settings settings;
 	private final GuidePictures pictures = new GuidePictures();
 	/** Called when another page or list is opened. */
 	private final Runnable turned;
-	private static final String NO_KEY = """
-			This tab looks at your own profile and says which step of the guide you are on and what to get next. It gets the profile from SkyCrypt, \
-			and for that you need a free key of your own.
+	private static final String FROM_GAME = """
+			## Where this comes from
 
-			1. Log in on sky.shiiyu.moe and get an API key on the developer page of your dashboard.
-			2. Copy it and click **Paste my key**.
+			From the menus you opened, remembered on this computer%s. Nothing is sent anywhere.
 
-			- The mod keeps the key in its settings file on this computer. Never show it to anybody.
-			- With a key, this tab sends your player id to SkyCrypt while it is open. Without one, the mod sends nothing about you.
+			- Bought something new? Wear it, carry it or open its menu again.
+			- Your wardrobe, equipment sets, ender chest and backpacks count, too, once you open them. Other chests don't.
+			- You are set to **%s**. The buttons in the Mining Guide tab change that.
 			""";
-	private boolean pasteFailed;
+	private static final String NO_KEY = """
+			## SkyCrypt, not needed
+
+			With a free key from sky.shiiyu.moe, this tab can read your profile there instead of from your menus. Then it sends your player id to \
+			SkyCrypt while it is open. The key stays in the settings file on this computer. Never show it to anybody.
+			""";	private boolean pasteFailed;
 	private final List<Piece> pieces = new ArrayList<>();
 	/** The methods that are folded out, and the rows to click by their method. */
 	private final Set<String> unfolded = new HashSet<>();
@@ -101,14 +103,15 @@ final class GuideView {
 	/** {@link Config#GUIDE} or {@link Config#TREES} */
 	private String tab = Config.GUIDE;
 	private Content content;
-	private long priceVersion, profileVersion;
+	private long priceVersion, profileVersion, gearVersion;
 	/** The open page, with its prices. */
 	private LiveNote note;
 	private int width, height;
 	/** The file of the picture that fills the window, or null. */
 	private String large;
 
-	GuideView(GuideFolder folder, MoneyTracker money, SkyCrypt skyCrypt, Settings settings, Runnable turned) {
+	GuideView(GuideFolder folder, MoneyTracker money, SkyCrypt skyCrypt, Gear gear, Settings settings, Runnable turned) {
+		this.gear = gear;
 		this.skyCrypt = skyCrypt;
 		this.folder = folder;
 		this.money = money;
@@ -131,7 +134,9 @@ final class GuideView {
 		if (tab.equals(Config.NEXT)) {
 			skyCrypt.update(settings.skyCryptKey, Minecraft.getInstance().getUser().getProfileId(), System.currentTimeMillis());
 		}
-		if (content == folder.content() && priceVersion == money.prices.version() && profileVersion == skyCrypt.version()) return false;
+		if (content == folder.content() && priceVersion == money.prices.version() && profileVersion == skyCrypt.version()
+				&& gearVersion == gear.version()) return false;
+		gearVersion = gear.version();
 		profileVersion = skyCrypt.version();
 		content = folder.content();
 		priceVersion = money.prices.version();
@@ -250,21 +255,36 @@ final class GuideView {
 	}
 
 	private static Profile.Item read(ItemStack stack) {
-		List<String> lore = new ArrayList<>(stack.getOrDefault(DataComponents.LORE, ItemLore.EMPTY).lines().stream().map(Component::getString).toList());
-		// Its text may not say so.
-		if (stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().contains("divan_powder_coating")) lore.add("Divan's Powder Coating");
-		return new Profile.Item(AbilityTracker.clean(stack.getHoverName().getString()).toLowerCase(Locale.ROOT), lore);
+		return new Profile.Item(AbilityTracker.clean(stack.getHoverName().getString()).toLowerCase(Locale.ROOT), Gear.thing(stack).lore());
 	}
 
 	/** The calculator. SkyCrypt wants to be named and linked wherever its data is shown. */
 	private void layOutNext() {
-		Profile profile = skyCrypt.profile();
+		boolean hasKey = !settings.skyCryptKey.isEmpty(), fromSkyCrypt = skyCrypt.profile() != null;
+		Profile profile = fromSkyCrypt ? skyCrypt.profile() : gear.profile(settings.guideIronman);
+		if (skyCrypt.problem() != null) layOutPage(GuideText.read("> [!warning] No new data\n> " + skyCrypt.problem() + " It tries again every minute.\n"));
+		List<String> toOpen = fromSkyCrypt ? List.of() : gear.toOpen();
+		if (!toOpen.isEmpty()) {
+			layOutPage(GuideText.read("## Open these menus once\n\n" + (profile == null ? "Then this tab says what to get next." : "Until then, things you have may show up as missing.")
+					+ " The mod remembers what it sees.\n\n" + toOpen.stream().map(line -> "- " + line + "\n").collect(Collectors.joining())));
+		}
+		if (!fromSkyCrypt && gear.asksForHotm()) {
+			entry("experience_bottle", null, "My HOTM level", () -> gear.ownHotm() == 0 ? "Click to set it" : "" + gear.ownHotm(), gear::nextOwnHotm);
+		}
+		if (profile != null) {
+			Path home = folder.folder();
+			note = new LiveNote(Upgrades.page(profile, money.prices, step -> shown(content.pages(), home, Config.GUIDE, profile.ironman).stream()
+					.filter(page -> ("Step " + step).equals(page.step())).map(page -> page.step() + ": " + title(page.name()))
+					.findFirst().orElse("Step " + step)), money.prices);
+			layOutPage(GuideText.read(note.text));
+		}
 		ItemStack stack = drill();
-		List<Block> drill = GuideText.read(new LiveNote(Upgrades.drillPage(stack.isEmpty() ? null : read(stack), AbilityTracker.clean(stack.getHoverName().getString()),
-				profile == null ? settings.guideIronman : profile.ironman, money.prices), money.prices).text);
-		if (profile == null) layOutPage(drill);
-		String problem = skyCrypt.problem();
-		if (settings.skyCryptKey.isEmpty()) {
+		layOutPage(GuideText.read(new LiveNote(Upgrades.drillPage(stack.isEmpty() ? null : read(stack), AbilityTracker.clean(stack.getHoverName().getString()),
+				profile == null ? settings.guideIronman : profile.ironman, money.prices), money.prices).text));
+		layOutPage(GuideText.read(fromSkyCrypt ? "Data from SkyCrypt, read at " + clock(skyCrypt.readAt())
+				+ ". This mod is not affiliated with or endorsed by Hypixel or SkyCrypt." : FROM_GAME.formatted(
+				gear.profileName().isEmpty() ? "" : " for your profile **" + gear.profileName() + "**", settings.guideIronman ? "Ironman" : "Normal")));
+		if (!hasKey) {
 			layOutPage(GuideText.read(NO_KEY));
 			entry("name_tag", null, "Paste my key", () -> pasteFailed ? "That is no SkyCrypt key" : "From the clipboard", () -> {
 				String key = Minecraft.getInstance().keyboardHandler.getClipboard().trim();
@@ -273,28 +293,15 @@ final class GuideView {
 				settings.skyCryptKey = key;
 				skyCrypt.restart();
 			});
-		} else {
-			if (problem != null) layOutPage(GuideText.read("> [!warning] No new data\n> " + problem + " It tries again every minute.\n"));
-			if (profile != null) {
-				Path home = folder.folder();
-				note = new LiveNote(Upgrades.page(profile, money.prices, step -> shown(content.pages(), home, Config.GUIDE, profile.ironman).stream()
-						.filter(page -> ("Step " + step).equals(page.step())).map(page -> page.step() + ": " + title(page.name()))
-						.findFirst().orElse("Step " + step)), money.prices);
-				layOutPage(GuideText.read(note.text));
-				layOutPage(drill);
-			} else if (problem == null) layOutPage(GuideText.read("Reading your profile..."));
-			layOutPage(GuideText.read("Data from SkyCrypt" + (profile == null ? "" : ", read at " + clock(skyCrypt.readAt()))
-					+ ". This mod is not affiliated with or endorsed by Hypixel or SkyCrypt."));
+			return;
 		}
 		entry("ender_eye", null, "Open my SkyCrypt page", () -> "sky.shiiyu.moe",
 				() -> Blaze3D.openUri(URI.create("https://sky.shiiyu.moe/stats/" + Minecraft.getInstance().getUser().getProfileId())));
-		if (settings.skyCryptKey.isEmpty()) return;
 		entry("barrier", null, "Remove my key", () -> "", () -> {
 			settings.skyCryptKey = "";
 			skyCrypt.restart();
 		});
 	}
-
 	private static String clock(long time) {
 		return DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).format(Instant.ofEpochMilli(time).atZone(ZoneId.systemDefault()))
 				.replace('\u202F', ' ');

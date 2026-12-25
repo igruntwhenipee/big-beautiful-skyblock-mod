@@ -8,8 +8,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 class UpgradesTest {
 	private static final String EMPTY = "{\"skills\":{\"mining\":{\"level\":{\"level\":%d}}}}";
@@ -101,6 +105,68 @@ class UpgradesTest {
 		assertTrue(page.contains("| Lapidary V |") && !page.contains("Engine") && page.contains("Save the expensive"), page);
 		assertFalse(Upgrades.drillPage(drill, "x", true, prices).contains("%%"));
 		assertTrue(Upgrades.drillPage(null, "", false, prices).contains("no drill with you"));
+	}
+
+	private static Gear.Thing thing(String name, String... lore) {
+		return new Gear.Thing(name, List.of(lore));
+	}
+
+	@Test
+	void remembersTheMenus(@TempDir Path folder) throws IOException {
+		Gear gear = new Gear();
+		gear.onText("\u00a7aYou are playing on profile: \u00a7ePear\u00a7b (Co-op)");
+		assertEquals(5, gear.toOpen().size());
+		gear.readThings("Large Chest", List.of(thing("\u00a76Divan's Drill", "x")));
+		gear.readThings("Heart of the Mountain", List.of());
+		assertTrue(gear.profile(false) == null && !gear.asksForHotm());
+
+		// Only reached tiers in view: it may be higher.
+		gear.readThings("Heart of the Mountain", List.of(thing("\u00a7aTier 6"), thing("\u00a7aTier 7"),
+				thing("\u00a7aCore of the Mountain", "\u00a77Level 3\u00a78/10"), thing("\u00a7aGreat Explorer", "\u00a77Level 20"),
+				thing("\u00a7cPowder Buff", "\u00a77Level 1\u00a78/50", "\u00a7cRequires Great Explorer")));
+		assertTrue(gear.profile(false) == null && gear.asksForHotm());
+		gear.nextOwnHotm();
+		assertEquals(1, gear.profile(false).hotm);
+		gear.readThings("Heart of the Mountain", List.of(thing("\u00a7aTier 7"), thing("\u00a7eTier 8"), thing("\u00a7cTier 9")));
+		assertFalse(gear.asksForHotm());
+
+		gear.readThings("(1/2) Pets", List.of(thing("\u00a7e\u2b50 \u00a77[Lvl 100] \u00a76Scatha\u00a75 \u2726", "\u00a76Held Item: \u00a79Quick Claw")));
+		assertTrue(gear.toOpen().stream().anyMatch(line -> line.contains("Look at all 2 pages, 1 done")), gear.toOpen().toString());
+		gear.readThings("(2/2) Pets", List.of(thing("\u00a77[Lvl 1] \u00a7fMithril Golem")));
+		gear.readThings("Your Equipment and Stats", List.of(thing("\u00a76Chestplate of Divan",
+				"\u00a77Gemstones: \u00a76[\u00a7a\u2618\u00a76] \u00a76[\u2e15] \u00a78[\u00a78\u2726]"), thing("\u00a75Titanium Cloak")));
+		gear.readThings("Accessory Bag (1/1)", List.of(thing("\u00a75Haste Artifact", "\u00a75\u00a7lEPIC ACCESSORY")));
+		gear.readThings("Attribute Menu", List.of(thing("\u00a7aFortunate Miner X"), thing("\u00a7aSearch Attributes")));
+		assertEquals(List.of(), gear.toOpen());
+
+		gear.save(folder.resolve("gear.json"));
+		Gear again = new Gear();
+		again.load(folder.resolve("gear.json"));
+		Profile profile = again.profile(true);
+		assertTrue(profile.ironman && profile.hotm == 7 && profile.coreOfTheMountain == 3);
+		assertTrue(profile.maxed("Great Explorer") && !profile.maxed("Powder Buff"));
+		assertTrue(profile.pet("Scatha", "legendary") && profile.petHolds("quick claw") && !profile.pet("Mithril Golem", "uncommon"));
+		// The game may write the color once if the gemstone has the color of its tier.
+		assertEquals(1, profile.gems(Profile.AMBER, Profile.PERFECT, "divan"));
+		assertEquals(1, profile.gems(Profile.JADE, Profile.PERFECT, "divan"));
+		assertTrue(profile.has("haste artifact") && profile.pieces(Profile.EQUIPMENT, "titanium") == 1 && !profile.has("divan's drill"));
+		assertEquals(10, profile.attribute("Fortunate Miner"));
+		assertFalse(Upgrades.page(profile, new Prices(), step -> "").contains("Powder in all"));
+
+		// Another profile has other things, and the first one keeps its own.
+		again.onText("Profile: Zucchini");
+		assertEquals(5, again.toOpen().size());
+		again.onText("Profile: Pear");
+		assertEquals(0, again.toOpen().size());
+		// Fewer pages than before: the old ones are gone.
+		again.readThings("Pets", new ArrayList<>(List.of(thing("\u00a77[Lvl 1] \u00a7fMithril Golem"))));
+		assertFalse(again.profile(false).pet("Scatha", "common"));
+	}
+
+	@Test
+	void keepsTheColorsOfAnItem() {
+		assertEquals("\u00a76[\u00a7ax\u00a76]", Gear.coded(Component.literal("[").withStyle(ChatFormatting.GOLD)
+				.append(Component.literal("x").withStyle(ChatFormatting.GREEN)).append("]")));
 	}
 
 	@Test

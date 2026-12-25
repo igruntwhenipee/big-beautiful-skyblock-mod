@@ -1,5 +1,10 @@
-## 1.10.0
+## 1.11.0
 
+- Next Upgrade works without a SkyCrypt key now. Open the menus it lists once (HOTM, stats, pets, accessory bag, attributes), and the mod remembers what you have. Nothing is sent anywhere.
+- Every SkyBlock profile is remembered on its own.
+- A SkyCrypt key still works, but nobody needs one.
+
+## 1.10.0
 - New tab: Mineshaft Log. It remembers every mineshaft with its corpses, time and coins, and shows which kind pays best for you. The money panel has to be on.
 - New: Next Upgrade shows what is missing on your drill, such as enchantments, reforge and parts. That part needs no SkyCrypt key.
 - Next Upgrade now knows the Haste Artifact, enchantments, reforges, Recombobulators, pet items and Treasure Hoarder shards.

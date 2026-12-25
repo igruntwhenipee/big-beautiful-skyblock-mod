@@ -39,6 +39,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.player.LocalPlayer;
@@ -56,6 +57,7 @@ import net.minecraft.util.Util;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.ClipContext;
@@ -168,6 +170,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 	private final Settings settings = new Settings(folder.resolve("settings.properties"));
 	private final MoneyTracker money = new MoneyTracker(settings);
 	private final SkyCrypt skyCrypt = new SkyCrypt();
+	private final Gear gear = new Gear();
 	private GuideFolder guideFolder;
 	private boolean onSkyblock;
 	private KeyMapping skipKey;
@@ -275,6 +278,11 @@ public final class GlaciteGuide implements ClientModInitializer {
 		} catch (IOException e) {
 			LOGGER.warn("Could not read the mineshaft log", e);
 		}
+		try {
+			gear.load(gearFile());
+		} catch (IOException e) {
+			LOGGER.warn("Could not read the remembered gear", e);
+		}
 		ability.setCooldown(settings.abilityCooldown);
 		KeyMapping.Category category = KeyMapping.Category.register(Look.id("main"));
 		skipKey = KeyMappingHelper.registerKeyMapping(
@@ -357,6 +365,10 @@ public final class GlaciteGuide implements ClientModInitializer {
 		return mithril;
 	}
 
+	Gear gear() {
+		return gear;
+	}
+
 	SkyCrypt skyCrypt() {
 		return skyCrypt;
 	}
@@ -403,6 +415,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 		if (overlay) return;
 		ability.onChat(message.getString());
 		money.onChat(message);
+		gear.onText(message.getString());
 		LocalPlayer player = Minecraft.getInstance().player;
 		if (corpses != null && player != null
 				&& corpses.onChat(message.getString(), player.position(), System.currentTimeMillis())) {
@@ -414,7 +427,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 		if (client.level != lastLevel) {
 			save();
 			money.earnings.shafts.leave(System.currentTimeMillis());
-			saveShafts();
+			saveLogs();
 			lastLevel = client.level;
 			mithril.clear();
 			area = Area.NONE;
@@ -460,6 +473,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 			money.stats.onTabList(tabList);
 			Objective title = level.getScoreboard().getDisplayObjective(DisplaySlot.SIDEBAR);
 			onSkyblock = title != null && AbilityTracker.clean(title.getDisplayName().getString()).contains("SKYBLOCK");
+			if (onSkyblock) readGear(client, player, tabList);
 			area = Area.detect(sidebar, tabList);
 			String before = layout;
 			layout = area == Area.MINESHAFT ? Mineshafts.layout(sidebar) : "";
@@ -470,7 +484,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 		}
 		noteHits(client);
 		money.tick(client, player, area, onSkyblock);
-		if (ticks % SAVE_EVERY_TICKS == 0) saveShafts();
+		if (ticks % SAVE_EVERY_TICKS == 0) saveLogs();
 		if (settings.mithril && area == Area.DWARVEN_MINES) {
 			mithril.tick(level, player, hitAt.keySet(), miningSpread(), money.stats.get("Mining Speed"), money.prices, settings.npcPrices, ticks);
 		} else mithril.clear();
@@ -1249,15 +1263,37 @@ public final class GlaciteGuide implements ClientModInitializer {
 		}
 	}
 
+	/** Only looks at the menu the player has open. */
+	private void readGear(Minecraft client, LocalPlayer player, List<String> tabList) {
+		tabList.forEach(gear::onText);
+		if (client.gui.screen() instanceof AbstractContainerScreen<?> screen) {
+			gear.read(screen.getTitle().getString(), screen.getMenu().slots.stream().filter(slot -> slot.container != player.getInventory())
+					.map(Slot::getItem).toList());
+		} else if (client.gui.screen() instanceof SettingsScreen) {
+			List<ItemStack> stacks = new ArrayList<>();
+			for (int i = 0; i < player.getInventory().getContainerSize(); i++) stacks.add(player.getInventory().getItem(i));
+			gear.read(Gear.INVENTORY, stacks);
+		}
+	}
+
+	private Path gearFile() {
+		return folder.resolve("gear.json");
+	}
+
 	private Path shaftFile() {
 		return folder.resolve("mineshafts.txt");
 	}
 
-	private void saveShafts() {
+	private void saveLogs() {
 		try {
 			money.earnings.shafts.save(shaftFile());
 		} catch (IOException e) {
 			LOGGER.warn("Could not write the mineshaft log", e);
+		}
+		try {
+			gear.save(gearFile());
+		} catch (IOException e) {
+			LOGGER.warn("Could not write the remembered gear", e);
 		}
 	}
 

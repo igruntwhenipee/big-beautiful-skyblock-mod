@@ -12,14 +12,14 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
-/** What SkyCrypt knows about the player's mining. SkyCrypt changes its answers without notice, so whatever is missing stays empty. */
+/** What SkyCrypt or {@link Gear} knows about the player's mining. SkyCrypt changes its answers without notice, so whatever is missing stays empty. */
 final class Profile {
 	static final List<String> ARMOR = List.of("helmet", "chestplate", "leggings", "boots");
 	static final List<String> EQUIPMENT = List.of("necklace|pendant", "cloak", "belt", "gauntlet|handwarmers");
-	private static final List<String> RARITIES = List.of("common", "uncommon", "rare", "epic", "legendary", "mythic");
-	private static final Pattern LEVEL = Pattern.compile("^Level (\\d+)( ?/.*)?$");
-	/** A gemstone in its slot: the brackets have the color of its tier, the icon that of the gemstone. */
-	private static final Pattern GEM = Pattern.compile("\u00a7(.)\\[\u00a7(.)[^\\[\\]\u00a7]+(?:\u00a7.)?\\]");
+	static final List<String> RARITIES = List.of("common", "uncommon", "rare", "epic", "legendary", "mythic");
+	static final Pattern LEVEL = Pattern.compile("^Level (\\d+)( ?/.*)?$");
+	/** A gemstone in its slot: the brackets have the color of its tier, the icon that of the gemstone, if it is another one. */
+	private static final Pattern GEM = Pattern.compile("\u00a7(.)\\[(?:\u00a7(.))?[^\\[\\]\u00a7]+(?:\u00a7.)?\\]");
 	/** Rough, Flawed, Fine, Flawless, Perfect. */
 	private static final String TIERS = "fa956";
 	static final int FINE = 2, FLAWLESS = 3, PERFECT = 4;
@@ -27,7 +27,7 @@ final class Profile {
 	/** The best first. */
 	static final List<String> DRILLS = List.of("Divan's Drill", "DR-X655", "DR-X555", "Jasper Drill", "KGR-12", "DR-X455", "DR-X355", "LT-522",
 			"TX-15", "SX-R326", "SX-R226");
-	private static final List<String> NUMERALS = List.of("", "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x");
+	static final List<String> NUMERALS = List.of("", "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x");
 
 	/** @param name in small letters, without colors */
 	record Item(String name, List<String> lore) {
@@ -54,7 +54,7 @@ final class Profile {
 		/** How many gemstones of a kind and at least that tier are in it. */
 		int gems(char gem, int tier) {
 			return (int) lore.stream().flatMap(line -> GEM.matcher(line).results())
-					.filter(slot -> slot.group(2).charAt(0) == gem && TIERS.indexOf(slot.group(1)) >= tier).count();
+					.filter(slot -> (slot.group(2) == null ? slot.group(1) : slot.group(2)).charAt(0) == gem && TIERS.indexOf(slot.group(1)) >= tier).count();
 		}
 	}
 
@@ -202,7 +202,7 @@ final class Profile {
 
 	// ---- Reading ----
 
-	private static String plain(String text) {
+	static String plain(String text) {
 		return text.replaceAll("\u00a7.", "");
 	}
 

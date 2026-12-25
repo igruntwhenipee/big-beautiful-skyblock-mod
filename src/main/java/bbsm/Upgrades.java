@@ -341,7 +341,9 @@ final class Upgrades {
 	private static String seen(Profile profile) {
 		List<String> lines = new ArrayList<>();
 		lines.add("**Profile:** " + (profile.ironman ? "Ironman" : "Normal") + ", HOTM " + profile.hotm + ", Core of the Mountain " + profile.coreOfTheMountain);
-		lines.add("**Powder in all:** " + MoneyTracker.coins(profile.mithril) + " Mithril, " + MoneyTracker.coins(profile.gemstone) + " Gemstone, "
+		// The game's own menus do not say it.
+		boolean powder = profile.mithril + profile.gemstone + profile.glacite > 0;
+		if (powder) lines.add("**Powder in all:** " + MoneyTracker.coins(profile.mithril) + " Mithril, " + MoneyTracker.coins(profile.gemstone) + " Gemstone, "
 				+ MoneyTracker.coins(profile.glacite) + " Glacite");
 		lines.add("**Armor:** " + sets(profile, ARMOR, "Divan", "Yog", "Sorrow", "Glacite", "Lapis"));
 		String gems = Stream.of("Jade " + JADE, "Amber " + AMBER, "Topaz " + TOPAZ).map(gem -> {
@@ -357,7 +359,7 @@ final class Upgrades {
 		String pets = profile.pets.stream().filter(Profile.Pet::isForMining).limit(5)
 				.map(pet -> LiveNote.clean(pet.rarityName() + " " + pet.name()).trim() + " " + pet.level()).collect(Collectors.joining(", "));
 		lines.add("**Mining pets:** " + (pets.isEmpty() ? "none" : pets));
-		if (profile.hotm >= 2) lines.add("**Forge:** " + profile.forging + " of " + Math.min(7, profile.hotm) + " slots in use");
+		if (powder && profile.hotm >= 2) lines.add("**Forge:** " + profile.forging + " of " + Math.min(7, profile.hotm) + " slots in use");
 		return lines.stream().map(line -> "- " + line + "\n").collect(Collectors.joining());
 	}
 

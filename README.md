@@ -5,7 +5,7 @@ A mining mod for Hypixel SkyBlock, for Minecraft 26.3 with Fabric. Everything is
 - **Guide lines** in the Glacite Tunnels and in mineshafts: tungsten, corpses and gemstones, around walls instead of through them.
 - **Mine it or skip it:** says when you enter a mineshaft if it is worth your time.
 - **Mineshaft Log:** remembers every mineshaft and shows which kind pays best for you.
-- **Next Upgrade:** what is missing on your drill, and what to get next.
+- **Next Upgrade:** what to get next. It looks at your gear and at the menus you open, and needs no API key.
 - **Money per hour**, measured from what you really get.
 - **Best mithril or titanium block** in the Dwarven Mines.
 - A bar for your pickaxe ability, live prices, themes, colors and line styles.
@@ -31,9 +31,9 @@ These are all the servers it talks to:
 | `api.hypixel.net` | Bazaar prices, item names | nothing about you |
 | `lb.tricked.pro` | auction prices | nothing about you |
 | `sky.coflnet.com` | money methods | nothing about you |
-| `api.shiiyu.moe` (SkyCrypt) | your profile for Next Upgrade | your player id and your own key, **only if you put in a key** |
+| `api.shiiyu.moe` (SkyCrypt) | your profile for Next Upgrade | your player id and your own key, **only if you put in a key, and nobody needs one** |
 
-Like with every website, a server can see your IP address when the mod asks it for something. Look for yourself in [PriceFetcher.java](src/main/java/bbsm/PriceFetcher.java) and [SkyCrypt.java](src/main/java/bbsm/SkyCrypt.java). Your settings, key and log stay on your computer, in `config/big-beautiful-skyblock-mod`.
+Like with every website, a server can see your IP address when the mod asks it for something. Look for yourself in [PriceFetcher.java](src/main/java/bbsm/PriceFetcher.java) and [SkyCrypt.java](src/main/java/bbsm/SkyCrypt.java). Your settings, key, log and what it remembers of your gear stay on your computer, in `config/big-beautiful-skyblock-mod`.
 
 Mods on Hypixel are always at your own risk.
 
