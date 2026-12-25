@@ -36,7 +36,8 @@ These are all the servers it talks to:
 | --- | --- | --- |
 | `api.hypixel.net` | Bazaar prices, item names | nothing about you |
 | `lb.tricked.pro` | auction prices | nothing about you |
-| `sky.coflnet.com` | money methods | nothing about you |
+| `sky.coflnet.com` | money methods, usual prices | nothing about you |
+| `textures.minecraft.net` (Mojang) | pictures of the shard heads | nothing about you |
 | `api.shiiyu.moe` (SkyCrypt) | your profile for Next Upgrade | your player id and your own key, **only if you put in a key, and nobody needs one** |
 
 Like with every website, a server can see your IP address when the mod asks it for something. Look for yourself in [PriceFetcher.java](src/main/java/bbsm/PriceFetcher.java) and [SkyCrypt.java](src/main/java/bbsm/SkyCrypt.java). Your settings, key, log and what it remembers of your gear stay on your computer, in `config/big-beautiful-skyblock-mod`.
