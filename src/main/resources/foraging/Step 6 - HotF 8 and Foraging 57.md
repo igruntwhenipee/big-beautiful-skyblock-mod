@@ -10,6 +10,7 @@
 | HotF 7 | 150,000 | 26 days |
 | HotF 8 | 200,000 | 35 days |
 
+- **Do the chapters first.** Chapters 6 and 7 in Moonglade and all seven in Torrhus give 42,250 HotF XP, as much as 7 days of contests. Type `/chapters`.
 - Tree Gifts come on top: 30 HotF XP for a helix tree, 20 for a mangrove, 10 for a fig tree.
 - Cut at least **33% of a tree** yourself, that doubles its gift.
 - You can be in Agatha's and Miria's contests at the same time.
@@ -20,7 +21,8 @@ That is 55 million XP. This makes it faster:
 
 - **Epic Ocelot** pet: 30 Wisdom. **Booster Cookie:** 25 more.
 - Helix trees: 25 XP a log and 1,500 XP a gift. A fig log gives 15.
-- Every contest gives up to 50,000 XP.
+- Every contest of Agatha's gives up to 50,000 XP, Miria's up to 60,000.
+- **God Potion:** 20 Wisdom. The enchantment **Absorb** gives up to 10, **Pandarai** shards 5.
 - Moonglade reforge, Forest Training in the essence shop, and the perk Efficient Forager.
 
 ## 3. Foraging 51 to 57

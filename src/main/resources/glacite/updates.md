@@ -1,3 +1,11 @@
+## 1.12.1
+
+- The Foraging Guide has 18 pages now. New: **Hunting**, and **Critter Safari** with all 37 critters
+- Corrected: putting a Sweep Booster on costs 250,000 coins each, so nine of them cost far more than the guide said
+- Corrected: when you need the Fig Hew, what Etherwarp needs, and how many Azure shards you need
+- More about cutting trees: a route, breaking speed and weather
+- More foraging shards and more ways to make money
+
 ## 1.12.0
 
 - New tab: **Foraging Guide**. Step by step from The Park to max setup, for Normal and Ironman, with live prices, the Heart of the Forest and all shards.

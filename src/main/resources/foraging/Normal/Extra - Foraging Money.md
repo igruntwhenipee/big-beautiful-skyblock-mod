@@ -15,7 +15,29 @@ Sold at once at the Bazaar as enchanted logs, before tax.
 
 - Helix logs are worth a little more, but the wood is far tougher. With weak gear figs pay better.
 - **Measured by SkyCofl on 2026-12-24**, all players together: figs 14 million an hour, helix 12, mangroves 10.
+- **Good players make far more.** On the Foraging Islands Discord they say about 34 million an hour early on and 70 to 90 million with maxed gear, at 12 to 15 trees a minute.
+- So after gear, a good route counts most: an empty lobby, a fixed round of trees, and teleporting instead of walking.
+- **Use the weather.** In Moonglade it changes every hour from :35 to :55. Every third time is a Thunderstorm: 25 Fortune and 10% more Forest Whispers.
 - Trees in The Park pay very little. Leave them once you are Foraging 12.
+
+## Hunting pays more than cutting at first
+
+Measured by SkyCofl on 2026-12-24, all players together. It pays in shards, so look at the price before you start.
+
+| What | Coins an hour | You need |
+| --- | --- | --- |
+| **Sepialots and Goldolots** | 29M, only 1 hour measured | HotF 4, a Fishing Net. Stand still for 8 seconds, then throw |
+| **Sven Slayer** in The Park | 24M | Good combat gear |
+| **Critter Safari** with four players | 22M | Hunting 15 and a ticket from Miria's contests |
+| **Ants** in the Ant's Cave | 22M | HotF 4, a Vacuum, a Salt |
+| **Honey on mangroves** | 17M, on figs 16M | Pots of Honeycomb, a Lasso |
+| **Sea creatures** in Moonglade | 17M, in Torrhus 15M | A fishing rod, combat gear, a Salt |
+| **Pandas** in the Tranquility Sanctum | 16M in spring and summer | Bamboo, 40 to 44 for one shard |
+| **Honeyhives** | 10M | HotF 4 |
+
+- How each one works: [[Extra - Hunting|Hunting]] and [[Extra - Critter Safari|Critter Safari]].
+- Easy to start: the **pandas**. They need no gear and no HotF.
+- Your own Sweep and route decide when cutting overtakes this.
 
 ## Coupons and prizes
 

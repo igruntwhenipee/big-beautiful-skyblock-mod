@@ -27,6 +27,8 @@ A contest runs for 20 minutes, then the next one starts. Talk to Agatha or Miria
 | Divine | 8,000 | 15,000 | 40 |
 | Special | 12,000 | 20,000 | 45 |
 
+- **With weak gear pick Lushlilac.** 48 Bullfrog shards make every bush count double.
+- **Hunting counts a lot in Torrhus:** an Epic shard gives 100 points, a Legendary one 200. That is as much as 1,100 or 2,200 helix logs.
 - **More points:** Sloth pet 20%, Starlyn Supreme up to 20%, Torrhus Belt 10%, Solar shards.
 - Collect your rewards. Only the last 28 contests are kept.
 

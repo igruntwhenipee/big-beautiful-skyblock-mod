@@ -20,6 +20,7 @@
 | Craft | It takes | Gives |
 | --- | --- | --- |
 | **Mangrove Grippers** at Mangrove Log VIII | 6 Mangcore, 6 Enchanted Sea Lumies | 1 Sweep, 5 Fortune |
+| **Safari Belt** | Free from Andrea at the Critter Safari | Up to 50 Fortune, for critters caught in the Forest part |
 | **Torrhus Belt** | 2 Helixis, 40 Enchanted Ruby Veilshrooms, 16 Bottled Mischief, Moonglade Belt | 2 Sweep, 10 Fortune, 10% more contest points |
 | **Honeycomb Necklace** at Honeycomb IX | 4 Helixis, 2 Enchanted Honeycomb Blocks, Vial of Spring Water, Mangrove Locket | 5 Sweep, 25 Fortune |
 | **Veilshroom Bracelet** at Ruby Veilshroom IX | 4 Helixis, 2 Veilshroom Bunches, Vial of Spring Water, Mangrove Grippers | 5 Sweep, 25 Fortune |
