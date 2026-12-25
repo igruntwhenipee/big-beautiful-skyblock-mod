@@ -9,7 +9,7 @@ A mining and foraging mod for Hypixel SkyBlock, for Minecraft 26.3 with Fabric. 
 - **Mineshaft Log:** remembers every mineshaft and shows which kind pays best for you.
 - **Mining Guide:** step by step from the first day to max setup, for Normal and Ironman, with live prices and a picture of every HOTM tree.
 - **Foraging Guide:** the same for foraging, from The Park to max setup, with the Heart of the Forest and all shards.
-- **Tree Route:** on Galatea a line leads around one fixed round of fig, mangrove or helix trees and marks the best log to cut. It knows most trees already and learns the others by seeing them.
+- **Tree Route:** on Galatea a line leads around one fixed round of fig, mangrove or helix trees, and goes on to the next one when your Tree Gift comes. It knows most trees already and learns the others by seeing them.
 - **Shard Fusion:** click an attribute shard to see the cheapest way to get it, bought or fused, as a tree and as steps, with live prices.
 - **Next Upgrade:** what to get next. It looks at your gear and at the menus you open, and needs no API key.
 - **Money per hour**, measured from what you really get.

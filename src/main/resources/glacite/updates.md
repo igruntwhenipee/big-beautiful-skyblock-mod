@@ -1,3 +1,9 @@
+## 1.15.1
+
+- **Tree Route fixed:** the line goes to the next tree as soon as your Tree Gift is in the chat. Before, one leftover log could keep it stuck
+- No more marked log on the trees, only the line and the name of the tree
+- The Sweep setting is gone, because nothing needs it anymore
+
 ## 1.15.0
 
 - **Glacite spots for Pickobulus** in the Glacite Tunnels: a line leads you to where to stand, and marks what to blow up. Route by **SoSeaL1** from the Mining Cult Discord, remade for Waypointer by **go9o**

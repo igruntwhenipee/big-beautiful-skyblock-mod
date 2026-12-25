@@ -13,11 +13,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -36,34 +33,20 @@ class TreeGuideTest {
 	}
 
 	@Test
-	void partsInTheRightOrder() {
+	void knowsTheKindsOfTrees() {
 		assertEquals(TreeKind.FIG, TreeKind.of("stripped_spruce_wood"));
 		assertEquals(TreeKind.HELIX, TreeKind.of("stripped_mangrove_wood"));
 		assertNull(TreeKind.of("oak_log"));
-		assertEquals("trunk", TreeKind.FIG.steps.get(TreeKind.FIG.step("stripped_spruce_wood", true)));
-		assertEquals("branches", TreeKind.MANGROVE.steps.get(TreeKind.MANGROVE.step("mangrove_wood", false)));
-		assertEquals("trunk", TreeKind.MANGROVE.steps.get(TreeKind.MANGROVE.step("mangrove_wood", true)));
-		assertEquals("roots", TreeKind.MANGROVE.steps.get(TreeKind.MANGROVE.step("mangrove_roots", true)));
-		assertEquals("light logs", TreeKind.HELIX.steps.get(TreeKind.HELIX.step("stripped_birch_wood", false)));
 	}
 
 	@Test
-	void sweepDecidesHowManyLogsFall() {
-		// The numbers from the Foraging Guide.
-		assertEquals(5, TreeKind.FIG.logsPerCut(21));
-		assertEquals(10, TreeKind.MANGROVE.logsPerCut(230));
-		assertEquals(10, TreeKind.HELIX.logsPerCut(600));
-		assertEquals(1, TreeKind.HELIX.logsPerCut(0));
-		assertEquals(20, TreeKind.FIG.logsPerCut(3000));
+	void readsTheTreeGift() {
+		assertEquals(TreeKind.FIG, TreeGuide.gift("                 You helped cut 100% of the Fig Tree."));
+		assertEquals(TreeKind.MANGROVE, TreeGuide.gift("\u00a77You helped cut \u00a7a45.5% \u00a77of the \u00a79Mangrove Tree\u00a77. (2)"));
+		assertEquals(TreeKind.HELIX, TreeGuide.gift("You helped cut 7% of the Helix Tree."));
+		for (String other : List.of("TREE GIFT", "+4 rewards gained! (hover)", "Fig Tree Gift. You helped cut 100.0% and gained 4 rewards!", "Party > Bob: You helped cut 100% of the Fig Tree.", "Sweep Details: 230.69 Sweep"))
+			assertNull(TreeGuide.gift(other), other);
 	}
-
-	@Test
-	void readsSweep() {
-		assertEquals(1234, AbilityTracker.sweep(List.of("Stats:", " Sweep: \uE0231,234")));
-		assertEquals(512, AbilityTracker.sweep(List.of("Sweep Details: 512\uE023 Sweep")));
-		assertEquals(-1, AbilityTracker.sweep(List.of("Mining Spread: 300")));
-	}
-
 	@Test
 	void detectsBothIslands() {
 		assertEquals(Area.MOONGLADE, Area.detect(List.of(), List.of("Area: Galatea")));
@@ -86,18 +69,6 @@ class TreeGuideTest {
 		}
 		assertEquals(3, TreeGuide.round(trees.subList(0, 3), 17).order().size());
 		assertEquals(-1, TreeGuide.round(List.of(), 17).next(i -> 0, i -> false));
-	}
-
-	@Test
-	void marksTheLogThatCutsTheMost() {
-		Set<BlockPos> logs = new HashSet<>();
-		for (int y = 0; y < 20; y++) logs.add(new BlockPos(0, y, 0));
-		// Lonely and closer.
-		BlockPos lonely = new BlockPos(3, 1, 0);
-		logs.add(lonely);
-		SpreadPlan.Break best = SpreadPlan.bestOf(logs, logs, Set.of(), 10, new Vec3(4, 1.6, 0.5), null);
-		assertEquals(10, best.yield());
-		assertFalse(best.pos().equals(lonely));
 	}
 
 	@Test

@@ -213,8 +213,6 @@ public final class GlaciteGuide implements ClientModInitializer {
 	private int shaftMost;
 	private int nothingInView;
 	private int tabSpread = -1;
-	/** From the tab list or the last cut, or -1. */
-	private int sweep = -1;
 	private boolean spreadHinted;
 	/** Seen veins the player has skipped, by the block that was targeted. */
 	private final Map<BlockPos, Long> startedUntil = new HashMap<>();
@@ -446,11 +444,14 @@ public final class GlaciteGuide implements ClientModInitializer {
 	private void onMessage(Component message, boolean overlay) {
 		if (overlay) return;
 		ability.onChat(message.getString());
-		int cutWith = AbilityTracker.sweep(List.of(message.getString()));
-		if (cutWith >= 0) sweep = cutWith;
 		money.onChat(message);
 		gear.onText(message.getString());
 		LocalPlayer player = Minecraft.getInstance().player;
+		TreeKind cut = area.hasTrees() && player != null ? TreeGuide.gift(message.getString()) : null;
+		if (cut != null) {
+			trees.done(cut, player.position(), System.currentTimeMillis());
+			repick = true;
+		}
 		if (corpses != null && player != null
 				&& corpses.onChat(message.getString(), player.position(), System.currentTimeMillis())) {
 			repick = true;
@@ -505,8 +506,6 @@ public final class GlaciteGuide implements ClientModInitializer {
 			List<String> sidebar = sidebarLines(level.getScoreboard());
 			ability.onTabList(tabList);
 			tabSpread = AbilityTracker.miningSpread(tabList);
-			int shownSweep = AbilityTracker.sweep(tabList);
-			if (shownSweep >= 0) sweep = shownSweep;
 			money.stats.onTabList(tabList);
 			Objective title = level.getScoreboard().getDisplayObjective(DisplaySlot.SIDEBAR);
 			onSkyblock = title != null && AbilityTracker.clean(title.getDisplayName().getString()).contains("SKYBLOCK");
@@ -573,19 +572,16 @@ public final class GlaciteGuide implements ClientModInitializer {
 		if (ticks % SAVE_EVERY_TICKS == 0) save();
 	}
 
-	/** On Galatea: the line to the next tree of the round, and the log to cut. */
+	/** On Galatea: the line to the next tree of the round. */
 	private void followTrees(ClientLevel level, LocalPlayer player, long now) {
 		try {
 			trees.enter(area, folder);
 			look(level, player, now);
-			if (target != null && level.isLoaded(target.pos()) && target.pos().closerToCenterThan(player.getEyePosition(), RECHECK_RANGE)
-					&& !trees.isLog(level, target.pos())) repick = true;
 			if (ticks % 10 == 0 || repick) {
 				repick = false;
 				tunnelSearch = trees.map().search(player.position().add(0, 0.6, 0), (a, b) -> clear(level, player, a, b));
 				TreeKind kind = area == Area.TORRHUS ? TreeKind.HELIX : settings.mangrove ? TreeKind.MANGROVE : TreeKind.FIG;
-				setTarget(trees.pick(level, player.getEyePosition(), kind, settings.treeRound, sweep >= 0 ? sweep : settings.sweep,
-						target == null ? null : target.pos(), now));
+				setTarget(trees.pick(level, player.getEyePosition(), kind, settings.treeRound, now));
 				if (target == null && ticks % 100 == 0 && hinted.add(OreKind.TREE)) {
 					say(player, "No " + kind.label.toLowerCase() + " trees known here yet. Look at some and I will remember them.");
 				}
@@ -1500,7 +1496,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 		return switch (target.kind()) {
 			case GLACITE -> spot != null ? "Aim Pickobulus" : "Glacite x" + target.size();
 			case TUNGSTEN -> "Tungsten";
-			case TREE -> trees.label() + (target.size() > 1 ? " x" + target.size() : "");
+			case TREE -> trees.label();
 			case GEMSTONE -> area != Area.MINESHAFT ? "Jade route"
 					: ability.isReady() && Vec3.atCenterOf(target.pos()).distanceTo(camera) < BOOST_RANGE ? "Use Mining Speed Boost" : Mineshafts.gemName(layout) + (target.size() > 1 ? " x" + target.size() : "");
 			case CORPSE -> corpseLabel(corpses == null ? null : corpses.spots().stream()
@@ -1513,7 +1509,8 @@ public final class GlaciteGuide implements ClientModInitializer {
 		double distance = camera.distanceTo(center);
 		// Clear up close where the block itself matters, stronger from afar.
 		int fill = ARGB.color(!settings.filledMarkers ? 0 : (int) (255 * Math.clamp(0.1 + distance * 0.012, 0.15, main ? 0.5 : 0.3)), shown);
-		Gizmos.cuboid(new AABB(pos).inflate(0.02), GizmoStyle.strokeAndFill(shown, main ? 3 : 1.5f, fill)).setAlwaysOnTop();
+		// A tree gets no marked block, only its name.
+		if (!main || target.kind() != OreKind.TREE) Gizmos.cuboid(new AABB(pos).inflate(0.02), GizmoStyle.strokeAndFill(shown, main ? 3 : 1.5f, fill)).setAlwaysOnTop();
 		if (!main && distance < 4) return;
 		tags.add(new Tag(center.add(0, 0.8, 0), label, main ? Math.round(remaining) + "m" : "", shown));
 	}
@@ -1613,7 +1610,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 									+ ", target: " + (target == null ? "none" : target.kind() + " at "
 									+ target.pos().toShortString())
 									+ ", path points: " + path.size()
-									+ (area.hasTrees() ? ", Sweep: " + sweep + ", " + trees.progress() + ", trees known: " + trees.trees().size() : "")
+									+ (area.hasTrees() ? ", " + trees.progress() + ", trees known: " + trees.trees().size() : "")
 									+ (corpses == null ? "" : ", corpses left: " + corpses.leftText(true))
 									+ ", blocks seen: " + memory.count(OreKind.TUNGSTEN) + " tungsten, "
 									+ memory.count(OreKind.GLACITE) + " glacite"));

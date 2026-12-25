@@ -16,16 +16,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Leads around one fixed round of trees on Galatea and picks the best log of each. Trees are remembered once they were in view.
+ * Leads around one fixed round of trees on Galatea and goes on once the Tree Gift is in the chat. Trees are remembered once they were in view.
  */
 final class TreeGuide {
 	static final long REGROW_MILLIS = OreKind.TREE.regrowMillis;
@@ -39,7 +39,10 @@ final class TreeGuide {
 	private static final int WIDTH = 14, BELOW = 10, ABOVE = 30;
 	/** Fewer logs are a tree that is nearly cut, or no tree. */
 	private static final int MIN_LOGS = 15, MAX_LOGS = 900;
-	private static final double CHECK_RANGE = 32, MARK_RANGE = 24;
+	private static final double CHECK_RANGE = 32, NEAR = 24;
+	/** The Tree Gift can come a moment after the last log. Somebody else's tree never gives one. */
+	private static final long GIFT_WAIT_MILLIS = 3000;
+	private static final Pattern GIFT = Pattern.compile("You helped cut [\\d.]+% of the (Fig|Mangrove|Helix) Tree\\.?(?: \\(\\d+\\))?");
 
 	record Tree(TreeKind kind, BlockPos pos) {}
 
@@ -50,7 +53,6 @@ final class TreeGuide {
 	private Area area = Area.NONE;
 	private Path file;
 	private final List<Tree> trees = new ArrayList<>();
-	private final Set<BlockPos> seen = new HashSet<>();
 	private final Map<BlockPos, Long> cutUntil = new HashMap<>(), skippedUntil = new HashMap<>();
 	/** Logs in view that belong to no known tree. */
 	private final Set<BlockPos> strays = new HashSet<>();
@@ -58,7 +60,8 @@ final class TreeGuide {
 	private FixedLap lap = new FixedLap(new double[0][0], 0);
 	private int lapSize;
 	private Tree current;
-	private int step, left;
+	/** Since when nothing is left of the current tree, or 0. */
+	private long goneSince;
 
 	/** @param resources reads one of the mod's own files */
 	TreeGuide(Function<String, List<String>> resources) {
@@ -90,7 +93,6 @@ final class TreeGuide {
 
 	/** On changing the lobby: everything may have grown back. */
 	void leave() {
-		seen.clear();
 		cutUntil.clear();
 		skippedUntil.clear();
 		strays.clear();
@@ -150,19 +152,10 @@ final class TreeGuide {
 		return kind == null || kind == TreeKind.HELIX != (area == Area.TORRHUS) || scenery.contains(pos.asLong()) ? null : kind;
 	}
 
-	private static int stepOf(TreeKind kind, BlockState state) {
-		return kind.step(name(state), !state.hasProperty(RotatedPillarBlock.AXIS) || state.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y);
-	}
-
-	boolean isLog(ClientLevel level, BlockPos pos) {
-		return kindAt(level, pos) != null;
-	}
-
 	/** Call for every block that comes into view. */
 	void saw(ClientLevel level, BlockPos pos) {
 		TreeKind kind = kindAt(level, pos);
 		if (kind == null) return;
-		seen.add(pos.immutable());
 		if (!known(kind, pos)) strays.add(pos.immutable());
 	}
 
@@ -194,7 +187,7 @@ final class TreeGuide {
 		strays.removeAll(logs);
 		if (logs.size() < MIN_LOGS) return;
 		// A helix tree always has both colors.
-		if (kind == TreeKind.HELIX && logs.stream().map(pos -> stepOf(kind, level.getBlockState(pos))).distinct().count() < 2) return;
+		if (kind == TreeKind.HELIX && logs.stream().map(pos -> name(level.getBlockState(pos)).startsWith("stripped_birch")).distinct().count() < 2) return;
 		if (add(new Tree(kind, middle(logs)))) save();
 	}
 
@@ -210,20 +203,16 @@ final class TreeGuide {
 		return new BlockPos((int) Math.round(x / logs.size()), y, (int) Math.round(z / logs.size()));
 	}
 
-	/** The logs left of a tree, with the step each belongs to. */
-	// shortcut: other wood this close counts too, unless tree-scenery.txt lists it. Branches lose touch once the trunk is cut.
-	private Map<BlockPos, Integer> logs(ClientLevel level, Tree tree) {
+	/** Whether any log of a tree is there. */
+	private boolean anyLeft(ClientLevel level, Tree tree) {
 		List<Tree> others = trees.stream().filter(other -> other != tree && other.kind == tree.kind && flat(other.pos, tree.pos) <= WIDTH * 2).toList();
-		Map<BlockPos, Integer> logs = new HashMap<>();
 		for (BlockPos pos : BlockPos.betweenClosed(tree.pos.offset(-WIDTH, -BELOW, -WIDTH), tree.pos.offset(WIDTH, ABOVE, WIDTH))) {
 			if (kindAt(level, pos) != tree.kind) continue;
 			double distance = flat(pos, tree.pos);
-			if (others.stream().anyMatch(other -> flat(pos, other.pos) < distance)) continue;
-			logs.put(pos.immutable(), stepOf(tree.kind, level.getBlockState(pos)));
+			if (others.stream().noneMatch(other -> flat(pos, other.pos) < distance)) return true;
 		}
-		return logs;
+		return false;
 	}
-
 	/** Whether the trunk of a tree is there. */
 	private boolean stands(ClientLevel level, Tree tree) {
 		for (BlockPos pos : BlockPos.betweenClosed(tree.pos.offset(-3, -3, -3), tree.pos.offset(3, 12, 3))) {
@@ -239,11 +228,8 @@ final class TreeGuide {
 
 	// ---- Choosing ----
 
-	/**
-	 * @param previous the block marked until now, or null
-	 * @return null as long as no tree of the kind is known
-	 */
-	Target pick(ClientLevel level, Vec3 eye, TreeKind kind, int size, int sweep, BlockPos previous, long now) throws IOException {
+	/** @return the next tree, or null as long as no tree of the kind is known */
+	Target pick(ClientLevel level, Vec3 eye, TreeKind kind, int size, long now) throws IOException {
 		learn(level);
 		List<Tree> wanted = trees.stream().filter(tree -> tree.kind == kind).toList();
 		if (!wanted.equals(choice) || lapSize != size) {
@@ -256,42 +242,35 @@ final class TreeGuide {
 			if (tree.equals(current) || !tree.pos.closerToCenterThan(eye, CHECK_RANGE) || !level.isLoaded(tree.pos)) continue;
 			setCut(tree, !stands(level, tree), now);
 		}
-		// The current one counts until its last log is gone, because only a whole tree gives a Tree Gift.
-		Map<BlockPos, Integer> logs = logsNear(level, eye);
-		if (logs != null) setCut(current, logs.isEmpty(), now);
+		if (current != null && current.pos.closerToCenterThan(eye, NEAR) && level.isLoaded(current.pos)) {
+			if (anyLeft(level, current)) {
+				goneSince = 0;
+				setCut(current, false, now);
+			} else if (goneSince == 0) goneSince = now;
+			else if (now - goneSince >= GIFT_WAIT_MILLIS) setCut(current, true, now);
+		}
 		int next = lap.next(i -> Vec3.atCenterOf(choice.get(i).pos).distanceTo(eye), i -> readyAt(choice.get(i)) > now);
 		// All cut: wait at the one that grows back first.
 		if (next < 0) next = lap.order().stream().min(Comparator.comparingLong(i -> readyAt(choice.get(i)))).orElse(-1);
-		if (next < 0) {
-			current = null;
-			return null;
-		}
-		if (!choice.get(next).equals(current)) {
-			current = choice.get(next);
-			logs = logsNear(level, eye);
-		}
-		step = 0;
-		left = 0;
-		if (logs == null || logs.isEmpty()) return new Target(OreKind.TREE, current.pos, 1);
-		left = logs.size();
-		step = logs.values().stream().min(Integer::compare).orElseThrow();
-		Set<BlockPos> part = new HashSet<>();
-		logs.forEach((pos, of) -> {
-			if (of == step) part.add(pos);
-		});
-		// Only mark logs that were in view.
-		List<BlockPos> reachable = GlaciteGuide.exposed(level, part).stream().filter(seen::contains).toList();
-		for (int cut = kind.logsPerCut(sweep); cut > 0; cut /= 2) {
-			SpreadPlan.Break best = SpreadPlan.bestOf(part, reachable, Set.of(), cut, eye, previous);
-			if (best != null) return new Target(OreKind.TREE, best.pos(), best.yield());
-		}
-		return new Target(OreKind.TREE, current.pos, 1);
+		Tree before = current;
+		current = next < 0 ? null : choice.get(next);
+		if (current == null || !current.equals(before)) goneSince = 0;
+		return current == null ? null : new Target(OreKind.TREE, current.pos, 1);
 	}
 
-	private Map<BlockPos, Integer> logsNear(ClientLevel level, Vec3 eye) {
-		return current != null && current.pos.closerToCenterThan(eye, MARK_RANGE) && level.isLoaded(current.pos) ? logs(level, current) : null;
+	/** The kind of tree a chat line says was cut, or null for any other line. */
+	static TreeKind gift(String message) {
+		Matcher line = GIFT.matcher(AbilityTracker.clean(message));
+		return line.matches() ? TreeKind.valueOf(line.group(1).toUpperCase(java.util.Locale.ROOT)) : null;
 	}
 
+	/** The Tree Gift came, so the tree is done, even if some logs still hang around. */
+	void done(TreeKind kind, Vec3 player, long now) {
+		Tree tree = current != null && current.kind == kind && current.pos.closerToCenterThan(player, NEAR) ? current
+				: trees.stream().filter(each -> each.kind == kind && each.pos.closerToCenterThan(player, CHECK_RANGE))
+				.min(Comparator.comparingDouble(each -> Vec3.atCenterOf(each.pos).distanceTo(player))).orElse(null);
+		if (tree != null) skippedUntil.put(tree.pos, now + REGROW_MILLIS);
+	}
 	private long readyAt(Tree tree) {
 		return Math.max(cutUntil.getOrDefault(tree.pos, 0L), skippedUntil.getOrDefault(tree.pos, 0L));
 	}
@@ -309,13 +288,15 @@ final class TreeGuide {
 
 	// ---- What to show ----
 
-	/** For example "Fig trunk". */
 	String label() {
-		return current == null ? "Tree" : left == 0 ? current.kind.label + " tree" : current.kind.label + " " + current.kind.steps.get(step);
+		return current == null ? "Tree" : current.kind.label + " tree";
 	}
 
 	String progress() {
-		return "Tree " + lap.position() + "/" + lap.order().size() + (left > 0 ? ", " + left + " logs left" : "");
+		return "Tree " + lap.position() + "/" + lap.order().size();
+	}
+	boolean ready(Target target, long now) {
+		return trees.stream().filter(tree -> tree.pos.equals(target.pos())).allMatch(tree -> readyAt(tree) <= now);
 	}
 
 	List<Tree> trees() {

@@ -39,7 +39,7 @@ final class Config {
 			new Tip("Ability", "This bar fills up while your pickaxe ability recharges. Text pops up when it is ready."),
 			new Tip("Money", "Your coins per hour, counted from what you really get. Type /widgets and turn on Stats to see your speed and Fortune, too."),
 			new Tip(FORAGING, "Everything for foraging and hunting is under Galatea. This is the same kind of guide: from The Park to max setup, with live prices."),
-			new Tip(TREE_ROUTE, "On Galatea the line leads you around one fixed round of trees and marks the best log to cut next."),
+			new Tip(TREE_ROUTE, "On Galatea the line leads you around one fixed round of trees. It goes on to the next one when the Tree Gift is in the chat."),
 			new Tip(SHARDS, "Click the attribute shard you want. It says if you should buy or fuse it, and shows every step. The search on top finds shards here."),
 			new Tip("Look", "Pick a theme, or drag the panels to where you want them. That is all, have fun!"));
 
@@ -236,15 +236,13 @@ final class Config {
 								() -> now.moneyStats, on -> now.moneyStats = on, normal.moneyStats),
 						new Action("Start over", "Measure your earnings from zero.", "Reset", () -> guide.money().reset()))),
 				new Category(FORAGING, "diamond_axe", "Step by step to max setup. The prices update by themselves.", List.of()),
-				new Category(TREE_ROUTE, "golden_axe", "The next tree on Galatea, and the best log to cut.", List.of(
-						new Toggle("Tree guide", "The line to the next tree, and the log that cuts the most with your Sweep.",
+				new Category(TREE_ROUTE, "golden_axe", "The next tree on Galatea.", List.of(
+						new Toggle("Tree guide", "The line to the next tree. It goes on when the Tree Gift is in the chat.",
 								() -> now.trees, on -> now.trees = on, normal.trees),
 						new Choice("Moonglade Marsh", "Below 300 Sweep cut figs. In the Torrhus Canyon it is always helix.", List.of("Fig", "Mangrove"),
 								() -> now.mangrove ? 1 : 0, value -> now.mangrove = value == 1, normal.mangrove ? 1 : 0),
 						new Slider("Trees per round", "With 17, the first one is back when you finish.", "", 5, 45, 1,
 								() -> now.treeRound, value -> now.treeRound = value, normal.treeRound),
-						new Slider("Sweep", "Only used until your tab list or the chat shows the stat.", "", 0, 3000, 50,
-								() -> now.sweep, value -> now.sweep = value, normal.sweep),
 						new Color("Tree color", "", () -> now.treeColor, value -> now.treeColor = value, normal.treeColor))),
 				new Category(SHARDS, "amethyst_shard", "Click a shard to see the cheapest way to get it.", List.of()),
 				new Category("Look", "painting", "The style of the whole mod.", List.of(
