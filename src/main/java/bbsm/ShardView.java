@@ -3,28 +3,38 @@ package bbsm;
 import bbsm.Fusion.Plan;
 import bbsm.Fusion.Recipe;
 import bbsm.Fusion.Shard;
+import com.google.common.collect.ImmutableMultimap;
+import com.mojang.authlib.GameProfile;
+import com.mojang.authlib.properties.Property;
+import com.mojang.authlib.properties.PropertyMap;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import java.util.stream.Stream;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ResolvableProfile;
 
 /** The tab Shard Fusion: all shards, or the cheapest way to get the one that is open. {@link GuideView} shows what this lays out. */
 final class ShardView {
 	private static final int CARD_WIDTH = 100, CARD_HEIGHT = 27, GAP = 4, CHIP_HEIGHT = 16, STEP_HEIGHT = 20;
-	private static final int BOX_WIDTH = 88, LEAST_BOX_WIDTH = 40, BOX_HEIGHT = 38, LEVEL_GAP = 14;
+	private static final int BOX_WIDTH = 88, LEAST_BOX_WIDTH = 40, BOX_HEIGHT = 55, LEVEL_GAP = 14;
 	/** Today is dear if it costs this many times the usual. */
 	private static final double DEAR = 1.3;
 	/** Common, uncommon, rare, epic, legendary: the game's colors, but bright enough for a dark background. */
 	private static final int[] COLORS = {0xFFF6F2E9, 0xFF6BE36B, 0xFF7C9CFF, 0xFFCF7BFF, 0xFFFFB338};
 	private static final String ALL = "All";
-	private static final Map<String, String> ICONS = Map.of("Global", "nether_star", "Combat", "iron_sword", "Fishing", "fishing_rod", "Mining", "iron_pickaxe",
-			"Foraging", "iron_axe", "Farming", "wheat", "Hunting", "lead", "Taming", "bone", "Enchanting", "enchanted_book", "Alchemy", "glass_bottle");
+	private static final Map<Shard, ItemStack> heads = new HashMap<>();
 
 	/** A plan someone started on. It stays the same, even if another one becomes cheaper, or what they bought would be useless. */
 	private record Started(int amount, Plan plan, Set<String> done) {}
@@ -103,16 +113,28 @@ final class ShardView {
 		int columns = Math.max(2, (width + GAP) / (CARD_WIDTH + GAP)), card = (width - GAP * (columns - 1)) / columns;
 		for (int i = 0; i < shown.size(); i++) {
 			Shard shard = shown.get(i);
-			Identifier icon = Identifier.withDefaultNamespace("textures/item/" + ICONS.get(shard.type()) + ".png");
 			page.put(i % columns * (card + GAP), card, CARD_HEIGHT, () -> open(shard), (graphics, left, top, hovered) -> {
 				Look.box(graphics, left, top, card, CARD_HEIGHT, Look.MEDIUM, hovered ? Look.CARD_HOVER : Look.CARD);
 				graphics.fill(left + 3, top + 5, left + 5, top + CARD_HEIGHT - 5, COLORS[shard.rarity()]);
-				graphics.blit(RenderPipelines.GUI_TEXTURED, icon, left + 8, top + 5, 0, 0, 16, 16, 16, 16);
+				graphics.item(head(shard), left + 8, top + 5);
 				Look.text(graphics, Look.cut(shard.name(), true, card - 32), left + 28, top + 4, COLORS[shard.rarity()], true);
 				Look.text(graphics, Look.cut(shard.attribute(), false, card - 32), left + 28, top + 15, Look.SOFT, false);
 			});
 			if (i % columns == columns - 1 || i == shown.size() - 1) page.space(CARD_HEIGHT + GAP);
 		}
+	}
+
+	/** The head it has in the game. Minecraft loads the picture like another player's skin. */
+	private static ItemStack head(Shard shard) {
+		return heads.computeIfAbsent(shard, key -> {
+			if (key.head().contains(":")) return new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(key.head())));
+			String skin = "{\"textures\":{\"SKIN\":{\"url\":\"http://textures.minecraft.net/texture/" + key.head() + "\"}}}";
+			Property texture = new Property("textures", Base64.getEncoder().encodeToString(skin.getBytes(StandardCharsets.UTF_8)));
+			ItemStack stack = new ItemStack(Items.PLAYER_HEAD);
+			stack.set(DataComponents.PROFILE, ResolvableProfile.createResolved(new GameProfile(
+					UUID.nameUUIDFromBytes(key.head().getBytes(StandardCharsets.UTF_8)), "", new PropertyMap(ImmutableMultimap.of("textures", texture)))));
+			return stack;
+		});
 	}
 
 	private static void chip(GuideView page, int x, int width, String name, boolean chosen, Runnable click) {
@@ -217,16 +239,19 @@ final class ShardView {
 
 	private void steps(GuideView page, int width, int amount, Set<String> done) {
 		Plan plan = this.plan;
-		plan.bought().forEach((shard, count) -> step(page, width, amount, done, "Buy " + count + " " + shard.name(), null, MoneyTracker.coins(plan.paid().get(shard))));
+		plan.bought().forEach((shard, count) -> step(page, width, amount, done, shard, "Buy " + count + " " + shard.name(), null, MoneyTracker.coins(plan.paid().get(shard))));
 		plan.fused().forEach((shard, times) -> {
 			Recipe recipe = plan.recipes().get(shard);
-			step(page, width, amount, done, "Fuse " + recipe.first().amount() + " " + recipe.first().name() + " + " + recipe.second().amount() + " " + recipe.second().name(),
+			step(page, width, amount, done, shard, "Fuse " + recipe.first().amount() + " " + recipe.first().name() + " + " + recipe.second().amount() + " " + recipe.second().name(),
 					"Pick " + shard.name(), times == 1 ? "once" : times + " times");
 		});
 	}
 
-	/** @param pick a second line, or null */
-	private void step(GuideView page, int width, int amount, Set<String> done, String what, String pick, String note) {
+	/**
+	 * @param icon what this step gives
+	 * @param pick a second line, or null
+	 */
+	private void step(GuideView page, int width, int amount, Set<String> done, Shard icon, String what, String pick, String note) {
 		boolean checked = done.contains(what + pick);
 		int height = pick == null ? STEP_HEIGHT : STEP_HEIGHT + Look.LINE + 1;
 		Shard shard = open;
@@ -237,9 +262,10 @@ final class ShardView {
 		}, (graphics, left, top, hovered) -> {
 			Look.box(graphics, left, top, width, height, Look.MEDIUM, hovered ? Look.CARD_HOVER : Look.CARD);
 			Look.box(graphics, left + 6, top + 5, 10, 10, Look.SMALL, checked ? Look.first() : Look.CONTROL);
+			graphics.item(head(icon), left + 22, top + (height - 16) / 2);
 			int noteWidth = Look.width(note, true);
-			Look.text(graphics, Look.cut(what, false, width - 38 - noteWidth), left + 22, top + 6, checked ? Look.SOFT : Look.TEXT, false);
-			if (pick != null) Look.text(graphics, pick, left + 22, top + 7 + Look.LINE, checked ? Look.SOFT : Look.first(), true);
+			Look.text(graphics, Look.cut(what, false, width - 58 - noteWidth), left + 42, top + 6, checked ? Look.SOFT : Look.TEXT, false);
+			if (pick != null) Look.text(graphics, pick, left + 42, top + 7 + Look.LINE, checked ? Look.SOFT : Look.first(), true);
 			Look.text(graphics, note, left + width - 8 - noteWidth, top + 6, checked ? Look.SOFT : Look.first(), true);
 		});
 		page.space(height + GAP);
@@ -324,8 +350,9 @@ final class ShardView {
 			draw(graphics, placed.second, box, second, below);
 		}
 		Look.box(graphics, middle - box / 2, top, box, BOX_HEIGHT, Look.MEDIUM, node.fused ? Look.CONTROL : Look.CARD);
-		Look.centered(graphics, Look.cut(node.shard.name(), true, box - 6), middle, top + 4, COLORS[node.shard.rarity()], true);
-		Look.centered(graphics, node.middle, middle, top + 15, Look.TEXT, false);
-		Look.centered(graphics, node.last, middle, top + 26, node.fused ? Look.first() : Look.SOFT, false);
+		graphics.item(head(node.shard), middle - 8, top + 4);
+		Look.centered(graphics, Look.cut(node.shard.name(), true, box - 6), middle, top + 21, COLORS[node.shard.rarity()], true);
+		Look.centered(graphics, node.middle, middle, top + 32, Look.TEXT, false);
+		Look.centered(graphics, node.last, middle, top + 43, node.fused ? Look.first() : Look.SOFT, false);
 	}
 }

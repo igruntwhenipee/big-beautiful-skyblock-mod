@@ -4,6 +4,7 @@ import bbsm.Config.Action;
 import bbsm.Config.Category;
 import bbsm.Config.Choice;
 import bbsm.Config.Color;
+import bbsm.Config.Fold;
 import bbsm.Config.Option;
 import bbsm.Config.Preview;
 import bbsm.Config.Slider;
@@ -44,10 +45,8 @@ final class SettingsScreen extends Screen {
 
 	/** Kept while the game runs, so the screen opens where it was closed. */
 	private static int category;
-	/** Whether the mining tabs are folded out. */
-	private static boolean miningOpen;
-	/** Stands for {@link Config#MINING} among the tabs. */
-	private static final int MINING = -1;
+	/** The fold-out that is open, or null. Only one at a time, or the tabs would not fit in a small window. */
+	private static Fold openFold;
 
 	private final GlaciteGuide guide;
 	private final Settings settings;
@@ -216,7 +215,7 @@ final class SettingsScreen extends Screen {
 	private void openTab(int index) {
 		if (!searching()) scrolled[category] = index == category ? 0 : scroll;
 		category = index;
-		if (isMining(index)) miningOpen = true;
+		if (fold(index) != null) openFold = fold(index);
 		search.setValue("");
 		scroll = shownScroll = scrolled[index];
 		layOut();
@@ -243,16 +242,23 @@ final class SettingsScreen extends Screen {
 		return cardTop(card) + (card.height - CONTROL_HEIGHT) / 2;
 	}
 
-	private boolean isMining(int index) {
-		return Config.MINING_TABS.contains(categories.get(index).name());
+	/** The fold-out a tab is in, or null. A fold-out itself is a negative number, see {@link #number}. */
+	private Fold fold(int index) {
+		if (index < 0) return Config.FOLDS.get(-1 - index);
+		return Config.FOLDS.stream().filter(fold -> fold.tabs().contains(categories.get(index).name())).findFirst().orElse(null);
 	}
 
-	/** What is on the left, from top to bottom: places in the categories, and {@link #MINING}. */
+	private static int number(Fold fold) {
+		return -1 - Config.FOLDS.indexOf(fold);
+	}
+
+	/** What is on the left, from top to bottom: places in the categories, and fold-outs. */
 	private List<Integer> tabs() {
 		List<Integer> tabs = new ArrayList<>();
 		for (int i = 0; i < categories.size(); i++) {
-			if (isMining(i) && !tabs.contains(MINING)) tabs.add(MINING);
-			if (!isMining(i) || miningOpen) tabs.add(i);
+			Fold fold = fold(i);
+			if (fold != null && !tabs.contains(number(fold))) tabs.add(number(fold));
+			if (fold == null || fold == openFold) tabs.add(i);
 		}
 		return tabs;
 	}
@@ -260,9 +266,8 @@ final class SettingsScreen extends Screen {
 	/** A tab that is folded away is where its fold-out is. */
 	private int tabTop(int index) {
 		List<Integer> tabs = tabs();
-		return top + TITLE_HEIGHT + PADDING + tabs.indexOf(tabs.contains(index) ? index : MINING) * (tabHeight() + TAB_GAP);
+		return top + TITLE_HEIGHT + PADDING + tabs.indexOf(tabs.contains(index) ? index : number(fold(index))) * (tabHeight() + TAB_GAP);
 	}
-
 	/** In a small window the tabs move closer together, so that all of them fit. */
 	private int tabHeight() {
 		return Math.min(TAB_HEIGHT, (bottom - top - TITLE_HEIGHT - PADDING * 3 / 2) / tabs().size() - TAB_GAP);
@@ -312,15 +317,16 @@ final class SettingsScreen extends Screen {
 			Look.box(graphics, left + 5, (int) Math.round(openTab) + 4, 3, tabHeight - 8, Look.SMALL, Look.first());
 		}
 		for (int i : tabs()) {
-			boolean fold = i == MINING;
-			int y = tabTop(i), x = left + (!fold && isMining(i) ? TAB_INDENT : 0);
-			boolean open = !searching() && (fold ? !miningOpen && isMining(category) : i == category);
+			boolean fold = i < 0;
+			String name = fold ? fold(i).name() : categories.get(i).name();
+			int y = tabTop(i), x = left + (!fold && fold(i) != null ? TAB_INDENT : 0);
+			boolean open = !searching() && (fold ? fold(i) != openFold && fold(i) == fold(category) : i == category);
 			boolean hovered = inside(mouseX, mouseY, left, y, SIDE_WIDTH, tabHeight);
-			Identifier icon = Identifier.withDefaultNamespace("textures/item/" + (fold ? "iron_pickaxe" : categories.get(i).icon()) + ".png");
+			Identifier icon = Identifier.withDefaultNamespace("textures/item/" + (fold ? fold(i).icon() : categories.get(i).icon()) + ".png");
 			graphics.blit(RenderPipelines.GUI_TEXTURED, icon, x + 20 - iconSize / 2, y + (tabHeight - iconSize) / 2, 0, 0, iconSize, iconSize, iconSize, iconSize);
 			int color = blend("tab" + i, open || hovered, Look.SOFT, Look.TEXT);
-			Look.text(graphics, fold ? Config.MINING : categories.get(i).name(), x + 33, y + (tabHeight - 8) / 2, color, true);
-			if (fold) GuideView.arrow(graphics, left + SIDE_WIDTH - 15, y + (tabHeight - 8) / 2, miningOpen, color);
+			Look.text(graphics, name, x + 33, y + (tabHeight - 8) / 2, color, true);
+			if (fold) GuideView.arrow(graphics, left + SIDE_WIDTH - 15, y + (tabHeight - 8) / 2, fold(i) == openFold, color);
 		}
 
 		String heading = !searching() ? categories.get(category).help() : cards.isEmpty() ? "Nothing found" : "Search results";
@@ -528,8 +534,8 @@ final class SettingsScreen extends Screen {
 		}
 		for (int i : tabs()) {
 			if (!inside(x, y, left, tabTop(i), SIDE_WIDTH, tabHeight())) continue;
-			if (i == MINING) {
-				miningOpen = !miningOpen;
+			if (i < 0) {
+				openFold = fold(i) == openFold ? null : fold(i);
 				return true;
 			}
 			// A click on the open guide leads back to its list.
@@ -642,10 +648,12 @@ final class SettingsScreen extends Screen {
 		return new int[] {(next ? controlLeft() : tipCloseLeft()) + CONTROL_WIDTH / 2, tipButtonTop() + CONTROL_HEIGHT / 2};
 	}
 
-	/** Folds the mining tabs out if it is one of them. */
+	/** Folds out what the tab is in. */
 	int[] tab(String name) {
-		if (Config.MINING_TABS.contains(name)) miningOpen = true;
-		if (name.equals(Config.MINING)) return new int[] {left + SIDE_WIDTH / 2, tabTop(MINING) + tabHeight() / 2};
+		for (Fold fold : Config.FOLDS) {
+			if (fold.name().equals(name)) return new int[] {left + SIDE_WIDTH / 2, tabTop(number(fold)) + tabHeight() / 2};
+			if (fold.tabs().contains(name)) openFold = fold;
+		}
 		for (int i = 0; i < categories.size(); i++) {
 			if (categories.get(i).name().equals(name)) return new int[] {left + SIDE_WIDTH / 2, tabTop(i) + tabHeight() / 2};
 		}

@@ -44,6 +44,7 @@ class FusionTest {
 		assertEquals(3, shard("Chameleon").needed(4, 5) + shard("Chameleon").needed(0, 1));
 		assertTrue(FUSION.shards.stream().allMatch(shard -> shard.rarity() >= 0 && !shard.attribute().isEmpty() && shard.item().startsWith("SHARD_")));
 		assertTrue(shard("Crocodile").reptile() && shard("Crocodile").attribute().equals("Pure Reptile"));
+		assertTrue(FUSION.shards.stream().allMatch(shard -> shard.head().matches("[0-9a-f]{55,64}|minecraft:[a-z_]+")));
 		assertTrue(shard("Vulture").matches(" vult") && shard("Crocodile").matches("PURE rep"));
 	}
 

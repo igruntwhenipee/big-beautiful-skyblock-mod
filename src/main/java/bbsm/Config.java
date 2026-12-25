@@ -15,9 +15,13 @@ final class Config {
 	/** The categories without settings. {@link GuideView} shows them. */
 	static final String GUIDE = "Mining Guide", TREES = "HOTM Trees", NEXT = "Next Upgrade", LOG = "Mineshaft Log",
 			FORAGING = "Foraging Guide", TREE_ROUTE = "Tree Route", SHARDS = "Shard Fusion", UPDATES = "Updates";
-	/** The fold-out on the left, and the tabs in it. They follow each other in {@link #of}. */
-	static final String MINING = "Mining Utils";
-	static final List<String> MINING_TABS = List.of(GUIDE, TREES, NEXT, LOG, "Lines", "Tunnels", "Mineshafts", "Dwarven", "Ability", "Money");
+	/** A fold-out on the left, and the tabs in it. They follow each other in {@link #of}. */
+	record Fold(String name, String icon, List<String> tabs) {}
+
+	static final String MINING = "Mining Utils", GALATEA = "Galatea";
+	static final List<Fold> FOLDS = List.of(
+			new Fold(MINING, "iron_pickaxe", List.of(GUIDE, TREES, NEXT, LOG, "Lines", "Tunnels", "Mineshafts", "Dwarven", "Ability", "Money")),
+			new Fold(GALATEA, "iron_axe", List.of(FORAGING, TREE_ROUTE, SHARDS)));
 
 	/** One stop of the tutorial. */
 	record Tip(String tab, String text) {}
@@ -34,7 +38,7 @@ final class Config {
 			new Tip("Dwarven", "At a mithril or titanium vein, the block that earns most is marked. Mine that one."),
 			new Tip("Ability", "This bar fills up while your pickaxe ability recharges. Text pops up when it is ready."),
 			new Tip("Money", "Your coins per hour, counted from what you really get. Type /widgets and turn on Stats to see your speed and Fortune, too."),
-			new Tip(FORAGING, "The same kind of guide for foraging: from The Park to max setup, with live prices."),
+			new Tip(FORAGING, "Everything for foraging and hunting is under Galatea. This is the same kind of guide: from The Park to max setup, with live prices."),
 			new Tip(TREE_ROUTE, "On Galatea the line leads you around one fixed round of trees and marks the best log to cut next."),
 			new Tip(SHARDS, "Click the attribute shard you want. It says if you should buy or fuse it, and shows every step. The search on top finds shards here."),
 			new Tip("Look", "Pick a theme, or drag the panels to where you want them. That is all, have fun!"));

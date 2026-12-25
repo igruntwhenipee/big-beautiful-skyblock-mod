@@ -1,3 +1,8 @@
+## 1.14.1
+
+- Shard Fusion shows the real head of every shard: in the list, in the tree and at every step
+- Foraging Guide, Tree Route and Shard Fusion are now under **Galatea** on the left. Click it to fold them in or out
+
 ## 1.14.0
 
 - New tab: **Shard Fusion**. Click any attribute shard and it says if you should buy it or fuse it, and what that saves

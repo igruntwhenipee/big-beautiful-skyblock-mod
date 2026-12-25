@@ -23,8 +23,9 @@ final class Fusion {
 	 * @param amount how many of it go into one fusion
 	 * @param item its id at the Bazaar
 	 * @param type what its attribute is good for
+	 * @param head the texture of its head at Mojang, or the id of the block it looks like
 	 */
-	record Shard(int index, String name, int rarity, boolean reptile, int amount, String item, String type, String attribute, String effect) {
+	record Shard(int index, String name, int rarity, boolean reptile, int amount, String item, String type, String attribute, String effect, String head) {
 		boolean matches(String words) {
 			String all = (name + " " + attribute + " " + effect).toLowerCase(java.util.Locale.ROOT);
 			return all.contains(words.strip().toLowerCase(java.util.Locale.ROOT));
@@ -73,7 +74,7 @@ final class Fusion {
 		for (String line : read("shards.txt")) {
 			String[] parts = line.split("\\|");
 			Shard shard = new Shard(shards.size(), parts[1], Profile.RARITIES.indexOf(parts[2]), parts[3].equals("1"), Integer.parseInt(parts[4]),
-					parts[5], parts[6], parts[7], parts[8]);
+					parts[5], parts[6], parts[7], parts[8], parts[9]);
 			byId.put(parts[0], shard);
 			shards.add(shard);
 			recipes.add(new ArrayList<>());
