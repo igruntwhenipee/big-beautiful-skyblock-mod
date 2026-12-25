@@ -61,6 +61,8 @@ final class SettingsScreen extends Screen {
 	/** Where the list is going, and where it is. */
 	private double scroll, shownScroll;
 	private Slider held;
+	/** The open stop of {@link Config#TUTORIAL}, or -1. */
+	private int tip = -1;
 	private long frameNanos;
 	private double frame;
 
@@ -171,7 +173,41 @@ final class SettingsScreen extends Screen {
 	}
 
 	private int listBottom() {
-		return bottom - PADDING;
+		return bottom - PADDING - (tip < 0 ? 0 : tipHeight() + CARD_GAP);
+	}
+
+	private List<FormattedCharSequence> tipLines() {
+		return font.split(Look.styled(Config.TUTORIAL.get(tip).text(), false), listRight() - listLeft() - PADDING * 2);
+	}
+
+	private int tipHeight() {
+		return PADDING * 2 + 11 + tipLines().size() * Look.LINE + 3 + CONTROL_HEIGHT;
+	}
+
+	private int tipButtonTop() {
+		return bottom - PADDING * 2 - CONTROL_HEIGHT;
+	}
+
+	private int tipCloseLeft() {
+		return controlLeft() - CONTROL_WIDTH - CARD_GAP;
+	}
+
+	/** Goes to a stop of the tutorial. Past the last one it is over. */
+	void tutorial(int stop) {
+		tip = stop < Config.TUTORIAL.size() ? stop : -1;
+		if (tip < 0) {
+			layOut();
+			return;
+		}
+		for (int i = 0; i < categories.size(); i++) if (categories.get(i).name().equals(Config.TUTORIAL.get(tip).tab())) openTab(i);
+	}
+
+	private void openTab(int index) {
+		if (!searching()) scrolled[category] = index == category ? 0 : scroll;
+		category = index;
+		search.setValue("");
+		scroll = shownScroll = scrolled[index];
+		layOut();
 	}
 
 	private int controlLeft() {
@@ -272,12 +308,26 @@ final class SettingsScreen extends Screen {
 			Look.box(graphics, right - PADDING, barTop, 4, barHeight, Look.SMALL, Look.CONTROL_HOVER);
 		}
 		graphics.disableScissor();
+		if (tip >= 0) drawTip(graphics, mouseX, mouseY);
 		if (covered) graphics.nextStratum();
 		if (picker != null) {
 			graphics.fill(0, 0, width, height, 0x80000000);
 			picker.draw(graphics, realX, realY);
 		}
 		if (guideView.isLarge()) guideView.drawLarge(graphics, width, height);
+	}
+
+	private void drawTip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+		int x = listLeft(), y = listBottom() + CARD_GAP, boxWidth = listRight() - x, textY = y + PADDING;
+		Look.box(graphics, x - 1, y - 1, boxWidth + 2, tipHeight() + 2, Look.LARGE, Look.first());
+		Look.box(graphics, x, y, boxWidth, tipHeight(), Look.LARGE, Look.CARD);
+		Look.text(graphics, Config.TUTORIAL.get(tip).tab(), x + PADDING, textY, Look.first(), true);
+		for (FormattedCharSequence line : tipLines()) graphics.text(font, line, x + PADDING, (textY += Look.LINE) + 1, Look.TEXT, false);
+		Look.text(graphics, tip + 1 + " of " + Config.TUTORIAL.size(), x + PADDING, tipButtonTop() + 4, Look.SOFT, false);
+		drawButton(graphics, "tip close", "Close", tipCloseLeft(), tipButtonTop(),
+				inside(mouseX, mouseY, tipCloseLeft(), tipButtonTop(), CONTROL_WIDTH, CONTROL_HEIGHT));
+		drawButton(graphics, "tip next", tip + 1 < Config.TUTORIAL.size() ? "Next" : "Done", controlLeft(), tipButtonTop(),
+				inside(mouseX, mouseY, controlLeft(), tipButtonTop(), CONTROL_WIDTH, CONTROL_HEIGHT));
 	}
 
 	private void drawTitle(GuiGraphicsExtractor graphics) {
@@ -436,15 +486,19 @@ final class SettingsScreen extends Screen {
 		}
 		if (super.mouseClicked(event, doubleClick)) return true;
 		setFocused(null);
+		if (tip >= 0 && inside(x, y, controlLeft(), tipButtonTop(), CONTROL_WIDTH, CONTROL_HEIGHT)) {
+			tutorial(tip + 1);
+			return true;
+		}
+		if (tip >= 0 && inside(x, y, tipCloseLeft(), tipButtonTop(), CONTROL_WIDTH, CONTROL_HEIGHT)) {
+			tutorial(Config.TUTORIAL.size());
+			return true;
+		}
 		for (int i = 0; i < categories.size(); i++) {
 			if (!inside(x, y, left, tabTop(i), SIDE_WIDTH, tabHeight())) continue;
 			// A click on the open guide leads back to its list.
 			if (i == category && guideOpen()) guideView.open(null);
-			if (!searching()) scrolled[category] = i == category ? 0 : scroll;
-			category = i;
-			search.setValue("");
-			scroll = shownScroll = scrolled[i];
-			layOut();
+			openTab(i);
 			return true;
 		}
 		if (guideOpen() && guideView.isPageOpen() && guideView.isBack(x - listLeft(), y - headingTop())) {
@@ -541,6 +595,15 @@ final class SettingsScreen extends Screen {
 
 	ColorPicker picker() {
 		return picker;
+	}
+
+	/** The open stop of the tutorial, or -1. */
+	int tip() {
+		return tip;
+	}
+
+	int[] tipButton(boolean next) {
+		return new int[] {(next ? controlLeft() : tipCloseLeft()) + CONTROL_WIDTH / 2, tipButtonTop() + CONTROL_HEIGHT / 2};
 	}
 
 	int[] tab(String name) {

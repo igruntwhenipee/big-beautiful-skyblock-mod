@@ -1,6 +1,6 @@
 # Big Beautiful SkyBlock Mod
 
-A mining mod for Hypixel SkyBlock, for Minecraft 26.3 with Fabric. Everything is in one screen: `/bbsm`.
+A mining mod for Hypixel SkyBlock, for Minecraft 26.3 with Fabric. Everything is in one screen: `/bbsm`. The **Mod tutorial** button there shows you around.
 
 - **Guide lines** in the Glacite Tunnels and in mineshafts: tungsten, corpses and gemstones, around walls instead of through them.
 - **Mine it or skip it:** says when you enter a mineshaft if it is worth your time.

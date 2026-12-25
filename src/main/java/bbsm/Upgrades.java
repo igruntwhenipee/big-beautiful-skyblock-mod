@@ -85,7 +85,8 @@ final class Upgrades {
 
 	private static Upgrade explorer(int step) {
 		return new Upgrade(step, 6, true, "Great Explorer to the maximum", "Gemstone Powder", "Twice as many chests, and they open at once",
-				profile -> profile.maxed("Great Explorer"));
+				// At the top, the tree is for mining and not for chests.
+				profile -> profile.hotm >= 10 || profile.maxed("Great Explorer"));
 	}
 
 	private static Upgrade powderBuff(int step) {

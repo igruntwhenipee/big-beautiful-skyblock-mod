@@ -15,6 +15,23 @@ final class Config {
 	/** The categories without settings. {@link GuideView} shows them. */
 	static final String GUIDE = "Mining Guide", TREES = "HOTM Trees", NEXT = "Next Upgrade", LOG = "Mineshaft Log", UPDATES = "Updates";
 
+	/** One stop of the tutorial. */
+	record Tip(String tab, String text) {}
+
+	static final List<Tip> TUTORIAL = List.of(
+			new Tip("General", "Everything is on this screen. Type /bbsm to open it. Here you can switch the guide lines off and set keys."),
+			new Tip(GUIDE, "Shows the notes in your guide folder, with live prices. Follow them step by step."),
+			new Tip(TREES, "Pictures of the HOTM trees from your guide folder. Click one to make it big."),
+			new Tip(NEXT, "Open the menus it lists once. After that it says what to get next for your mining."),
+			new Tip(LOG, "Remembers every mineshaft you enter and shows which kind pays best for you."),
+			new Tip("Lines", "These lines lead you to the next thing to mine. Change their style, color and width here."),
+			new Tip("Tunnels", "In the Glacite Tunnels, the line goes to tungsten while your ability recharges, and to glacite when it is ready."),
+			new Tip("Mineshafts", "Big text says if a mineshaft is worth mining. The line then goes to the spots where a corpse may be."),
+			new Tip("Dwarven", "At a mithril or titanium vein, the block that earns most is marked. Mine that one."),
+			new Tip("Ability", "This bar fills up while your pickaxe ability recharges. Text pops up when it is ready."),
+			new Tip("Money", "Your coins per hour, counted from what you really get. Type /widgets and turn on Stats to see your speed and Fortune, too."),
+			new Tip("Look", "Pick a theme, or drag the panels to where you want them. That is all, have fun mining!"));
+
 	/** @param icon an item of the game, by its texture's name */
 	record Category(String name, String icon, String help, List<Option> options) {}
 
@@ -128,6 +145,9 @@ final class Config {
 		Settings now = guide.settings(), normal = new Settings(null);
 		return List.of(
 				new Category("General", "compass_00", "The guide as a whole.", List.of(
+						new Action("Mod tutorial", "A short tour of all the tabs. You can stop it at any time.", "Start", () -> {
+							if (Minecraft.getInstance().gui.screen() instanceof SettingsScreen screen) screen.tutorial(0);
+						}),
 						new Toggle("Guide lines", "The lines and markers in the Glacite Tunnels and mineshafts.",
 								() -> now.enabled, on -> now.enabled = on, normal.enabled),
 						new Action("Skip this target", "Go to the next one. You can also set a key for this.", "Skip", guide::skip),

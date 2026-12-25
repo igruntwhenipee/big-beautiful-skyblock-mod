@@ -1,3 +1,9 @@
+## 1.11.1
+
+- Fixed: Next Upgrade kept asking for the stats menu after you had opened it with /stats.
+- New: a mod tutorial. Under General, click **Start** for a short tour of all the tabs.
+- Next Upgrade no longer asks for Great Explorer at HOTM 10.
+
 ## 1.11.0
 
 - Next Upgrade works without a SkyCrypt key now. Open the menus it lists once (HOTM, stats, pets, accessory bag, attributes), and the mod remembers what you have. Nothing is sent anywhere.

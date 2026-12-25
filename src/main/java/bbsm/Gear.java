@@ -60,14 +60,14 @@ final class Gear {
 	private static final Map<String, String> NEEDED = new LinkedHashMap<>();
 	static {
 		NEEDED.put(HOTM, "type /hotm and scroll all the way up and down");
-		NEEDED.put("Your Equipment and Stats", "type /stats");
+		NEEDED.put("Stats & Equipment", "type /stats");
 		NEEDED.put(PETS, "type /pets");
 		NEEDED.put("Accessory Bag", "SkyBlock menu, Your Bags");
 		NEEDED.put(ATTRIBUTES, "type /huntingbox and click the item at the top");
 	}
 	/** A menu with its page before or behind it. */
 	private static final Pattern TITLE = Pattern.compile(
-			"(?:\\((\\d+)/(\\d+)\\) )?(Heart of the Mountain|Your Equipment and Stats|Pets|Accessory Bag|Attribute Menu|Wardrobe|Equipment Sets|Ender Chest"
+			"(?:\\((\\d+)/(\\d+)\\) )?(Heart of the Mountain|Stats & Equipment|Pets|Accessory Bag|Attribute Menu|Wardrobe|Equipment Sets|Ender Chest"
 					+ "|Inventory|[A-Za-z ]*Backpack \\(Slot #\\d+\\))(?: \\((\\d+)/(\\d+)\\))?");
 	private static final Pattern PROFILE = Pattern.compile("(?:You are playing on profile|Profile): ([A-Za-z]+).*");
 	private static final Pattern TIER = Pattern.compile("Tier (\\d+)");
@@ -228,7 +228,8 @@ final class Gear {
 		mining.add("level", level(hotm));
 		JsonArray perks = new JsonArray();
 		for (Thing thing : all(HOTM)) {
-			boolean locked = thing.says("click to unlock") || thing.says("requires");
+			// The menu shows the first level of these, too.
+			boolean locked = thing.display_name.startsWith("\u00a7c");
 			perks.add(gson.toJsonTree(new Thing(thing.name(), locked ? List.of() : thing.lore)));
 			if (thing.name().equals("Core of the Mountain") && !locked) {
 				thing.lore.stream().map(line -> Profile.LEVEL.matcher(Profile.plain(line).trim())).filter(Matcher::matches)
