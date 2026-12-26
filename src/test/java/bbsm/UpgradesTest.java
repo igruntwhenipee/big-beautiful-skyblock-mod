@@ -136,7 +136,9 @@ class UpgradesTest {
 		gear.readThings("Stats & Equipment", List.of(thing("\u00a76Chestplate of Divan",
 				"\u00a77Gemstones: \u00a76[\u00a7a\u2618\u00a76] \u00a76[\u2e15] \u00a78[\u00a78\u2726]"), thing("\u00a75Titanium Cloak")));
 		gear.readThings("Accessory Bag (1/1)", List.of(thing("\u00a75Haste Artifact", "\u00a75\u00a7lEPIC ACCESSORY")));
+		assertEquals(null, gear.ownedAttributes());
 		gear.readThings("Attribute Menu", List.of(thing("\u00a7aFortunate Miner X"), thing("\u00a7aSearch Attributes")));
+		assertEquals(java.util.Set.of("Fortunate Miner"), gear.ownedAttributes());
 		assertEquals(List.of(), gear.toOpen());
 
 		gear.save(folder.resolve("gear.json"));

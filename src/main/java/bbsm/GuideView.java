@@ -124,7 +124,7 @@ final class GuideView {
 		this.money = money;
 		this.settings = settings;
 		this.turned = turned;
-		shards = new ShardView(money, gear, turned);
+		shards = new ShardView(money, gear, settings, turned);
 		content = mining.content();
 		// Then they are ready when the player gets to their tab.
 		mining.update(now());
@@ -661,6 +661,10 @@ final class GuideView {
 
 	int[] last() {
 		return middle(pieces.getLast());
+	}
+
+	int[] piece(int number) {
+		return middle(pieces.get(number));
 	}
 
 	int[] profile(boolean ironman) {

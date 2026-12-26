@@ -1,3 +1,8 @@
+## 1.16.0
+
+- **Hide shards I own:** a new button in Shard Fusion, so the list only shows the shards you do not have yet. The mod knows yours once you opened your Attribute Menu: type /huntingbox and click the item at the top. This idea came from our Discord, thank you!
+- The **Mod tutorial** has a **Back** button now
+
 ## 1.15.2
 
 - **Crash fixed:** going from Galatea to Torrhus Canyon could crash the game. Thanks to the player who sent the crash report

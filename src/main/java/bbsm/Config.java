@@ -40,7 +40,7 @@ final class Config {
 			new Tip("Money", "Your coins per hour, counted from what you really get. Type /widgets and turn on Stats to see your speed and Fortune, too."),
 			new Tip(FORAGING, "Everything for foraging and hunting is under Galatea. This is the same kind of guide: from The Park to max setup, with live prices."),
 			new Tip(TREE_ROUTE, "On Galatea the line leads you around one fixed round of trees. It goes on to the next one when the Tree Gift is in the chat."),
-			new Tip(SHARDS, "Click the attribute shard you want. It says if you should buy or fuse it, and shows every step. The search on top finds shards here."),
+			new Tip(SHARDS, "Click the attribute shard you want. It says if you should buy or fuse it, and shows every step. The search on top finds shards, and a button hides the ones you own."),
 			new Tip("Look", "Pick a theme, or drag the panels to where you want them. That is all, have fun!"));
 
 	/** @param icon an item of the game, by its texture's name */

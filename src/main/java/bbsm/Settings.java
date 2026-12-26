@@ -86,6 +86,8 @@ public final class Settings {
 	public String guideFolder = "";
 	/** Whether the mining guide shows the pages for Ironman profiles. */
 	public boolean guideIronman = false;
+	/** In the list of shards: only those the player does not have yet. */
+	public boolean hideOwnedShards = false;
 	/** The player's own key for SkyCrypt, or empty. Never show or log it. */
 	public String skyCryptKey = "";
 
@@ -155,6 +157,7 @@ public final class Settings {
 		readySize = number(values, "readySize", readySize, 100, 400);
 		guideFolder = values.getProperty("guideFolder", guideFolder).trim();
 		guideIronman = Boolean.parseBoolean(values.getProperty("guideIronman", "" + guideIronman));
+		hideOwnedShards = Boolean.parseBoolean(values.getProperty("hideOwnedShards", "" + hideOwnedShards));
 		skyCryptKey = values.getProperty("skyCryptKey", "").trim();
 		if (!SkyCrypt.isKey(skyCryptKey)) skyCryptKey = "";
 	}
@@ -226,6 +229,7 @@ public final class Settings {
 		values.setProperty("readySize", "" + readySize);
 		values.setProperty("guideFolder", guideFolder);
 		values.setProperty("guideIronman", "" + guideIronman);
+		values.setProperty("hideOwnedShards", "" + hideOwnedShards);
 		values.setProperty("skyCryptKey", skyCryptKey);
 		Files.createDirectories(file.getParent());
 		try (Writer writer = Files.newBufferedWriter(file)) {

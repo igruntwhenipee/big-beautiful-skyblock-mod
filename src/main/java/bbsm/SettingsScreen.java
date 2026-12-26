@@ -198,8 +198,22 @@ final class SettingsScreen extends Screen {
 		return bottom - PADDING * 2 - CONTROL_HEIGHT;
 	}
 
+	/** All three buttons and the page number fit next to each other, even in a small window. */
+	private int tipButtonWidth() {
+		int number = Look.width("00 of 00", false) + CARD_GAP;
+		return Math.min(CONTROL_WIDTH, (listRight() - listLeft() - PADDING * 2 - number) / 3 - CARD_GAP);
+	}
+
+	private int tipNextLeft() {
+		return listRight() - PADDING - tipButtonWidth();
+	}
+
 	private int tipCloseLeft() {
-		return controlLeft() - CONTROL_WIDTH - CARD_GAP;
+		return tipNextLeft() - tipButtonWidth() - CARD_GAP;
+	}
+
+	private int tipBackLeft() {
+		return tipCloseLeft() - tipButtonWidth() - CARD_GAP;
 	}
 
 	/** Goes to a stop of the tutorial. Past the last one it is over. */
@@ -362,10 +376,17 @@ final class SettingsScreen extends Screen {
 		Look.text(graphics, Config.TUTORIAL.get(tip).tab(), x + PADDING, textY, Look.first(), true);
 		for (FormattedCharSequence line : tipLines()) graphics.text(font, line, x + PADDING, (textY += Look.LINE) + 1, Look.TEXT, false);
 		Look.text(graphics, tip + 1 + " of " + Config.TUTORIAL.size(), x + PADDING, tipButtonTop() + 4, Look.SOFT, false);
-		drawButton(graphics, "tip close", "Close", tipCloseLeft(), tipButtonTop(),
-				inside(mouseX, mouseY, tipCloseLeft(), tipButtonTop(), CONTROL_WIDTH, CONTROL_HEIGHT));
-		drawButton(graphics, "tip next", tip + 1 < Config.TUTORIAL.size() ? "Next" : "Done", controlLeft(), tipButtonTop(),
-				inside(mouseX, mouseY, controlLeft(), tipButtonTop(), CONTROL_WIDTH, CONTROL_HEIGHT));
+		if (tip > 0) drawTipButton(graphics, "Back", tipBackLeft(), mouseX, mouseY);
+		drawTipButton(graphics, "Close", tipCloseLeft(), mouseX, mouseY);
+		drawTipButton(graphics, tip + 1 < Config.TUTORIAL.size() ? "Next" : "Done", tipNextLeft(), mouseX, mouseY);
+	}
+
+	private void drawTipButton(GuiGraphicsExtractor graphics, String label, int x, int mouseX, int mouseY) {
+		drawButton(graphics, "tip " + label, label, x, tipButtonTop(), tipButtonWidth(), onTipButton(mouseX, mouseY, x));
+	}
+
+	private boolean onTipButton(double x, double y, int left) {
+		return inside(x, y, left, tipButtonTop(), tipButtonWidth(), CONTROL_HEIGHT);
 	}
 
 	private void drawTitle(GuiGraphicsExtractor graphics) {
@@ -453,8 +474,12 @@ final class SettingsScreen extends Screen {
 	}
 
 	private void drawButton(GuiGraphicsExtractor graphics, String name, String label, int x, int y, boolean hovered) {
-		Look.box(graphics, x, y, CONTROL_WIDTH, CONTROL_HEIGHT, Look.MEDIUM, blend("button" + name, hovered, Look.CONTROL, Look.CONTROL_HOVER));
-		Look.centered(graphics, label, x + CONTROL_WIDTH / 2, y + 4, Look.TEXT, true);
+		drawButton(graphics, name, label, x, y, CONTROL_WIDTH, hovered);
+	}
+
+	private void drawButton(GuiGraphicsExtractor graphics, String name, String label, int x, int y, int buttonWidth, boolean hovered) {
+		Look.box(graphics, x, y, buttonWidth, CONTROL_HEIGHT, Look.MEDIUM, blend("button" + name, hovered, Look.CONTROL, Look.CONTROL_HOVER));
+		Look.centered(graphics, label, x + buttonWidth / 2, y + 4, Look.TEXT, true);
 	}
 
 	/** A little scene: a line from the crosshair to a marked block, drawn with the player's settings. */
@@ -524,11 +549,15 @@ final class SettingsScreen extends Screen {
 		}
 		if (super.mouseClicked(event, doubleClick)) return true;
 		setFocused(null);
-		if (tip >= 0 && inside(x, y, controlLeft(), tipButtonTop(), CONTROL_WIDTH, CONTROL_HEIGHT)) {
+		if (tip >= 0 && onTipButton(x, y, tipNextLeft())) {
 			tutorial(tip + 1);
 			return true;
 		}
-		if (tip >= 0 && inside(x, y, tipCloseLeft(), tipButtonTop(), CONTROL_WIDTH, CONTROL_HEIGHT)) {
+		if (tip > 0 && onTipButton(x, y, tipBackLeft())) {
+			tutorial(tip - 1);
+			return true;
+		}
+		if (tip >= 0 && onTipButton(x, y, tipCloseLeft())) {
 			tutorial(Config.TUTORIAL.size());
 			return true;
 		}
@@ -645,7 +674,11 @@ final class SettingsScreen extends Screen {
 	}
 
 	int[] tipButton(boolean next) {
-		return new int[] {(next ? controlLeft() : tipCloseLeft()) + CONTROL_WIDTH / 2, tipButtonTop() + CONTROL_HEIGHT / 2};
+		return new int[] {(next ? tipNextLeft() : tipCloseLeft()) + tipButtonWidth() / 2, tipButtonTop() + CONTROL_HEIGHT / 2};
+	}
+
+	int[] tipBack() {
+		return new int[] {tipBackLeft() + tipButtonWidth() / 2, tipButtonTop() + CONTROL_HEIGHT / 2};
 	}
 
 	/** Folds out what the tab is in. */
@@ -688,6 +721,11 @@ final class SettingsScreen extends Screen {
 	/** The middle of the last thing on the page, like the last step of a fusion. */
 	int[] guideStep() {
 		return inGuide(guideView.last());
+	}
+
+	/** The middle of the button that hides the player's own shards. It comes after "All" and the types. */
+	int[] shardToggle() {
+		return inGuide(guideView.piece(1 + (int) Fusion.LOADED.join().shards.stream().map(Fusion.Shard::type).distinct().count()));
 	}
 
 	/** The middle of one of the two buttons above the mining guide's list. */

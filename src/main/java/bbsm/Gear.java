@@ -15,8 +15,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
@@ -224,6 +226,15 @@ final class Gear {
 		if (things.isEmpty()) return -1;
 		return things.stream().map(thing -> ATTRIBUTE.matcher(thing.name())).filter(found -> found.matches() && found.group(1).equals(name))
 				.mapToInt(found -> Math.max(0, Profile.NUMERALS.indexOf(found.group(2).toLowerCase(Locale.ROOT)))).findFirst().orElse(0);
+	}
+
+	/** The attributes the player has at level 1 or higher, or null if their menu was never open. */
+	Set<String> ownedAttributes() {
+		List<Thing> things = all(ATTRIBUTES);
+		if (things.isEmpty()) return null;
+		return things.stream().map(thing -> ATTRIBUTE.matcher(thing.name()))
+				.filter(found -> found.matches() && Profile.NUMERALS.indexOf(found.group(2).toLowerCase(Locale.ROOT)) > 0)
+				.map(found -> found.group(1)).collect(Collectors.toSet());
 	}
 
 	/** Null as long as the HOTM level is not known. */

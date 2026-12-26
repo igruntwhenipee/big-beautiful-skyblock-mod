@@ -33,7 +33,7 @@ final class ShardView {
 	private static final double DEAR = 1.3;
 	/** Common, uncommon, rare, epic, legendary: the game's colors, but bright enough for a dark background. */
 	private static final int[] COLORS = {0xFFF6F2E9, 0xFF6BE36B, 0xFF7C9CFF, 0xFFCF7BFF, 0xFFFFB338};
-	private static final String ALL = "All";
+	private static final String ALL = "All", HIDE = "Hide shards I own";
 	private static final Map<Shard, ItemStack> heads = new HashMap<>();
 
 	/** A plan someone started on. It stays the same, even if another one becomes cheaper, or what they bought would be useless. */
@@ -49,13 +49,15 @@ final class ShardView {
 
 	private final MoneyTracker money;
 	private final Gear gear;
+	private final Settings settings;
 	private final Runnable turned;
 	private Plan plan;
 	private int wanted;
 
-	ShardView(MoneyTracker money, Gear gear, Runnable turned) {
+	ShardView(MoneyTracker money, Gear gear, Settings settings, Runnable turned) {
 		this.money = money;
 		this.gear = gear;
+		this.settings = settings;
 		this.turned = turned;
 	}
 
@@ -107,9 +109,18 @@ final class ShardView {
 			});
 			x += chip + GAP;
 		}
+		page.space(CHIP_HEIGHT + GAP);
+		chip(page, 0, Look.width(HIDE, true) + 12, HIDE, settings.hideOwnedShards, () -> {
+			settings.hideOwnedShards = !settings.hideOwnedShards;
+			turned.run();
+		});
 		page.space(CHIP_HEIGHT + GAP * 2);
-		List<Shard> shown = fusion.shards.stream().filter(shard -> (type.equals(ALL) || shard.type().equals(type)) && shard.matches(find)).toList();
-		if (shown.isEmpty()) page.text("No shard found. Look under **All**, or search for something else.");
+		if (settings.hideOwnedShards && gear.ownedAttributes() == null) {
+			page.text("Your shards are not known yet, so all of them are shown. Type /huntingbox and click the item at the top once.");
+		}
+		List<Shard> shown = shown(find);
+		if (shown.isEmpty()) page.text("No shard found. Look under **All**, or search for something else."
+				+ (settings.hideOwnedShards ? " The ones you own are hidden." : ""));
 		int columns = Math.max(2, (width + GAP) / (CARD_WIDTH + GAP)), card = (width - GAP * (columns - 1)) / columns;
 		for (int i = 0; i < shown.size(); i++) {
 			Shard shard = shown.get(i);
@@ -122,6 +133,13 @@ final class ShardView {
 			});
 			if (i % columns == columns - 1 || i == shown.size() - 1) page.space(CARD_HEIGHT + GAP);
 		}
+	}
+
+	/** The shards of the chosen type that fit the search, without the player's own if they are hidden. */
+	List<Shard> shown(String find) {
+		Set<String> owned = settings.hideOwnedShards ? gear.ownedAttributes() : null;
+		return Fusion.LOADED.join().shards.stream().filter(shard -> (type.equals(ALL) || shard.type().equals(type)) && shard.matches(find)
+				&& (owned == null || !owned.contains(shard.attribute()))).toList();
 	}
 
 	/** The head it has in the game. Minecraft loads the picture like another player's skin. */
