@@ -98,7 +98,8 @@ final class TreeGuide {
 		strays.clear();
 		current = null;
 		choice = List.of();
-		lap.restart();
+		// The round holds places in the list above, so it must go too.
+		lap = new FixedLap(new double[0][0], 0);
 	}
 
 	private void read(List<String> lines) {

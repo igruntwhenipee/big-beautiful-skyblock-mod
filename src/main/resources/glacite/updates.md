@@ -1,3 +1,7 @@
+## 1.15.2
+
+- **Crash fixed:** going from Galatea to Torrhus Canyon could crash the game. Thanks to the player who sent the crash report
+
 ## 1.15.1
 
 - **Tree Route fixed:** the line goes to the next tree as soon as your Tree Gift is in the chat. Before, one leftover log could keep it stuck

@@ -2,6 +2,7 @@ package bbsm;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -15,6 +16,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -47,6 +49,19 @@ class TreeGuideTest {
 		for (String other : List.of("TREE GIFT", "+4 rewards gained! (hover)", "Fig Tree Gift. You helped cut 100.0% and gained 4 rewards!", "Party > Bob: You helped cut 100% of the Fig Tree.", "Sweep Details: 230.69 Sweep"))
 			assertNull(TreeGuide.gift(other), other);
 	}
+	/** Without this, going from Moonglade to Torrhus without knowing a helix tree crashed the game. */
+	@Test
+	void forgetsTheRoundOnChangingTheIsland(@TempDir Path folder) throws IOException {
+		TreeGuide guide = new TreeGuide(TreeGuideTest::resource);
+		Vec3 farAway = new Vec3(100_000, 70, 100_000);
+		guide.enter(Area.MOONGLADE, folder);
+		assertNotNull(guide.pick(null, farAway, TreeKind.FIG, 17, 1000));
+		guide.enter(Area.TORRHUS, folder);
+		assertNull(guide.pick(null, farAway, TreeKind.HELIX, 17, 2000));
+		guide.enter(Area.MOONGLADE, folder);
+		assertNotNull(guide.pick(null, farAway, TreeKind.FIG, 17, 3000));
+	}
+
 	@Test
 	void detectsBothIslands() {
 		assertEquals(Area.MOONGLADE, Area.detect(List.of(), List.of("Area: Galatea")));
