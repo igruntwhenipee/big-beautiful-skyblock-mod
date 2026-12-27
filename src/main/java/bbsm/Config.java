@@ -16,7 +16,7 @@ final class Config {
 	/** The categories without settings. {@link GuideView} shows them. */
 	static final String GUIDE = "Mining Guide", TREES = "HOTM Trees", NEXT = "Next Upgrade", LOG = "Mineshaft Log",
 			FORAGING = "Foraging Guide", TREE_ROUTE = "Tree Route", SHARDS = "Shard Fusion", COMBAT_GUIDE = "Combat Guide", SLAYER = "Slayer",
-			DUNGEON_GUIDE = "Floor Guide", DROPS = "Best Drops", ADG = "ADG", UPDATES = "Updates";
+			DUNGEON_GUIDE = "Floor Guide", DROPS = "Best Drops", ADG = "ADG", ADG_LINE = "ADG Line", UPDATES = "Updates";
 	/** The guides besides the mining guide, and their folders in the mod. */
 	static final Map<String, String> GUIDES = Map.of(FORAGING, "foraging", COMBAT_GUIDE, "combat", DUNGEON_GUIDE, "dungeons", ADG, "adg");
 
@@ -28,7 +28,7 @@ final class Config {
 			new Fold(MINING, "iron_pickaxe", List.of(GUIDE, TREES, NEXT, LOG, "Lines", "Tunnels", "Mineshafts", "Dwarven", "Ability", "Money")),
 			new Fold(GALATEA, "iron_axe", List.of(FORAGING, TREE_ROUTE, SHARDS)),
 			new Fold(COMBAT, "iron_sword", List.of(COMBAT_GUIDE, SLAYER)),
-			new Fold(DUNGEONS, "trial_key", List.of(DUNGEON_GUIDE, DROPS, ADG)));
+			new Fold(DUNGEONS, "trial_key", List.of(DUNGEON_GUIDE, DROPS, ADG, ADG_LINE)));
 
 	/** One stop of the tutorial. */
 	record Tip(String tab, String text) {}
@@ -52,7 +52,8 @@ final class Config {
 			new Tip(SLAYER, "This panel shows up during a slayer quest: how many bosses, coins and hours are left to your next slayer level."),
 			new Tip(DUNGEON_GUIDE, "Everything for the Catacombs is under Dungeons. From your first run to Master Mode: what to wear, what each boss does, and how to get S+."),
 			new Tip(DROPS, "What each floor earns an hour, and which drops are worth the most today. It changes with the prices."),
-			new Tip(ADG, "The roles that good floor 7 parties use, explained for every class."),
+			new Tip(ADG, "The roles that good floor 7 parties use, explained for every class, with maps."),
+			new Tip(ADG_LINE, "At the floor 7 boss, a line leads you through the ADG role of your class, step by step. Switch it off if your party plays another way."),
 			new Tip("Look", "Pick a theme, or drag the panels to where you want them. That is all, have fun!"));
 
 	/** @param icon an item of the game, by its texture's name */
@@ -265,6 +266,14 @@ final class Config {
 				new Category(DUNGEON_GUIDE, "bone", "The Catacombs, floor by floor, with live prices.", List.of()),
 				new Category(DROPS, "gold_ingot", "What pays most right now.", List.of()),
 				new Category(ADG, "nether_star", "The floor 7 roles of the Advanced Dungeon Guides.", List.of()),
+				new Category(ADG_LINE, "ender_eye", "Leads you through your role at the floor 7 boss.", List.of(
+						new Toggle("ADG guide line", "Where to go next, and when to leap. Switch it off if your party plays another way.",
+								() -> now.adg, on -> now.adg = on, normal.adg),
+						new Choice("Class", "Auto reads it from your tab list in the dungeon.",
+								Stream.concat(Stream.of("Auto"), Stream.of(AdgGuide.Role.values()).map(AdgGuide.Role::label)).toList(),
+								() -> now.adgClass, value -> now.adgClass = value, normal.adgClass),
+						new Color("ADG line color", "", () -> now.adgColor, value -> now.adgColor = value, normal.adgColor),
+						new Action("Skip this step", "If the line hangs. The key for skipping does the same.", "Skip", guide::skip))),
 				new Category("Look", "painting", "The style of the whole mod.", List.of(
 						new Choice("Theme", "Two colors for the whole mod.",
 								Stream.concat(Look.THEMES.stream().map(Look.Theme::name), Stream.of("My own")).toList(),

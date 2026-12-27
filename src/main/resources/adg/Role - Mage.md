@@ -1,5 +1,9 @@
 > **Terminals:** bl i2 ee2 / 2 / core / recore
 
+![[Way - Mage.jpg]]
+
+Your way through the terminals, seen from above. Follow the numbers. **White dashes are leaps.** Click the picture to make it big.
+
 | Part | What to do |
 | --- | --- |
 | **Clearing** | Rush to blood with the Healer and the Archer. Do the 4 to 6 secrets next to it, then go back, change to Storm's Armor and **blood camp** |

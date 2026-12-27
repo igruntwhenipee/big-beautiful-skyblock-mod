@@ -1,0 +1,138 @@
+# The places on floor 7 and the way of every class through them. The guide line and the pictures in the ADG guide both come from this file.
+# The numbers of the terminals are those of ADG and the wiki. Other mods swap 4 and 5 in the second section.
+# spot|name|x|y|z
+spot|S1.1|111|113|73
+spot|S1.2|111|119|79
+spot|S1.3|89|112|92
+spot|S1.4|89|122|101
+spot|S1.L|106|124|113
+spot|S1.R|94|124|113
+spot|S1.D|110|121|92
+spot|S2.1|68|109|121
+spot|S2.2|59|120|122
+spot|S2.3|47|109|121
+spot|S2.4|39|108|143
+spot|S2.5|40|124|122
+spot|S2.L|23|132|138
+spot|S2.R|27|124|127
+spot|S2.D|60|132|139
+spot|S3.1|-3|109|112
+spot|S3.2|-3|119|93
+spot|S3.3|19|123|93
+spot|S3.4|-3|109|77
+spot|S3.L|2|122|55
+spot|S3.R|14|122|55
+spot|S3.D|0|120|77
+spot|S4.1|41|109|29
+spot|S4.2|44|121|29
+spot|S4.3|67|109|29
+spot|S4.4|72|115|48
+spot|S4.L|84|121|34
+spot|S4.R|86|128|46
+spot|S4.D|63|127|35
+spot|crystal.L|82|238|50
+spot|crystal.R|64|238|50
+spot|platform.L|94|224|41
+spot|platform.R|52|224|41
+spot|laser|73|225|77
+spot|pad.purple|114|170|94
+spot|pad.yellow|32|170|94
+spot|under.yellow|46|169|65
+spot|between|100|169|53
+spot|ee3|2|109|104
+spot|core|54|115|51
+spot|inside|54|115|58
+spot|middle|54|66|76
+# class|part|kind|place or class|text
+# job: over when somebody did it. go: over on arriving. crystal, place: over with the message. leap: over when you leaped. do: over with the part, or a leap
+ARCHER|MAXOR|crystal|crystal.L|Get the left crystal
+ARCHER|MAXOR|leap|TANK|Leap to the Tank
+ARCHER|MAXOR|place|platform.L|Place it
+ARCHER|MAXOR|crystal|crystal.L|Left crystal again
+ARCHER|MAXOR|leap|TANK|Leap to the Tank
+ARCHER|MAXOR|place|platform.L|Place it
+ARCHER|MAXOR|leap|BERSERK|Leap to the Berserk
+ARCHER|STORM|do|pad.yellow|Yellow pad, step on it at 35.5 s
+ARCHER|STORM|leap|HEALER|Leap to the Healer
+ARCHER|S1|job|S1.4|Terminal 4
+ARCHER|S1|job|S1.3|Drop down to terminal 3
+ARCHER|S1|leap|MAGE|Leap to the Mage
+ARCHER|S2|job|S2.4|Hold forward, terminal 4
+ARCHER|S2|job|S2.R|Right lever
+ARCHER|S2|leap|TANK|Leap to the Tank
+ARCHER|S3|job|S3.4|Terminal 4
+ARCHER|S3|job|S3.R|Right lever
+ARCHER|S3|job|S3.L|Left lever
+ARCHER|S3|leap|MAGE|Leap to the Mage
+ARCHER|S4|job|S4.2|Terminal 2
+ARCHER|S4|leap|MAGE|Leap to the Mage
+ARCHER|GOLDOR|do|inside|Shoot Goldor, then dig into the far wall
+ARCHER|NECRON|go|middle|To the middle
+BERSERK|MAXOR|crystal|crystal.R|Get the right crystal
+BERSERK|MAXOR|leap|HEALER|Leap to the Healer
+BERSERK|MAXOR|place|platform.R|Place it
+BERSERK|MAXOR|crystal|crystal.R|Right crystal again
+BERSERK|MAXOR|leap|HEALER|Leap to the Healer
+BERSERK|MAXOR|place|platform.R|Place it
+BERSERK|MAXOR|do||Dig down to Storm
+BERSERK|STORM|go|between|Between purple and red
+BERSERK|STORM|do|S4.D|Through the core to device 4
+BERSERK|S1|job|S4.D|Device 4
+BERSERK|S1|leap|MAGE|Leap to the Mage
+BERSERK|S2|job|S2.5|Terminal 5
+BERSERK|S2|job|S2.3|Terminal 3, it is a safe spot
+BERSERK|S2|leap|TANK|Leap to the Tank
+BERSERK|S3|job|S3.3|Terminal 3
+BERSERK|S3|job|S3.D|Device
+BERSERK|S3|leap|MAGE|Leap to the Mage
+BERSERK|S4|job|S4.3|Terminal 3
+BERSERK|S4|job|S4.L|Left lever
+BERSERK|S4|job|S4.R|Right lever
+BERSERK|S4|leap|MAGE|Leap to the Mage
+BERSERK|GOLDOR|do|inside|Shoot Goldor, then dig into the far wall
+BERSERK|NECRON|go|middle|To the middle
+HEALER|MAXOR|do|platform.R|Right platform, keep mobs away
+HEALER|STORM|do|S3.D|Prepare device 3
+HEALER|STORM|leap|MAGE|Leap to the Mage
+HEALER|STORM|do|S1.D|Dig down to Simon Says
+HEALER|S1|job|S1.D|Simon Says
+HEALER|S1|leap|MAGE|Leap to the Mage
+HEALER|S2|job|S2.1|Turn right, terminal 1
+HEALER|S2|leap|TANK|Leap to the Tank, or help with a melody
+HEALER|S3|job|S3.2|Terminal 2
+HEALER|S3|job|S3.D|Device
+HEALER|S3|leap|MAGE|Leap to the Mage
+HEALER|S4|job|S4.4|Terminal 4
+HEALER|S4|job|S4.L|Left lever
+HEALER|S4|job|S4.R|Right lever
+HEALER|S4|leap|MAGE|Leap to the Mage
+HEALER|GOLDOR|do|inside|Dig down, then into the far wall
+HEALER|NECRON|go|middle|To the middle
+MAGE|MAXOR|do|laser|Lure Maxor into the laser
+MAGE|MAXOR|leap|BERSERK|Leap to the Berserk
+MAGE|STORM|do|under.yellow|Hit Storm from under yellow
+MAGE|STORM|leap|HEALER|Leap to the Healer
+MAGE|S1|job|S1.L|Left lever
+MAGE|S1|job|S1.R|Right lever
+MAGE|S1|do|S2.D|Blow up the gate, do the device and wait
+MAGE|S2|job|S2.2|Run off, terminal 2
+MAGE|S2|do|core|Dig into the wall, through the core
+MAGE|S3|do|core|Wait here, they leap to you
+MAGE|S4|do|inside|Back into the core
+MAGE|GOLDOR|do|inside|Hit Goldor, then dig into the far wall
+MAGE|NECRON|go|middle|Hit Necron while he pulls you
+TANK|MAXOR|do|platform.L|Left platform, keep mobs away
+TANK|STORM|do|pad.purple|Purple pad, step on it at 29.5 s
+TANK|STORM|leap|MAGE|Leap to the Mage at 33 s
+TANK|STORM|leap|HEALER|After yellow, leap to the Healer
+TANK|S1|job|S1.2|Terminal 2
+TANK|S1|job|S1.1|To the left, terminal 1
+TANK|S1|leap|MAGE|Leap to the Mage
+TANK|S2|job|S2.L|Left lever
+TANK|S2|do|ee3|Blow up the gate, go in and wait here
+TANK|S3|job|S3.1|Hold back and jump, terminal 1
+TANK|S3|leap|MAGE|Leap to the Mage
+TANK|S4|job|S4.1|Terminal 1
+TANK|S4|leap|MAGE|Leap to the Mage
+TANK|GOLDOR|do|inside|Dig into the far wall
+TANK|NECRON|go|middle|To the middle

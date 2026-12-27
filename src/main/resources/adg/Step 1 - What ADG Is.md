@@ -18,7 +18,8 @@ When a party asks for ADG, it most likely wants you to know these roles.
 1. Take the class you play best and learn only that one.
 2. Learn the words first: [[Step 2 - The Words|The Words]]
 3. Learn your terminals by heart, then the boss parts, then the way you clear.
-4. Watch their video **ADG F7 Guide for All Classes** by AscentPvP and EngineerAndrew, for your class.
+4. Look at the [[Step 5 - The Maps|maps]], and let the **ADG Line** lead you in the game.
+5. Watch their video **ADG F7 Guide for All Classes** by AscentPvP and EngineerAndrew, for your class.
 
 ## Where this comes from
 

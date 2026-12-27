@@ -1,5 +1,9 @@
 > **Terminals:** 43 / 4 rl / 4 bl / 2
 
+![[Way - Archer.jpg]]
+
+Your way through the terminals, seen from above. Follow the numbers. **White dashes are leaps.** Click the picture to make it big.
+
 | Part | What to do |
 | --- | --- |
 | **Clearing** | Rush to blood with the Healer and the Mage. Then go back to the fairy room and take a split. Rooms come before secrets |

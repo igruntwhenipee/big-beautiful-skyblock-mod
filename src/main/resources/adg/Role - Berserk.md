@@ -1,5 +1,9 @@
 > **Terminals:** i4 / 53 / 3 dev / 3 bl
 
+![[Way - Berserk.jpg]]
+
+Your way through the terminals, seen from above. Follow the numbers. **White dashes are leaps.** Click the picture to make it big.
+
 | Part | What to do |
 | --- | --- |
 | **Clearing** | Take the **biggest** split from the first room. You clear best of those who don't rush |

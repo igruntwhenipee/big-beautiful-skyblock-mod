@@ -1,5 +1,9 @@
 > **Terminals:** ss / 1 (3 or rl) / 2 dev / 4 bl
 
+![[Way - Healer.jpg]]
+
+Your way through the terminals, seen from above. Follow the numbers. **White dashes are leaps.** Click the picture to make it big.
+
 | Part | What to do |
 | --- | --- |
 | **Clearing** | Rush to blood. **You open the doors**, the Archer and the Mage clear and leap to you. Leave 4 to 6 secrets for the Mage, but never behind the fairy room. Then take an open split |

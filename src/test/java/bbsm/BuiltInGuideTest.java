@@ -43,7 +43,7 @@ class BuiltInGuideTest {
 
 	@Test
 	void adgIsWhole(@TempDir Path temporary) throws IOException {
-		isWholeInsideTheMod(temporary, "adg", Config.ADG, 4);
+		isWholeInsideTheMod(temporary, "adg", Config.ADG, 5);
 	}
 
 	/** There is no Auction House and no Bazaar on Ironman. */

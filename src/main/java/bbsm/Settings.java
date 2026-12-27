@@ -39,6 +39,11 @@ public final class Settings {
 	public boolean npcPrices = false;
 	public int moneyX = 8;
 	public int moneyY = 130;
+	/** The way through the floor 7 boss. */
+	public boolean adg = true;
+	/** 0 reads the class from the tab list, the others are {@link AdgGuide.Role} from 1 on. */
+	public int adgClass = 0;
+	public int adgColor = 0xFFFF9BE0;
 	/** The panel for slayer quests. */
 	public boolean slayer = true;
 	public int slayerX = 180;
@@ -132,6 +137,9 @@ public final class Settings {
 		npcPrices = Boolean.parseBoolean(values.getProperty("npcPrices", "" + npcPrices));
 		moneyX = number(values, "moneyX", moneyX, 0, 10_000);
 		moneyY = number(values, "moneyY", moneyY, 0, 10_000);
+		adg = Boolean.parseBoolean(values.getProperty("adg", "" + adg));
+		adgClass = number(values, "adgClass", adgClass, 0, AdgGuide.Role.values().length);
+		adgColor = color(values, "adgColor", adgColor);
 		slayer = Boolean.parseBoolean(values.getProperty("slayer", "" + slayer));
 		slayerX = number(values, "slayerX", slayerX, 0, 10_000);
 		slayerY = number(values, "slayerY", slayerY, 0, 10_000);
@@ -207,6 +215,9 @@ public final class Settings {
 		values.setProperty("npcPrices", "" + npcPrices);
 		values.setProperty("moneyX", "" + moneyX);
 		values.setProperty("moneyY", "" + moneyY);
+		values.setProperty("adg", "" + adg);
+		values.setProperty("adgClass", "" + adgClass);
+		values.setProperty("adgColor", ColorPicker.code(adgColor));
 		values.setProperty("slayer", "" + slayer);
 		values.setProperty("slayerX", "" + slayerX);
 		values.setProperty("slayerY", "" + slayerY);

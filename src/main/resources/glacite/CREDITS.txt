@@ -61,3 +61,13 @@ The ADG tab retells https://hypixelskyblock.minecraft.wiki/w/Tutorial:F7_Advance
 
 The guides: written for this mod, with numbers from the SkyBlock Wiki (https://hypixelskyblock.minecraft.wiki).
 Many of the HOTM trees are from the experts of the Mining Cult Discord. The pictures were drawn for this mod.
+
+Pictures in the ADG guide (adg/*.jpg)
+Made from "Goldor Phase Area Top-Down View with Notes" by AAAHHHHAHHAAHAAH, SkyBlock Wiki:
+https://hypixelskyblock.minecraft.wiki/w/File:Goldor_Phase_Area_Top-Down_View_with_Notes.svg
+The notes were taken out and our own marks, colors and text put in.
+License of these pictures: CC BY-NC-SA 3.0, https://creativecommons.org/licenses/by-nc-sa/3.0/
+
+Places on floor 7 (glacite/adg-route.txt)
+Written down for this mod and compared with Skyblocker, SkyHanni and engineerClient by EngineerAndrew.
+No code or files of theirs are in this mod. The roles are by the Advanced Dungeon Guides Discord.

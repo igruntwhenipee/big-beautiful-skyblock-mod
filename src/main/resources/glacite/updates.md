@@ -1,3 +1,8 @@
+## 1.20.0
+
+- **ADG Line** is new, under Dungeons: at the floor 7 boss, a line leads you through the ADG role of your class. Which terminal, which lever, when to leap to whom, and what comes next. It reads your class by itself
+- The line goes on when a terminal, lever or device is done, or when you leap. The key for skipping goes on by hand. Your party plays another way? Switch it off
+- **ADG has pictures now:** the way of every class on one map, and maps of Maxor, Storm and all four terminal sections, with who does what
 ## 1.19.0
 
 - **Combat Guide and Floor Guide now have an Ironman version.** Pick Normal or Ironman on top, like in the Mining Guide

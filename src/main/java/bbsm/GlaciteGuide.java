@@ -173,6 +173,8 @@ public final class GlaciteGuide implements ClientModInitializer {
 	private final SkyCrypt skyCrypt = new SkyCrypt();
 	private final Gear gear = new Gear();
 	private final SlayerTracker slayer = new SlayerTracker();
+	private boolean adgHinted;
+	private final AdgGuide adg = new AdgGuide(resource("adg-route.txt"));
 	private GuideFolder guideFolder;
 	/** The guides next to the mining guide, by their tab. */
 	private final Map<String, GuideFolder> otherFolders = new HashMap<>();
@@ -350,6 +352,10 @@ public final class GlaciteGuide implements ClientModInitializer {
 		return path;
 	}
 
+	AdgGuide adg() {
+		return adg;
+	}
+
 	TreeGuide trees() {
 		return trees;
 	}
@@ -461,6 +467,10 @@ public final class GlaciteGuide implements ClientModInitializer {
 		slayer.onChat(message.getString());
 		gear.onText(message.getString());
 		LocalPlayer player = Minecraft.getInstance().player;
+		if (player != null && adg.onChat(message.getString(), player.getGameProfile().name(), GlaciteGuide::whereIs, System.currentTimeMillis()) && settings.adg && adg.role() != null && !adgHinted) {
+			adgHinted = true;
+			say(player, "The ADG line shows the " + adg.role().label() + " role. Your party plays another way? Switch it off in /bbsm under ADG Line.");
+		}
 		TreeKind cut = area.hasTrees() && player != null ? TreeGuide.gift(message.getString()) : null;
 		if (cut != null) {
 			trees.done(cut, player.position(), System.currentTimeMillis());
@@ -470,6 +480,12 @@ public final class GlaciteGuide implements ClientModInitializer {
 				&& corpses.onChat(message.getString(), player.position(), System.currentTimeMillis())) {
 			repick = true;
 		}
+	}
+
+	/** Null if that player is not in sight. */
+	private static Vec3 whereIs(String name) {
+		ClientLevel level = Minecraft.getInstance().level;
+		return level == null ? null : level.players().stream().filter(each -> each.getGameProfile().name().equals(name)).map(each -> each.position()).findFirst().orElse(null);
 	}
 
 	private void tick(Minecraft client) {
@@ -491,6 +507,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 			tungstenRoute.restart();
 			trees.leave();
 			slayer.leave();
+			adg.leave();
 			shaftVein = null;
 			shaftMost = 0;
 			visited.clear();
@@ -528,6 +545,8 @@ public final class GlaciteGuide implements ClientModInitializer {
 				readGear(client, player, tabList);
 				slayer.tick(sidebar, tabList, gear.profileName(), System.currentTimeMillis());
 			}
+			if (settings.adgClass > 0) adg.setRole(AdgGuide.Role.values()[settings.adgClass - 1]);
+			else adg.onTabList(tabList, player.getGameProfile().name());
 			area = Area.detect(sidebar, tabList);
 			String before = layout;
 			layout = area == Area.MINESHAFT ? Mineshafts.layout(sidebar) : "";
@@ -536,6 +555,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 			if (corpses != null) corpses.onTabList(tabList, player.position(), System.currentTimeMillis());
 			if (!layout.isEmpty()) judgeShaft(System.currentTimeMillis());
 		}
+		adg.tick(player.position());
 		noteHits(client);
 		money.tick(client, player, area, onSkyblock);
 		if (ticks % SAVE_EVERY_TICKS == 0) saveLogs();
@@ -1063,6 +1083,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 	}
 	/** Leaves the current target for the next one. */
 	void skip() {
+		if (settings.adg) adg.skip();
 		if (target == null) return;
 		long now = System.currentTimeMillis();
 		if (target.kind() == OreKind.TREE) trees.skip(now);
@@ -1409,6 +1430,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 		Target current = target;
 		tags.clear();
 		drawBestMithril();
+		drawAdg();
 		if (current == null || lineStart == null) return;
 		if (area == Area.MINESHAFT && settings.corpses) {
 			boolean searching = current.kind() == OreKind.CORPSE;
@@ -1441,6 +1463,19 @@ public final class GlaciteGuide implements ClientModInitializer {
 		}
 		if (spot != null) drawMarker(spot.stand(), "Stand here", Look.second(), false);
 		drawMarker(current.pos(), label(), shown, true);
+	}
+
+	/** Straight to the next place, also through walls: the ways there are jumps and leaps, not paths. */
+	private void drawAdg() {
+		BlockPos goal = settings.adg ? adg.goal() : null;
+		if (goal == null || lineStart == null) return;
+		Vec3 center = Vec3.atCenterOf(goal);
+		int pieces = Math.max(1, (int) Math.ceil(lineStart.distanceTo(center) / LINE_PIECE));
+		for (int i = 0; i < pieces; i++) {
+			Gizmos.line(lineStart.lerp(center, (double) i / pieces), lineStart.lerp(center, (i + 1.0) / pieces), settings.adgColor, settings.lineWidth).setAlwaysOnTop();
+		}
+		Gizmos.cuboid(new AABB(goal).inflate(0.02), GizmoStyle.strokeAndFill(settings.adgColor, 3, ARGB.color(settings.filledMarkers ? 90 : 0, settings.adgColor))).setAlwaysOnTop();
+		tags.add(new Tag(center.add(0, 0.8, 0), adg.step().text(), Math.round(camera.distanceTo(center)) + "m", settings.adgColor));
 	}
 
 	/** The one block to mine next in the Dwarven Mines. There is no line, it is always close by. */
@@ -1546,6 +1581,8 @@ public final class GlaciteGuide implements ClientModInitializer {
 		}
 	}
 	List<InfoPanel.Line> panelLines() {
+		LocalPlayer player = Minecraft.getInstance().player;
+		if (settings.adg && adg.part() != null && player != null) return adg.lines(player.position(), settings.adgColor, System.currentTimeMillis());
 		MithrilPlan.Pick best = mithril.best();
 		if (target == null && best == null) return List.of();
 		List<InfoPanel.Line> lines = new ArrayList<>();
@@ -1574,6 +1611,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 	}
 
 	int panelAccent() {
+		if (settings.adg && adg.part() != null) return settings.adgColor;
 		if (mithril.best() != null) return mithrilColor(mithril.best());
 		return target == null ? Look.first() : LineStyle.of(settings, target.kind());
 	}

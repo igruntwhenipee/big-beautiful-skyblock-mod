@@ -1,5 +1,9 @@
 > **Terminals:** 21 / ll ee3 / 1 bl / 1
 
+![[Way - Tank.jpg]]
+
+Your way through the terminals, seen from above. Follow the numbers. **White dashes are leaps.** Click the picture to make it big.
+
 | Part | What to do |
 | --- | --- |
 | **Clearing** | Find the secrets of the first room. Then take the **smallest** split, the one the Berserk left |
