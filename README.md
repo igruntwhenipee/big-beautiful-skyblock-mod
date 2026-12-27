@@ -12,8 +12,8 @@ A mining, foraging, combat and dungeons mod for Hypixel SkyBlock, for Minecraft 
 - **Tree Route:** on Galatea a line leads around one fixed round of fig, mangrove or helix trees, and goes on to the next one when your Tree Gift comes. It knows most trees already and learns the others by seeing them.
 - **Shard Fusion:** click an attribute shard to see the cheapest way to get it, bought or fused, as a tree and as steps, with live prices.
 - **Slayer panel:** during a slayer quest it shows how many bosses, coins and hours are left to your next slayer level, and your bosses per hour.
-- **Combat Guide:** all slayers in order, with what you need, what each boss does, and live prices.
-- **Floor Guide:** for dungeons, from the first run to Master Mode 7: bosses, gear, puzzles, secrets, terminals and score.
+- **Combat Guide:** all slayers in order, for Normal and Ironman, with what you need, what each boss does, and live prices or recipes.
+- **Floor Guide:** for dungeons, from the first run to Master Mode 7, for Normal and Ironman: bosses, gear, puzzles, secrets, terminals and score.
 - **Best Drops:** what each dungeon floor earns an hour, and which drops are worth the most right now.
 - **ADG:** the floor 7 roles of the Advanced Dungeon Guides, for every class.
 - **Next Upgrade:** what to get next. It looks at your gear and at the menus you open, and needs no API key.

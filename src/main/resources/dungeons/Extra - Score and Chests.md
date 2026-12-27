@@ -46,8 +46,8 @@ You open **one** a run. A dearer one gives better things, but look inside first:
 | Bedrock | | | 2M, from floor 5 |
 
 - That is the lowest price. Good items make the chest dearer.
-- **Kismet Feather**, 1.5M%%=buy:KISMET_FEATHER%%: rolls one chest again.
-- **Dungeon Chest Key**, 490k%%=buy:DUNGEON_CHEST_KEY%%: opens a second one.
+- **Kismet Feather**, 1.5M%%=buy:KISMET_FEATHER%% or 1,350 bits from Elizabeth: rolls one chest again.
+- **Dungeon Chest Key**, 490k%%=buy:DUNGEON_CHEST_KEY%% or rarely from secrets on floor 4 and up: opens a second one.
 - **Croesus** in the Dungeon Hub keeps your chests for 72 hours, up to 60 runs.
 - **RNG meter:** pick a drop. An S+ fills it with your whole score, an S with 70%. When it is full, the drop comes for sure.
 

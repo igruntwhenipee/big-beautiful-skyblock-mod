@@ -1,3 +1,8 @@
+## 1.19.0
+
+- **Combat Guide and Floor Guide now have an Ironman version.** Pick Normal or Ironman on top, like in the Mining Guide
+- **Slayers on Ironman:** what every sword, armor, wand and dagger is crafted from, how rare the parts are, and which ones are not worth waiting for
+- **Dungeons on Ironman:** your first dragon armor from the Entrance, what each boss gives you for free after enough kills, and how to craft your Wither Armor
 ## 1.18.0
 
 - **Dungeons** is new: its own fold-out on the left

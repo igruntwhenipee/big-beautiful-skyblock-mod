@@ -46,6 +46,19 @@ class BuiltInGuideTest {
 		isWholeInsideTheMod(temporary, "adg", Config.ADG, 4);
 	}
 
+	/** There is no Auction House and no Bazaar on Ironman. */
+	@Test
+	void ironmanPagesBuyNothing() throws IOException {
+		for (String folder : List.of("guide", "foraging", "combat", "dungeons")) {
+			try (Stream<Path> all = Files.walk(Path.of("src/main/resources", folder, "Ironman"))) {
+				for (Path file : all.filter(Files::isRegularFile).toList()) {
+					String text = Files.readString(file);
+					assertTrue(!text.contains("bin:") && !text.contains("buy:"), file + " has a price from the Auction House or Bazaar");
+				}
+			}
+		}
+	}
+
 	/** In the mod it is in a jar, which is a zip. */
 	private static void isWholeInsideTheMod(Path temporary, String folder, String tab, int steps) throws IOException {
 		Path files = Path.of("src/main/resources", folder);
