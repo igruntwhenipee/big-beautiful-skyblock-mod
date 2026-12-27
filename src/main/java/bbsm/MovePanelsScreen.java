@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 
 /** Lets the player drag the on-screen panels around. */
 final class MovePanelsScreen extends Screen {
-	private enum Panel { INFO, MONEY, SLAYER, BAR }
+	private enum Panel { INFO, MONEY, SLAYER, BOSS, BAR }
 
 	/** Where something is drawn, which differs from its setting if that would stick out of the window. */
 	private record Box(int x, int y, int width, int height) {
@@ -45,6 +45,7 @@ final class MovePanelsScreen extends Screen {
 			InfoPanel.draw(graphics, settings, guide.money().lines(), settings.moneyX, settings.moneyY, guide.money().accent(), "coin");
 		}
 		if (settings.slayer) InfoPanel.draw(graphics, settings, slayerLines(), settings.slayerX, settings.slayerY, guide.slayer().accent(), "skull");
+		if (settings.padTimer || settings.freezeTimer) InfoPanel.draw(graphics, settings, bossLines(), settings.padX, settings.padY, Look.first(), "bolt");
 		// An example, so there is something to see while the ability is ready.
 		if (settings.abilityBar) AbilityBar.draw(graphics, settings, 0.6, 16_000);
 	}
@@ -61,12 +62,19 @@ final class MovePanelsScreen extends Screen {
 				new InfoPanel.Line("You see this in a slayer fight", 0xFFFFFFFF)) : lines;
 	}
 
+	private List<InfoPanel.Line> bossLines() {
+		List<InfoPanel.Line> lines = guide.bossLines(System.currentTimeMillis());
+		return lines.isEmpty() ? List.of(new InfoPanel.Line("Boss Timers", Look.TEXT),
+				new InfoPanel.Line("On floors 3 and 7", 0xFFFFFFFF)) : lines;
+	}
+
 	/** Null if it is switched off. */
 	private Box box(Panel panel) {
 		return switch (panel) {
 			case INFO -> settings.panel ? box(infoLines(), settings.panelX, settings.panelY) : null;
 			case MONEY -> settings.money ? box(guide.money().lines(), settings.moneyX, settings.moneyY) : null;
 			case SLAYER -> settings.slayer ? box(slayerLines(), settings.slayerX, settings.slayerY) : null;
+			case BOSS -> settings.padTimer || settings.freezeTimer ? box(bossLines(), settings.padX, settings.padY) : null;
 			case BAR -> settings.abilityBar ? new Box(AbilityBar.x(settings, width), AbilityBar.y(settings, height),
 					AbilityBar.WIDTH * settings.barSize / 100, AbilityBar.HEIGHT * settings.barSize / 100) : null;
 		};
@@ -112,6 +120,10 @@ final class MovePanelsScreen extends Screen {
 			case SLAYER -> {
 				settings.slayerX = x;
 				settings.slayerY = y;
+			}
+			case BOSS -> {
+				settings.padX = x;
+				settings.padY = y;
 			}
 			case BAR -> {
 				settings.barX = x;

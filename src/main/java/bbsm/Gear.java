@@ -9,6 +9,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -174,10 +175,16 @@ final class Gear {
 		return kept().menus.entrySet().stream().filter(entry -> isOf(entry.getKey(), menu)).flatMap(entry -> entry.getValue().stream()).toList();
 	}
 
-	/** The menus that are still to be opened, with the way there. */
+	/** The menus that mining needs. */
 	List<String> toOpen() {
+		return toOpen(NEEDED.keySet());
+	}
+
+	/** Which of these menus are still to be opened, with the way there. */
+	List<String> toOpen(Collection<String> menus) {
 		List<String> open = new ArrayList<>();
 		NEEDED.forEach((menu, way) -> {
+			if (!menus.contains(menu)) return;
 			List<String> seen = kept().menus.keySet().stream().filter(key -> isOf(key, menu)).toList();
 			int pages = seen.isEmpty() || !seen.getFirst().contains("/") ? 1 : Integer.parseInt(seen.getFirst().replaceAll(".*/", ""));
 			if (seen.isEmpty() || menu.equals(HOTM) && hotm() < 0) open.add("**" + menu + "**: " + way);
@@ -237,10 +244,14 @@ final class Gear {
 				.map(found -> found.group(1)).collect(Collectors.toSet());
 	}
 
-	/** Null as long as the HOTM level is not known. */
+	/** For mining. Null as long as the HOTM level is not known. */
 	Profile profile(boolean ironman) {
-		int hotm = hotm();
-		if (hotm < 0) return null;
+		return hotm() < 0 ? null : anyProfile(ironman);
+	}
+
+	/** For everything besides mining, where the HOTM level does not matter. */
+	Profile anyProfile(boolean ironman) {
+		int hotm = Math.max(0, hotm());
 		Gson gson = new Gson();
 		JsonObject stats = new JsonObject(), all = new JsonObject(), skills = new JsonObject(), mining = new JsonObject(), hunting = new JsonObject();
 		stats.addProperty("game_mode", ironman ? "ironman" : "");

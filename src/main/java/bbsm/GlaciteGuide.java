@@ -175,6 +175,8 @@ public final class GlaciteGuide implements ClientModInitializer {
 	private final SlayerTracker slayer = new SlayerTracker();
 	private boolean adgHinted;
 	private final AdgGuide adg = new AdgGuide(resource("adg-route.txt"));
+	private final PadTimer pads = new PadTimer();
+	private final FreezeTimer freeze = new FreezeTimer();
 	private GuideFolder guideFolder;
 	/** The guides next to the mining guide, by their tab. */
 	private final Map<String, GuideFolder> otherFolders = new HashMap<>();
@@ -311,6 +313,8 @@ public final class GlaciteGuide implements ClientModInitializer {
 				InfoPanel.draw(graphics, settings, slayer.lines(), settings.slayerX, settings.slayerY, slayer.accent(), "skull");
 			}
 			long now = System.currentTimeMillis();
+			List<InfoPanel.Line> bossLines = bossLines(now);
+			if (!bossLines.isEmpty()) InfoPanel.draw(graphics, settings, bossLines, settings.padX, settings.padY, Look.first(), "bolt");
 			if (settings.abilityBar && showAbility()) {
 				AbilityBar.draw(graphics, settings, ability.progress(now), ability.millisLeft(now));
 			}
@@ -394,6 +398,12 @@ public final class GlaciteGuide implements ClientModInitializer {
 		return money;
 	}
 
+	/** The countdown of the boss fight, or empty. */
+	List<InfoPanel.Line> bossLines(long now) {
+		List<InfoPanel.Line> lines = settings.padTimer ? pads.lines(now) : List.of();
+		return lines.isEmpty() && settings.freezeTimer ? freeze.lines(now, settings.freezeSlow) : lines;
+	}
+
 	SlayerTracker slayer() {
 		return slayer;
 	}
@@ -465,12 +475,11 @@ public final class GlaciteGuide implements ClientModInitializer {
 		ability.onChat(message.getString());
 		money.onChat(message);
 		slayer.onChat(message.getString());
+		pads.onChat(message.getString(), System.currentTimeMillis());
+		freeze.onChat(message.getString(), System.currentTimeMillis());
 		gear.onText(message.getString());
 		LocalPlayer player = Minecraft.getInstance().player;
-		if (player != null && adg.onChat(message.getString(), player.getGameProfile().name(), GlaciteGuide::whereIs, System.currentTimeMillis()) && settings.adg && adg.role() != null && !adgHinted) {
-			adgHinted = true;
-			say(player, "The line shows you what to do as " + adg.role().label() + ". Does your party do it another way? Type /bbsm and turn off ADG Line.");
-		}
+		if (player != null) adg.onChat(message.getString(), player.getGameProfile().name(), GlaciteGuide::whereIs, System.currentTimeMillis());
 		TreeKind cut = area.hasTrees() && player != null ? TreeGuide.gift(message.getString()) : null;
 		if (cut != null) {
 			trees.done(cut, player.position(), System.currentTimeMillis());
@@ -509,6 +518,8 @@ public final class GlaciteGuide implements ClientModInitializer {
 			trees.leave();
 			slayer.leave();
 			adg.leave();
+			pads.leave();
+			freeze.leave();
 			shaftVein = null;
 			shaftMost = 0;
 			visited.clear();
@@ -547,6 +558,11 @@ public final class GlaciteGuide implements ClientModInitializer {
 				slayer.tick(sidebar, tabList, gear.profileName(), System.currentTimeMillis());
 			}
 			adg.onTabList(tabList, player.getGameProfile().name(), settings.adgClass > 0 ? AdgGuide.Role.values()[settings.adgClass - 1] : null);
+			adg.onSidebar(sidebar, player.position(), System.currentTimeMillis());
+			if (settings.adg && adg.role() != null && adg.part() != null && !adgHinted) {
+				adgHinted = true;
+				say(player, "You see what to do next as " + adg.role().label() + ". Does your party do it another way? Type /bbsm and turn off ADG Line.");
+			}
 			area = Area.detect(sidebar, tabList);
 			miningIsland = onSkyblock && Area.isMiningIsland(sidebar, tabList);
 			String before = layout;
@@ -556,7 +572,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 			if (corpses != null) corpses.onTabList(tabList, player.position(), System.currentTimeMillis());
 			if (!layout.isEmpty()) judgeShaft(System.currentTimeMillis());
 		}
-		adg.tick(player.position());
+		adg.tick(player.position(), GlaciteGuide::whereIs, System.currentTimeMillis());
 		noteHits(client);
 		money.tick(client, player, area, onSkyblock, miningIsland);
 		if (ticks % SAVE_EVERY_TICKS == 0) saveLogs();

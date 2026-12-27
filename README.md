@@ -16,8 +16,10 @@ A mining, foraging, combat and dungeons mod for Hypixel SkyBlock, for Minecraft 
 - **Floor Guide:** for dungeons, from the first run to Master Mode 7, for Normal and Ironman: bosses, gear, puzzles, secrets, terminals and score.
 - **Best Drops:** what each dungeon floor earns an hour, and which drops are worth the most right now.
 - **ADG:** the floor 7 roles of the Advanced Dungeon Guides, for every class, with marked maps.
-- **ADG Line:** leads you through your role at the floor 7 boss, terminal by terminal.
-- **Next Upgrade:** what to get next. It looks at your gear and at the menus you open, and needs no API key.
+- **ADG Line:** leads you through your role on floor 7, one step at a time: run here, clear this, blow up the gate, leap to the Mage.
+- **Pad timer:** counts down to the purple and the yellow pad in the Storm fight, on floor 7 and Master Mode 7.
+- **Fire Freeze timer:** when to use the Fire Freeze Staff on the Professor, on floor 3 and Master Mode 3.
+- **Upgrades:** the next best upgrade for mining, foraging, combat and dungeons, for Normal and Ironman. It looks at your gear and at the menus you open, and needs no API key.
 - **Money per hour**, measured from what you really get.
 - **Best mithril or titanium block** in the Dwarven Mines.
 - A bar for your pickaxe ability, live prices, themes, colors and line styles.
@@ -44,7 +46,7 @@ These are all the servers it talks to:
 | `lb.tricked.pro` | auction prices | nothing about you |
 | `sky.coflnet.com` | money methods, usual prices | nothing about you |
 | `textures.minecraft.net` (Mojang) | pictures of the shard heads | nothing about you |
-| `api.shiiyu.moe` (SkyCrypt) | your profile for Next Upgrade | your player id and your own key, **only if you put in a key, and nobody needs one** |
+| `api.shiiyu.moe` (SkyCrypt) | your profile for Upgrades | your player id and your own key, **only if you put in a key, and nobody needs one** |
 
 Like with every website, a server can see your IP address when the mod asks it for something. Look for yourself in [PriceFetcher.java](src/main/java/bbsm/PriceFetcher.java) and [SkyCrypt.java](src/main/java/bbsm/SkyCrypt.java). Your settings, key, log and what it remembers of your gear stay on your computer, in `config/big-beautiful-skyblock-mod`.
 

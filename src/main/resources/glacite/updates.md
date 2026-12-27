@@ -1,3 +1,15 @@
+## 1.22.0
+
+- **ADG Line goes step by step now**, from the first room of floor 7 to Necron. It tells you every single thing: run here, clear this, blow up the gate, wait here, leap to the Mage
+- **It goes on by itself** when you arrive, when a terminal is done, when a gate breaks, when a boss says his line, or when it is time for the pads in the Storm fight
+- **"Wait here" counts your friends:** the box shows how many have already leaped to you
+- **New: Upgrades**, with the next best thing to get for **mining, foraging, combat and dungeons**, for Normal and Ironman. It knows what you have from the menus you open. For dungeons, pick your class
+- Next Upgrade for mining moved there, too
+- **New tab Boss Timers**, under Dungeons
+- **New Fire Freeze timer** for floor 3 and Master Mode 3: it tells you when to use the Fire Freeze Staff, so the Professor is frozen as soon as he comes. Is somebody new to the floor in your party? Then set Professor to Slow
+- **New pad timer** for floor 7 and Master Mode 7: a box counts down to the purple and the yellow pad in the Storm fight, and says when to stand on them. It listens to what Storm says, so it is also right if his lightning comes late
+- **The leap stays:** if a terminal section ends before you have leaped, you still see who to leap to
+
 ## 1.21.1
 
 - **ADG Line:** leaping to somebody no longer skips your terminals. Only the leap that is next in your role counts, so you can help a friend in between

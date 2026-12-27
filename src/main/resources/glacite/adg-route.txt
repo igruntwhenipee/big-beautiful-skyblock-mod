@@ -38,15 +38,24 @@ spot|laser|73|225|77
 spot|pad.purple|114|170|94
 spot|pad.yellow|32|170|94
 spot|under.yellow|46|169|65
+spot|center|73|169|65
+spot|under.purple|100|169|65
 spot|between|100|169|53
+spot|gate.1|95|123|121
+spot|gate.2|19|123|127
 spot|gate.3|12|116|52
 spot|ee3|2|109|104
 spot|core|54|115|51
 spot|inside|54|115|58
 spot|middle|54|66|76
-# class|part|kind|place or class|text
-# job: over when somebody did it. go: over on arriving. crystal, place: over with the message. do: over with the part, or a leap
+# class|part|kind|place or class|text|until
+# job: over when somebody did it, or the gate broke. go: over on arriving. crystal, place: over with the message. do: over with the part, or a leap
 # leap: over when you leaped to that class. As the first step of a part it is also over once you are down there
+# until: what else ends the step. Seconds since the part began, classes that have to come here, or a chat line without its exclamation marks and special characters. More than one with ;
+# The leap, the gate and the waiting at the end of a section stay when the section is over.
+ARCHER|CLEAR|do||Rush to blood with the Healer and the Mage|The BLOOD DOOR has been opened
+ARCHER|CLEAR|do||Back to the fairy room, take a split. Rooms before secrets|[BOSS] The Watcher: You have proven yourself. You may pass.
+ARCHER|CLEAR|do||Finish the rooms. Before the boss: Spring Boots on
 ARCHER|MAXOR|crystal|crystal.L|Get the left crystal
 ARCHER|MAXOR|leap|TANK|Leap to the Tank
 ARCHER|MAXOR|place|platform.L|Place it
@@ -55,23 +64,31 @@ ARCHER|MAXOR|leap|TANK|Leap to the Tank
 ARCHER|MAXOR|place|platform.L|Place it
 ARCHER|MAXOR|do||Kill Maxor, wait for the Berserk to drop
 ARCHER|STORM|leap|BERSERK|Leap to the Berserk
-ARCHER|STORM|do|pad.yellow|Yellow pad, step on it at 35.5 s
+ARCHER|STORM|go|pad.yellow|Run to the yellow pad
+ARCHER|STORM|do|pad.yellow|Clear the pad, set it halfway down|15
+ARCHER|STORM|do|center|Clear between yellow and purple, then under yellow|30
+ARCHER|STORM|do|pad.yellow|Back to the pad, step on it at 35.5 s|38
+ARCHER|STORM|do|under.yellow|Hit Storm at yellow
 ARCHER|S1|leap|HEALER|Leap to the Healer
 ARCHER|S1|job|S1.4|Terminal 4
 ARCHER|S1|job|S1.3|Drop down to terminal 3
 ARCHER|S1|leap|MAGE|Leap to the Mage
 ARCHER|S2|job|S2.4|Hold forward, terminal 4
-ARCHER|S2|job|S2.R|Right lever
+ARCHER|S2|job|S2.R|Go right, right lever
 ARCHER|S2|leap|TANK|Leap to the Tank
 ARCHER|S3|job|S3.4|Terminal 4
 ARCHER|S3|job|S3.R|Right lever
 ARCHER|S3|job|S3.L|Left lever
-ARCHER|S3|do|gate.3|Blow up the gate
+ARCHER|S3|job|gate.3|Blow up the gate
 ARCHER|S3|leap|MAGE|Leap to the Mage
 ARCHER|S4|job|S4.2|Terminal 2
 ARCHER|S4|leap|MAGE|Leap to the Mage
-ARCHER|GOLDOR|do|inside|Shoot Goldor, then dig into the far wall
+ARCHER|GOLDOR|do|inside|Run out and shoot Goldor|[BOSS] Goldor: ....
+ARCHER|GOLDOR|do||Dig into the far wall
 ARCHER|NECRON|go|middle|To the middle
+ARCHER|NECRON|do||Hit Necron
+BERSERK|CLEAR|do||Take the biggest split from the first room|[BOSS] The Watcher: You have proven yourself. You may pass.
+BERSERK|CLEAR|do||Finish the rooms. Before the boss: Spring Boots on
 BERSERK|MAXOR|crystal|crystal.R|Get the right crystal
 BERSERK|MAXOR|leap|HEALER|Leap to the Healer
 BERSERK|MAXOR|place|platform.R|Place it
@@ -79,12 +96,15 @@ BERSERK|MAXOR|crystal|crystal.R|Right crystal again
 BERSERK|MAXOR|leap|HEALER|Leap to the Healer
 BERSERK|MAXOR|place|platform.R|Place it
 BERSERK|MAXOR|do||Dig down to Storm
-BERSERK|STORM|go|between|Between purple and red, they leap to you
-BERSERK|STORM|go|S2.D|All here? Dig in at yellow, prepare the Lights
-BERSERK|STORM|do|S4.D|Lights ready? Through the core to device 4
+BERSERK|STORM|go|between|Between purple and red
+BERSERK|STORM|do|between|Wait here, they leap to you|ARCHER,MAGE;12
+BERSERK|STORM|go|S2.D|Over the yellow pad, dig in, to the Lights
+BERSERK|STORM|go|S4.D|Prepare the Lights, then through the core to device 4
+BERSERK|STORM|do|S4.D|Stay at device 4. Lightning: Wither Cloak Sword
+BERSERK|S1|do|S4.D|Shoot where Goldor comes|[BOSS] Goldor: Who dares trespass into my domain?
 BERSERK|S1|job|S4.D|Device 4
-BERSERK|S1|leap|MAGE|Leap to the Mage
-BERSERK|S2|job|S2.5|Terminal 5
+BERSERK|S1|leap|MAGE|Shoot Goldor, new mask on, leap to the Mage
+BERSERK|S2|job|S2.5|Terminal 5, open it while you drop
 BERSERK|S2|job|S2.3|Terminal 3, it is a safe spot
 BERSERK|S2|leap|TANK|Leap to the Tank
 BERSERK|S3|job|S3.3|Terminal 3
@@ -94,12 +114,18 @@ BERSERK|S4|job|S4.3|Terminal 3
 BERSERK|S4|job|S4.L|Left lever
 BERSERK|S4|job|S4.R|Right lever
 BERSERK|S4|leap|MAGE|Leap to the Mage
-BERSERK|GOLDOR|do|inside|Shoot Goldor, then dig into the far wall
+BERSERK|GOLDOR|do|inside|Run out and shoot Goldor|[BOSS] Goldor: ....
+BERSERK|GOLDOR|do||Dig into the far wall
 BERSERK|NECRON|go|middle|To the middle
+BERSERK|NECRON|do||Hit Necron
+HEALER|CLEAR|do||Rush to blood, you open the doors|The BLOOD DOOR has been opened
+HEALER|CLEAR|do||Leave 4 to 6 secrets for the Mage, take an open split|[BOSS] The Watcher: You have proven yourself. You may pass.
+HEALER|CLEAR|do||Finish the rooms, then the boss
 HEALER|MAXOR|do|platform.R|Right platform, keep mobs away
-HEALER|STORM|do|S3.D|Prepare device 3
-HEALER|STORM|leap|MAGE|Leap to the Mage
-HEALER|STORM|do|S1.D|Dig down to Simon Says
+HEALER|STORM|go|S3.D|Dig down behind yellow, to device 3
+HEALER|STORM|leap|MAGE|Prepare device 3, then leap to the Mage
+HEALER|STORM|go|S1.D|Dig down through the coal to Simon Says
+HEALER|STORM|do|S1.D|Stay here. Lightning: Wither Cloak Sword
 HEALER|S1|job|S1.D|Simon Says
 HEALER|S1|leap|MAGE|Leap to the Mage
 HEALER|S2|job|S2.1|Turn right, terminal 1
@@ -111,35 +137,57 @@ HEALER|S4|job|S4.4|Terminal 4
 HEALER|S4|job|S4.L|Left lever
 HEALER|S4|job|S4.R|Right lever
 HEALER|S4|leap|MAGE|Leap to the Mage
-HEALER|GOLDOR|do|inside|Dig down, then into the far wall
+HEALER|GOLDOR|do|inside|Dig down behind the gold wall|[BOSS] Goldor: ....
+HEALER|GOLDOR|do||Run into the far wall
 HEALER|NECRON|go|middle|To the middle
-MAGE|MAXOR|do|laser|Lure Maxor into the laser
+HEALER|NECRON|do||Help to hit Necron
+MAGE|CLEAR|do||Rush to blood with the Healer and the Archer|The BLOOD DOOR has been opened
+MAGE|CLEAR|do||4 to 6 secrets next to blood, then blood camp in Storm's Armor|[BOSS] The Watcher: You have proven yourself. You may pass.
+MAGE|CLEAR|do||Help to finish the rooms, then the boss
+MAGE|MAXOR|do|laser|Lure Maxor into the laser|The Energy Laser is charging up
+MAGE|MAXOR|do|laser|Hit him, then lure him in again|The Energy Laser is charging up
 MAGE|MAXOR|do||Kill Maxor, wait for the Berserk to drop
 MAGE|STORM|leap|BERSERK|Leap to the Berserk
-MAGE|STORM|do|under.yellow|Hit Storm from under yellow
+MAGE|STORM|do|center|Clear the middle|15
+MAGE|STORM|do|under.yellow|Clear under yellow and green|30
+MAGE|STORM|do|under.yellow|Hit Storm from under yellow|Storm is enraged
+MAGE|STORM|do||To the back of the yellow ledge, kill him at yellow
 MAGE|S1|leap|HEALER|Leap to the Healer
 MAGE|S1|job|S1.L|Left lever
 MAGE|S1|job|S1.R|Right lever
-MAGE|S1|do|S2.D|Blow up the gate, do the device, wait for all
-MAGE|S2|job|S2.2|All here? Run off, terminal 2
-MAGE|S2|do|core|Dig into the wall, through the core
-MAGE|S3|do|core|Wait here until all have leaped
-MAGE|S4|do|inside|All here? Back into the core
-MAGE|GOLDOR|do|inside|Hit Goldor, then dig into the far wall
+MAGE|S1|job|gate.1|Blow up the gate
+MAGE|S1|job|S2.D|Go in at once, do the Lights
+MAGE|S1|do|S2.D|Wait here, they leap to you|ARCHER,BERSERK,HEALER,TANK
+MAGE|S2|job|S2.2|Turn, run off, terminal 2
+MAGE|S2|go|core|Dig into the wall, through the core
+MAGE|S3|do|core|Wait here, they leap to you|ARCHER,BERSERK,HEALER,TANK
+MAGE|S4|go|inside|Dig back into the core
+MAGE|S4|do|inside|Wait here, they leap to you|ARCHER,BERSERK,HEALER,TANK
+MAGE|GOLDOR|do|inside|Run out and hit Goldor. His swords count, too|[BOSS] Goldor: ....
+MAGE|GOLDOR|do||Dig into the far wall
 MAGE|NECRON|go|middle|Hit Necron while he pulls you
+MAGE|NECRON|do||Hit Necron, don't stop
+TANK|CLEAR|do||Secrets of the first room, then the smallest split|[BOSS] The Watcher: You have proven yourself. You may pass.
+TANK|CLEAR|do||Finish the rooms. Before the boss: Goldor's Armor on
 TANK|MAXOR|do|platform.L|Left platform, keep mobs away
-TANK|STORM|do|pad.purple|Purple pad, step on it at 29.5 s
-TANK|STORM|leap|MAGE|Leap to the Mage at 33 s
+TANK|STORM|go|pad.purple|Drop down, run to the purple pad
+TANK|STORM|do|pad.purple|Clear the pad, set it one below the top|15
+TANK|STORM|do|under.purple|Clear under purple and red|25
+TANK|STORM|do|pad.purple|Back to the pad, step on it at 29.5 s|33
+TANK|STORM|leap|MAGE|Leap to the Mage
 TANK|STORM|do||Stand at the back of the yellow ledge
 TANK|S1|leap|HEALER|Leap to the Healer
 TANK|S1|job|S1.2|Terminal 2
 TANK|S1|job|S1.1|To the left, terminal 1
 TANK|S1|leap|MAGE|Leap to the Mage
 TANK|S2|job|S2.L|Left lever
-TANK|S2|do|ee3|Blow up the gate, go in, wait for all
-TANK|S3|job|S3.1|All here? Hold back and jump, terminal 1
+TANK|S2|job|gate.2|Drop off to the right, blow up the gate
+TANK|S2|go|ee3|Go in
+TANK|S2|do|ee3|Wait here, they leap to you|ARCHER,BERSERK,HEALER
+TANK|S3|job|S3.1|Hold back and jump, terminal 1
 TANK|S3|leap|MAGE|Leap to the Mage
 TANK|S4|job|S4.1|Terminal 1
-TANK|S4|leap|MAGE|Leap to the Mage
-TANK|GOLDOR|do|inside|Dig into the far wall
+TANK|S4|leap|MAGE|Leap to the Mage, new mask on
+TANK|GOLDOR|do||Dig into the far wall
 TANK|NECRON|go|middle|To the middle
+TANK|NECRON|do||Help to hit Necron

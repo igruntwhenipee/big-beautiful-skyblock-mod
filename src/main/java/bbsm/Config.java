@@ -14,21 +14,26 @@ import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
 /** Everything on the settings screen. To add a setting, add it to a category here. */
 final class Config {
 	/** The categories without settings. {@link GuideView} shows them. */
-	static final String GUIDE = "Mining Guide", TREES = "HOTM Trees", NEXT = "Next Upgrade", LOG = "Mineshaft Log",
+	/** Behind the skill in the name of every upgrade tab. */
+	static final String NEXT_BEST = " Next Best Upgrade";
+	static final String NEXT = "Mining" + NEXT_BEST, NEXT_FORAGING = "Foraging" + NEXT_BEST, NEXT_COMBAT = "Combat" + NEXT_BEST, NEXT_DUNGEONS = "Dungeon" + NEXT_BEST;
+	static final String GUIDE = "Mining Guide", TREES = "HOTM Trees", LOG = "Mineshaft Log",
 			FORAGING = "Foraging Guide", TREE_ROUTE = "Tree Route", SHARDS = "Shard Fusion", COMBAT_GUIDE = "Combat Guide", SLAYER = "Slayer",
-			DUNGEON_GUIDE = "Floor Guide", DROPS = "Best Drops", ADG = "ADG", ADG_LINE = "ADG Line", UPDATES = "Updates", WORDS = "Hard Words";
+			DUNGEON_GUIDE = "Floor Guide", DROPS = "Best Drops", ADG = "ADG", ADG_LINE = "ADG Line", TIMERS = "Boss Timers", UPDATES = "Updates", WORDS = "Hard Words";
 	/** The guides besides the mining guide, and their folders in the mod. */
 	static final Map<String, String> GUIDES = Map.of(FORAGING, "foraging", COMBAT_GUIDE, "combat", DUNGEON_GUIDE, "dungeons", ADG, "adg");
 
 	/** A fold-out on the left, and the tabs in it. They follow each other in {@link #of}. */
 	record Fold(String name, String icon, List<String> tabs) {}
 
-	static final String MINING = "Mining Utils", GALATEA = "Galatea", COMBAT = "Combat", DUNGEONS = "Dungeons";
+	static final String MINING = "Mining Utils", GALATEA = "Galatea", COMBAT = "Combat", DUNGEONS = "Dungeons", UPGRADES = "Upgrades";
+	static final List<String> NEXTS = List.of(NEXT, NEXT_FORAGING, NEXT_COMBAT, NEXT_DUNGEONS);
 	static final List<Fold> FOLDS = List.of(
-			new Fold(MINING, "pickaxe", List.of(GUIDE, TREES, NEXT, LOG, "Lines", "Tunnels", "Mineshafts", "Dwarven", "Ability", "Money")),
+			new Fold(MINING, "pickaxe", List.of(GUIDE, TREES, LOG, "Lines", "Tunnels", "Mineshafts", "Dwarven", "Ability", "Money")),
 			new Fold(GALATEA, "tree", List.of(FORAGING, TREE_ROUTE, SHARDS)),
 			new Fold(COMBAT, "sword", List.of(COMBAT_GUIDE, SLAYER)),
-			new Fold(DUNGEONS, "door", List.of(DUNGEON_GUIDE, DROPS, ADG, ADG_LINE)));
+			new Fold(DUNGEONS, "door", List.of(DUNGEON_GUIDE, DROPS, ADG, ADG_LINE, TIMERS)),
+			new Fold(UPGRADES, "up", NEXTS));
 
 	/** One stop of the tutorial. */
 	record Tip(String tab, String text) {}
@@ -38,7 +43,7 @@ final class Config {
 			new Tip(WORDS, "You don't know a word? If it has a line below it, point at it with your mouse, and it is explained. This page has all of them. Big numbers are short: 10k is 10 thousand, 1.5M is one and a half million."),
 			new Tip(GUIDE, "Everything for mining is under Mining Utils. This guide takes you from the start to the very best gear. Do step 1, then step 2, and so on. Pick Ironman only if you play Ironman."),
 			new Tip(TREES, "These pictures show which perks to unlock, and in which order. Follow the numbers. Click a picture to make it big."),
-			new Tip(NEXT, "This page tells you what to buy or make next to mine better. First open the menus it asks for, so it knows what you have."),
+
 			new Tip(LOG, "A list of all mineshafts you went into. It shows which kind makes you the most coins."),
 			new Tip("Lines", "In the game, a line shows you where to go. Here you can change its color, how thick it is and how it moves."),
 			new Tip("Tunnels", "In the Glacite Tunnels, the line goes to tungsten first. When your pickaxe power is ready, it goes to glacite. Use your power there!"),
@@ -54,7 +59,12 @@ final class Config {
 			new Tip(DUNGEON_GUIDE, "Everything for the Catacombs is under Dungeons. Start with step 1 before your first run. Every step tells you what to wear and how to beat the boss."),
 			new Tip(DROPS, "This page shows how many coins each floor makes in an hour, and which drops are worth the most today."),
 			new Tip(ADG, "This is for very good players. On floor 7 every player has their own jobs. Here you see yours, with maps."),
-			new Tip(ADG_LINE, "At the floor 7 boss, a line shows you your next job. Turn it off if your party does it another way."),
+			new Tip(ADG_LINE, "On floor 7 you see your next job, one step at a time, from the first room to the last boss. Turn it off if your party does it another way."),
+			new Tip(TIMERS, "In some boss fights you have to do a thing at the right second. A box counts down and tells you when: the pads at Storm, and the Fire Freeze Staff at the Professor."),
+			new Tip(NEXT, "Under Upgrades you see the next best thing to get for mining. First open the menus it asks for, so it knows what you have."),
+			new Tip(NEXT_FORAGING, "The same for cutting trees: axes, armor, pets and shards, the next one on top."),
+			new Tip(NEXT_COMBAT, "The same for fighting slayer bosses: swords, armor and healing."),
+			new Tip(NEXT_DUNGEONS, "The same for dungeons. Click My class first, because every class needs other gear."),
 			new Tip("Look", "Pick the colors you like, and drag the boxes to where you want them. That is all. Have fun!"));
 
 	/** @param icon see {@link Look#icon} */
@@ -201,7 +211,7 @@ final class Config {
 				new Category(WORDS, "words", "What do all these words mean?", List.of()),
 				new Category(GUIDE, "book_mining", "Start with step 1 and go down the list.", List.of()),
 				new Category(TREES, "nodes", "Which perks to unlock. Follow the numbers.", List.of()),
-				new Category(NEXT, "up", "What to get next to mine better.", List.of()),
+
 				new Category(LOG, "list", "The mineshafts you went into.", List.of()),
 				new Category("Lines", "line", "How the lines in the game look.", List.of(
 						new Preview("Preview", ""),
@@ -286,14 +296,26 @@ final class Config {
 				new Category(DUNGEON_GUIDE, "book_purple", "Start with step 1 and go down the list.", List.of()),
 				new Category(DROPS, "chest", "Which dungeon loot is worth the most today.", List.of()),
 				new Category(ADG, "people", "Who does what on floor 7. For good players.", List.of()),
-				new Category(ADG_LINE, "flag", "A line to your next job on floor 7.", List.of(
+				new Category(ADG_LINE, "flag", "Your next job on floor 7, one step at a time.", List.of(
 						new Toggle("ADG guide line", "Shows where to go next, and when to leap. Turn it off if your party does it another way.",
 								() -> now.adg, on -> now.adg = on, normal.adg),
 						new Choice("Class", "Your job in the dungeon. Auto finds it by itself.",
 								Stream.concat(Stream.of("Auto"), Stream.of(AdgGuide.Role.values()).map(AdgGuide.Role::label)).toList(),
 								() -> now.adgClass, value -> now.adgClass = value, normal.adgClass),
+
 						new Color("ADG line color", "", () -> now.adgColor, value -> now.adgColor = value, normal.adgColor),
 						new Action("Skip this step", "Is the line stuck? Click this. Your skip key does the same.", "Skip", guide::skip))),
+				new Category(TIMERS, "bolt", "Counts down to the right moment.", List.of(
+						new Toggle("Pad timer", "Floor 7 and Master Mode 7: when to stand on the purple and the yellow pad in the Storm fight.",
+								() -> now.padTimer, on -> now.padTimer = on, normal.padTimer),
+						new Toggle("Fire Freeze timer", "Floor 3 and Master Mode 3: when to use the Fire Freeze Staff, so the Professor is frozen as soon as he comes.",
+								() -> now.freezeTimer, on -> now.freezeTimer = on, normal.freezeTimer),
+						new Choice("Professor", "Fast: everybody in your party has finished this floor before. Slow: somebody is new, so he talks longer.", List.of("Fast", "Slow"),
+								() -> now.freezeSlow ? 1 : 0, value -> now.freezeSlow = value == 1, normal.freezeSlow ? 1 : 0))),
+				new Category(NEXT, "pickaxe", "What to get next to mine better.", List.of()),
+				new Category(NEXT_FORAGING, "tree", "What to get next to cut trees better.", List.of()),
+				new Category(NEXT_COMBAT, "sword", "What to get next to fight better.", List.of()),
+				new Category(NEXT_DUNGEONS, "door", "What to get next for dungeons.", List.of()),
 				new Category("Look", "brush", "Make the mod look how you like it.", List.of(
 						new Choice("Theme", "The colors of the mod.",
 								Stream.concat(Look.THEMES.stream().map(Look.Theme::name), Stream.of("My own")).toList(),
@@ -319,6 +341,8 @@ final class Config {
 							now.moneyY = normal.moneyY;
 							now.slayerX = normal.slayerX;
 							now.slayerY = normal.slayerY;
+							now.padX = normal.padX;
+							now.padY = normal.padY;
 							now.barX = normal.barX;
 							now.barY = normal.barY;
 						}),

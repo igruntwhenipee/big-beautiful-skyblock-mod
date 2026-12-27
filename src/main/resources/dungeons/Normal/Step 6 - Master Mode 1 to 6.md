@@ -26,7 +26,7 @@ A master floor counts as **two** normal runs for the boss collection. You need a
 
 | Floor | Do this |
 | --- | --- |
-| **M3** | Guardians come back after 7 seconds. Freeze the Professor with a **Fire Freeze Staff** when he fights himself |
+| **M3** | Guardians come back after 7 seconds. Freeze the Professor with a **Fire Freeze Staff**: use it 3 seconds after he says "Oh? You found my Guardians' one weakness?", or 5 seconds after if somebody in your party has never finished the floor. The mod counts down for you |
 | **M4** | 30 animals and a bear with 180M health. **Take Spiritual off your bow.** The Healer stuns Thorn with a Tribal Spear or a Bonemerang, the Tank shoots the Spirit Bow |
 | **M5** | **Take Thorns and Reflection off your armor.** Knock Livid into the portal and hold him there |
 | **M6** | Stay in the main hall. Take turns with **Gyrokinetic Wands**. The giants have two attacks each, and come back with Sadan |

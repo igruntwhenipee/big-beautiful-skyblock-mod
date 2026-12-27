@@ -30,8 +30,14 @@ class AdgGuideTest {
 		guide = new AdgGuide(Files.readAllLines(Path.of("src/main/resources/glacite/adg-route.txt")));
 	}
 
+	private long now = 1000;
+
 	private void chat(String line) {
-		guide.onChat(line, "Me", players::get, 1000);
+		guide.onChat(line, "Me", players::get, now);
+	}
+
+	private void tick() {
+		guide.tick(players.getOrDefault("Me", new Vec3(73, 160, 73)), players::get, now);
 	}
 
 	private void at(String player, String spot) {
@@ -55,6 +61,7 @@ class AdgGuideTest {
 		}
 		TreeSet<String> all = new TreeSet<>(guide.spots().keySet());
 		all.removeIf(name -> !name.matches("S\\d\\..") );
+		jobs.removeIf(name -> name.startsWith("gate."));
 		assertEquals(29, all.size());
 		assertEquals(all, jobs);
 	}
@@ -133,20 +140,169 @@ class AdgGuideTest {
 		}
 	}
 
+	/** Everything that ends a step is a time, classes of others, or a line without what the mod cuts out of the chat. */
+	@Test
+	void everyEndOfAStepCanHappen() {
+		for (Role role : Role.values()) for (AdgGuide.Step step : guide.ways().get(role)) {
+			assertTrue(!step.waitsFor().contains(role), role + " waits for itself");
+			double last = 0;
+			for (String until : step.until()) {
+				if (until.matches("[\\d.]+")) assertTrue(Double.parseDouble(until) > last);
+				else if (step.waitsFor().isEmpty()) assertEquals(AbilityTracker.clean(until).replace("!", ""), until);
+			}
+		}
+	}
+
+	/** A whole perfect run of every class, from the first room to Necron, without the key for going on. */
+	@Test
+	void everyClassGetsThroughTheWholeRun() {
+		Map<Part, String> begins = Map.of(Part.MAXOR, MAXOR, Part.STORM, STORM, Part.S1, TERMINALS, Part.GOLDOR, "The Core entrance is opening!",
+				Part.NECRON, "[BOSS] Necron: You went further than any human before, congratulations.");
+		for (Role role : Role.values()) {
+			guide.leave();
+			players.clear();
+			party(role.label());
+			guide.onSidebar(List.of("\u00a7cThe Catacombs \u00a77(F7)"), new Vec3(-50, 70, -50), now);
+			for (Part part : Part.values()) {
+				if (begins.containsKey(part)) chat(begins.get(part));
+				assertEquals(part, guide.part());
+				int size = (int) guide.ways().get(role).stream().filter(each -> each.part() == part).count();
+				for (int i = 0; i < size; i++) {
+					AdgGuide.Step step = guide.ways().get(role).stream().filter(each -> each.part() == part).toList().get(i);
+					assertEquals(step, guide.step(), role + " " + part);
+					switch (step.kind()) {
+						case CRYSTAL -> chat("Me picked up an Energy Crystal!");
+						case PLACE -> chat("1/2 Energy Crystals are now active!");
+						case LEAP -> chat("You have teleported to " + Role.valueOf(step.place()).label() + "!");
+						case GO -> {
+							at("Me", step.place());
+							tick();
+						}
+						case JOB -> {
+							at("Me", step.place());
+							if (step.isGate()) chat("The gate has been destroyed!");
+							else chat("Me " + (step.place().endsWith("D") ? "completed a device" : step.place().matches(".*\\d") ? "activated a terminal" : "activated a lever") + "! (1/7)");
+						}
+						case DO -> {
+							if (step.until().isEmpty()) assertEquals(size - 1, i, role + " never gets past " + step.text());
+							else if (!step.waitsFor().isEmpty()) {
+								at("Me", step.place());
+								for (Role other : step.waitsFor()) {
+									assertEquals(step, guide.step());
+									at(other.label(), step.place());
+									tick();
+								}
+							} else if (step.until().getFirst().matches("[\\d.]+")) {
+								now += (long) (Double.parseDouble(step.until().getFirst()) * 1000);
+								tick();
+							} else chat(step.until().getFirst() + "!");
+						}
+					}
+					if (part == Part.STORM && step.kind() == Kind.DO && !step.until().isEmpty()) now = 1000;
+				}
+				if (part.compareTo(Part.S1) >= 0 && part.compareTo(Part.S4) < 0) chat("Nobody activated a lever! (" + (part == Part.S2 ? "8/8" : "7/7") + ")");
+				players.clear();
+				if (part == Part.CLEAR) now = 1000;
+				// Whoever blows it up, every gate is gone by now.
+				if (part.compareTo(Part.S1) >= 0 && part.compareTo(Part.S4) < 0 && guide.ways().get(role).stream().noneMatch(each -> each.part() == part && each.isGate())) chat("The gate has been destroyed!");
+			}
+		}
+	}
+
+	@Test
+	void theLeapStaysWhenTheSectionIsOver() {
+		party("Archer");
+		chat(TERMINALS);
+		chat("You have teleported to Healer!");
+		chat("Nobody activated a lever! (7/7)");
+		assertEquals(Part.S2, guide.part());
+		assertEquals("Leap to the Mage", text());
+		at("Me", "S1.3");
+		tick();
+		assertEquals("Leap to the Mage", text());
+		// Walked there instead.
+		at("Me", "S2.2");
+		tick();
+		assertEquals("Hold forward, terminal 4", text());
+		chat("Nobody activated a lever! (8/8)");
+		chat("You have teleported to Tank!");
+		assertEquals("Terminal 4", text());
+		// The last lever ends the section before the gate breaks.
+		chat("Nobody activated a lever! (7/7)");
+		assertEquals("Blow up the gate", text());
+		chat("The gate has been destroyed!");
+		assertEquals("Leap to the Mage", text());
+		chat("You have teleported to Mage!");
+		assertEquals("Terminal 2", text());
+		chat("The Core entrance is opening!");
+		assertEquals("Leap to the Mage", text());
+		chat("You have teleported to Mage!");
+		assertEquals("Run out and shoot Goldor", text());
+		chat("[BOSS] Goldor: ....");
+		assertEquals("Dig into the far wall", text());
+	}
+
+	@Test
+	void theTankWaitsForTheLastOnesButNotForever() {
+		party("Tank");
+		chat(TERMINALS);
+		chat("Nobody activated a lever! (7/7)");
+		guide.tick(new Vec3(50, 120, 130), players::get, now);
+		at("Me", "S2.L");
+		chat("Me activated a lever! (2/8)");
+		chat("The gate has been destroyed!");
+		chat("The gate has been destroyed!");
+		at("Me", "ee3");
+		tick();
+		assertEquals("Wait here, they leap to you", text());
+		at("Archer", "ee3");
+		at("Berserk", "S2.3");
+		tick();
+		assertTrue(guide.lines(Vec3.ZERO, 0, now).stream().anyMatch(line -> line.toString().contains("1 of 3")));
+		chat("Nobody activated a lever! (8/8)");
+		tick();
+		assertEquals("Wait here, they leap to you", text());
+		now += 9000;
+		tick();
+		assertEquals("Hold back and jump, terminal 1", text());
+	}
+
+	@Test
+	void doingAJobEndsWhatIsBeforeIt() {
+		party("Berserk");
+		chat(TERMINALS);
+		assertEquals("Shoot where Goldor comes", text());
+		at("Me", "S4.D");
+		chat("Me completed a device! (1/7)");
+		assertEquals("Shoot Goldor, new mask on, leap to the Mage", text());
+	}
+
+	@Test
+	void startsInTheRoomsOfFloorSevenOnly() {
+		guide.onSidebar(List.of("The Catacombs (F7)"), new Vec3(-50, 70, -50), now);
+		assertNull(guide.part());
+		party("Mage");
+		guide.onSidebar(List.of("The Catacombs (F6)"), new Vec3(-50, 70, -50), now);
+		guide.onSidebar(List.of("The Catacombs (F7)"), new Vec3(73, 221, 14), now);
+		assertNull(guide.part());
+		guide.onSidebar(List.of("The Catacombs (F7)"), new Vec3(-50, 70, -50), now);
+		assertEquals(Part.CLEAR, guide.part());
+	}
+
 	@Test
 	void theLeapsAfterMaxorAndStormComeInTheNextPart() {
 		party("Archer");
 		chat(MAXOR);
 		chat(STORM);
-		guide.tick(new Vec3(73, 224, 40));
+		guide.tick(new Vec3(73, 224, 40), players::get, now);
 		assertEquals("Leap to the Berserk", text());
 		chat("You have teleported to Berserk!");
-		assertEquals("Yellow pad, step on it at 35.5 s", text());
+		assertEquals("Run to the yellow pad", text());
 		chat(TERMINALS);
-		guide.tick(new Vec3(46, 170, 65));
+		guide.tick(new Vec3(46, 170, 65), players::get, now);
 		assertEquals("Leap to the Healer", text());
 		// Fell down without a leap.
-		guide.tick(new Vec3(100, 120, 90));
+		guide.tick(new Vec3(100, 120, 90), players::get, now);
 		assertEquals("Terminal 4", text());
 	}
 
@@ -190,8 +346,10 @@ class AdgGuideTest {
 
 	@Test
 	void maxorSpeaksWithAndWithoutExclamationMarks() {
-		assertTrue(guide.onChat("[BOSS] Maxor: WELL WELL WELL LOOK WHO'S HERE", "Me", players::get, 1000));
-		assertTrue(guide.onChat("[BOSS] Maxor: WELL! WELL! WELL! LOOK WHO'S HERE", "Me", players::get, 1000));
+		guide.onChat("[BOSS] Maxor: WELL WELL WELL LOOK WHO'S HERE", "Me", players::get, 1000);
+		assertEquals(Part.MAXOR, guide.part());
+		guide.onChat("[BOSS] Maxor: WELL! WELL! WELL! LOOK WHO'S HERE", "Me", players::get, 1000);
+		assertEquals(Part.MAXOR, guide.part());
 	}
 
 	@Test
@@ -230,7 +388,8 @@ class AdgGuideTest {
 	@Test
 	void carriesTheCrystalsAndArrives() {
 		party("Berserk");
-		assertTrue(guide.onChat(MAXOR, "Me", players::get, 1000));
+		guide.onChat(MAXOR, "Me", players::get, 1000);
+		assertEquals(Part.MAXOR, guide.part());
 		chat("Archer picked up an Energy Crystal!");
 		assertEquals("Get the right crystal", text());
 		chat("Me picked up an Energy Crystal!");
@@ -240,12 +399,14 @@ class AdgGuideTest {
 		chat("1/2 Energy Crystals are now active!");
 		assertEquals("Right crystal again", text());
 		chat("[BOSS] Storm: Pathetic Maxor, just like expected.");
-		guide.tick(new Vec3(0, 170, 0));
-		assertEquals("Between purple and red, they leap to you", text());
-		guide.tick(Vec3.atCenterOf(guide.spots().get("between")));
-		assertEquals("All here? Dig in at yellow, prepare the Lights", text());
-		guide.tick(Vec3.atCenterOf(guide.spots().get("S2.D")));
-		assertEquals("Lights ready? Through the core to device 4", text());
+		guide.tick(new Vec3(0, 170, 0), players::get, now);
+		assertEquals("Between purple and red", text());
+		guide.tick(Vec3.atCenterOf(guide.spots().get("between")), players::get, now);
+		assertEquals("Wait here, they leap to you", text());
+		guide.skip();
+		assertEquals("Over the yellow pad, dig in, to the Lights", text());
+		guide.tick(Vec3.atCenterOf(guide.spots().get("S2.D")), players::get, now);
+		assertEquals("Prepare the Lights, then through the core to device 4", text());
 		assertTrue(guide.lines(Vec3.ZERO, 0, 30_500).stream().anyMatch(line -> line.toString().contains("29.5 s")));
 	}
 
@@ -257,7 +418,7 @@ class AdgGuideTest {
 		chat(MAXOR);
 		assertEquals("Lure Maxor into the laser", text());
 		guide.skip();
-		assertEquals("Kill Maxor, wait for the Berserk to drop", text());
+		assertEquals("Hit him, then lure him in again", text());
 		guide.leave();
 		assertNull(guide.part());
 		assertTrue(guide.lines(Vec3.ZERO, 0, 0).isEmpty());

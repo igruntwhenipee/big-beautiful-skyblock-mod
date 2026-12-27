@@ -316,7 +316,7 @@ final class Upgrades {
 		if (!open.isEmpty()) {
 			Upgrade next = open.getFirst();
 			page.append("## Next upgrade: ").append(next.name).append("\n\n> **").append(next.hasPrice() ? "Costs" : "Needs").append(":** ")
-					.append(cost(next)).append(money(next, profile, prices)).append("\n> **Gives:** ").append(next.why).append("\n\n");
+					.append(cost(next)).append(next.hasPrice() ? money(next.cost, profile, prices) : "").append("\n> **Gives:** ").append(next.why).append("\n\n");
 		} else if (step <= LAST_STEP) page.append("## Next: more HOTM XP\n\nYou have all the gear for your HOTM level. Do your commissions.\n\n");
 		List<Upgrade> later = missing.stream().skip(open.isEmpty() ? 0 : 1).limit(SHOWN).toList();
 		if (!later.isEmpty()) {
@@ -332,9 +332,10 @@ final class Upgrades {
 		return upgrade.hasPrice() ? "unknown%%=" + upgrade.cost + "%%" : upgrade.cost;
 	}
 
-	private static String money(Upgrade upgrade, Profile profile, Prices prices) {
-		if (!upgrade.hasPrice() || profile.coins <= 0) return "";
-		double left = new LiveNote("", prices).value(upgrade.cost) - profile.coins;
+	/** @param cost a formula */
+	static String money(String cost, Profile profile, Prices prices) {
+		if (profile.coins <= 0) return "";
+		double left = new LiveNote("", prices).value(cost) - profile.coins;
 		return Double.isNaN(left) ? "" : left <= 0 ? ". You have enough coins" : ". You need " + MoneyTracker.coins(left) + " more";
 	}
 

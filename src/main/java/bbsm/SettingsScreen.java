@@ -95,7 +95,7 @@ final class SettingsScreen extends Screen {
 			others.put(tab, guide.guideFolder(tab, builtIn));
 			own.put(tab, guide.ownGuide(tab));
 		});
-		guideView = new GuideView(guide.guideFolder(), guide.ownGuide(), others, own, guide.money(), guide.skyCrypt(), guide.gear(), settings, () -> {
+		guideView = new GuideView(guide.guideFolder(), guide.ownGuide(), others, own, guide.money(), guide.skyCrypt(), guide.gear(), guide.slayer(), settings, () -> {
 			scroll = shownScroll = 0;
 			layOut();
 		});
@@ -387,7 +387,8 @@ final class SettingsScreen extends Screen {
 		}
 		for (int i : tabs()) {
 			boolean fold = i < 0;
-			String name = fold ? fold(i).name() : categories.get(i).name();
+			// The whole name is above the page. Here it does not fit.
+			String name = fold ? fold(i).name() : categories.get(i).name().replace(Config.NEXT_BEST, "");
 			int y = tabTop(i), x = left + (!fold && fold(i) != null ? TAB_INDENT : 0);
 			boolean open = !searching() && (fold ? fold(i) != openFold && fold(i) == fold(category) : i == category);
 			boolean hovered = mouseY > top + TITLE_HEIGHT && mouseY < bottom && inside(mouseX, mouseY, left, y, SIDE_WIDTH, tabHeight);

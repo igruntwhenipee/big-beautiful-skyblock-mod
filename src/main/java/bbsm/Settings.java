@@ -44,6 +44,14 @@ public final class Settings {
 	/** 0 reads the class from the tab list, the others are {@link AdgGuide.Role} from 1 on. */
 	public int adgClass = 0;
 	public int adgColor = 0xFFFF9BE0;
+	/** The countdown to the pads in the Storm fight. */
+	public boolean padTimer = true;
+	/** The countdown to the Fire Freeze Staff. It is never up at the same time as the pads, so both share a place. */
+	public boolean freezeTimer = true;
+	/** Somebody in the party has not finished the floor before. */
+	public boolean freezeSlow = false;
+	public int padX = 8;
+	public int padY = 8;
 	/** The panel for slayer quests. */
 	public boolean slayer = true;
 	public int slayerX = 180;
@@ -96,6 +104,8 @@ public final class Settings {
 	public String guideFolder = "";
 	/** Whether the mining guide shows the pages for Ironman profiles. */
 	public boolean guideIronman = false;
+	/** For the dungeon upgrades, a place in {@link NextBest#CLASSES}. */
+	public int upgradeClass = 0;
 	/** In the list of shards: only those the player does not have yet. */
 	public boolean hideOwnedShards = false;
 	/** The player's own key for SkyCrypt, or empty. Never show or log it. */
@@ -142,6 +152,11 @@ public final class Settings {
 		adg = Boolean.parseBoolean(values.getProperty("adg", "" + adg));
 		adgClass = number(values, "adgClass", adgClass, 0, AdgGuide.Role.values().length);
 		adgColor = color(values, "adgColor", adgColor);
+		padTimer = Boolean.parseBoolean(values.getProperty("padTimer", "" + padTimer));
+		freezeTimer = Boolean.parseBoolean(values.getProperty("freezeTimer", "" + freezeTimer));
+		freezeSlow = Boolean.parseBoolean(values.getProperty("freezeSlow", "" + freezeSlow));
+		padX = number(values, "padX", padX, 0, 10_000);
+		padY = number(values, "padY", padY, 0, 10_000);
 		slayer = Boolean.parseBoolean(values.getProperty("slayer", "" + slayer));
 		slayerX = number(values, "slayerX", slayerX, 0, 10_000);
 		slayerY = number(values, "slayerY", slayerY, 0, 10_000);
@@ -178,6 +193,7 @@ public final class Settings {
 		readySize = number(values, "readySize", readySize, 100, 400);
 		guideFolder = values.getProperty("guideFolder", guideFolder).trim();
 		guideIronman = Boolean.parseBoolean(values.getProperty("guideIronman", "" + guideIronman));
+		upgradeClass = number(values, "upgradeClass", upgradeClass, 0, NextBest.CLASSES.size() - 1);
 		hideOwnedShards = Boolean.parseBoolean(values.getProperty("hideOwnedShards", "" + hideOwnedShards));
 		skyCryptKey = values.getProperty("skyCryptKey", "").trim();
 		if (!SkyCrypt.isKey(skyCryptKey)) skyCryptKey = "";
@@ -224,6 +240,11 @@ public final class Settings {
 		values.setProperty("adg", "" + adg);
 		values.setProperty("adgClass", "" + adgClass);
 		values.setProperty("adgColor", ColorPicker.code(adgColor));
+		values.setProperty("padTimer", "" + padTimer);
+		values.setProperty("freezeTimer", "" + freezeTimer);
+		values.setProperty("freezeSlow", "" + freezeSlow);
+		values.setProperty("padX", "" + padX);
+		values.setProperty("padY", "" + padY);
 		values.setProperty("slayer", "" + slayer);
 		values.setProperty("slayerX", "" + slayerX);
 		values.setProperty("slayerY", "" + slayerY);
@@ -256,6 +277,7 @@ public final class Settings {
 		values.setProperty("readySize", "" + readySize);
 		values.setProperty("guideFolder", guideFolder);
 		values.setProperty("guideIronman", "" + guideIronman);
+		values.setProperty("upgradeClass", "" + upgradeClass);
 		values.setProperty("hideOwnedShards", "" + hideOwnedShards);
 		values.setProperty("skyCryptKey", skyCryptKey);
 		Files.createDirectories(file.getParent());

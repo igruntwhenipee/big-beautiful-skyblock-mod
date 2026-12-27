@@ -2,6 +2,7 @@ package bbsm;
 
 import bbsm.GuideFolder.Content;
 import bbsm.GuideFolder.Page;
+import bbsm.NextBest.Skill;
 import bbsm.GuideFolder.Picture;
 import bbsm.GuideText.Block;
 import bbsm.GuideText.Box;
@@ -108,14 +109,17 @@ final class GuideView {
 
 			- **Got something new?** Put it on, carry it, or open its menu again.
 			- Open your wardrobe, equipment sets, ender chest and backpacks once, then the mod knows what is in them. It can't see into other chests.
-			- You play **%s**. You can change that at the top of the Mining Guide.
+			- You play **%s**. You can change that at the top of this page.
 			""";
 	private static final String NO_KEY = """
 			## SkyCrypt (you don't need this)
 
 			SkyCrypt is a website that shows SkyBlock players. With a free key from sky.shiiyu.moe, this page can look you up there, so you don't have to open \
 			your menus. It then tells SkyCrypt which player you are. The key stays on this computer. It is like a password, so never show it to anybody.
-			""";	private boolean pasteFailed;
+			""";
+
+	private final SlayerTracker slayer;
+	private boolean pasteFailed;
 	private final List<Piece> pieces = new ArrayList<>();
 	/** The methods that are folded out, and the rows to click by their method. */
 	private final Set<String> unfolded = new HashSet<>();
@@ -133,8 +137,9 @@ final class GuideView {
 	private String large;
 
 	GuideView(GuideFolder mining, Path ownMining, Map<String, GuideFolder> others, Map<String, Path> ownOthers, MoneyTracker money,
-			SkyCrypt skyCrypt, Gear gear, Settings settings, Runnable turned) {
+			SkyCrypt skyCrypt, Gear gear, SlayerTracker slayer, Settings settings, Runnable turned) {
 		this.gear = gear;
+		this.slayer = slayer;
 		this.skyCrypt = skyCrypt;
 		this.mining = mining;
 		this.ownMining = ownMining;
@@ -152,7 +157,8 @@ final class GuideView {
 
 	/** Where the open tab's pages are. */
 	private GuideFolder folder() {
-		return others.getOrDefault(tab, mining);
+		Skill skill = Skill.of(tab);
+		return others.getOrDefault(skill == null ? tab : skill.guide, mining);
 	}
 
 	private static long now() {
@@ -165,7 +171,7 @@ final class GuideView {
 		folder().update(now());
 		money.updateGuidePrices();
 		if (tab.equals(Config.SHARDS)) shards.update();
-		if (tab.equals(Config.NEXT)) {
+		if (Config.NEXTS.contains(tab)) {
 			skyCrypt.update(settings.skyCryptKey, Minecraft.getInstance().getUser().getProfileId(), System.currentTimeMillis());
 		}
 		if (content == folder().content() && priceVersion == money.prices.version() && profileVersion == skyCrypt.version()
@@ -217,11 +223,11 @@ final class GuideView {
 		explained = tab.equals(Config.WORDS) ? null : new HashSet<>();
 		Page page = page();
 		// A page needs a little room below its name.
-		height = page == null && !tab.equals(Config.NEXT) && !tab.equals(Config.LOG) && !tab.equals(Config.DROPS) ? 0 : 4;
+		height = page == null && !Config.NEXTS.contains(tab) && !tab.equals(Config.LOG) && !tab.equals(Config.DROPS) ? 0 : 4;
 		if (tab.equals(Config.SHARDS)) shards.layOut(this, width, find);
 		else if (tab.equals(Config.UPDATES)) layOutPage(GuideText.read(updates()));
 		else if (tab.equals(Config.WORDS)) layOutPage(GuideText.read(Words.page()));
-		else if (tab.equals(Config.NEXT)) layOutNext();
+		else if (Config.NEXTS.contains(tab)) layOutNext(Skill.of(tab));
 		else if (tab.equals(Config.LOG)) layOutPage(GuideText.read(money.earnings.shafts.page(settings.npcPrices, settings.money)));
 		else if (tab.equals(Config.DROPS)) layOutPage(GuideText.read(DungeonDrops.page(money.prices)));
 		else if (page == null) layOutList();
@@ -330,29 +336,58 @@ final class GuideView {
 		return new Profile.Item(AbilityTracker.clean(stack.getHoverName().getString()).toLowerCase(Locale.ROOT), Gear.thing(stack).lore());
 	}
 
-	/** The calculator. SkyCrypt wants to be named and linked wherever its data is shown. */
-	private void layOutNext() {
+	/** The name of a step in the open tab's guide. */
+	private String step(int step, boolean ironman) {
+		Skill skill = Skill.of(tab);
+		return shown(content.pages(), folder().folder(), skill == null ? Config.GUIDE : skill.guide, ironman).stream()
+				.filter(page -> ("Step " + step).equals(page.step())).map(page -> page.step() + ": " + title(page.name()))
+				.findFirst().orElse("Step " + step);
+	}
+
+	private int slayerLevel(String name) {
+		SlayerTracker.Boss boss = SlayerTracker.Boss.of(name);
+		SlayerTracker.Level level = boss == null ? null : slayer.level(boss);
+		return level == null ? -1 : level.level();
+	}
+
+	/**
+	 * The calculator. SkyCrypt wants to be named and linked wherever its data is shown.
+	 *
+	 * @param skill null for mining
+	 */
+	private void layOutNext(Skill skill) {
 		boolean hasKey = !settings.skyCryptKey.isEmpty(), fromSkyCrypt = skyCrypt.profile() != null;
-		Profile profile = fromSkyCrypt ? skyCrypt.profile() : gear.profile(settings.guideIronman);
+		Profile profile = fromSkyCrypt ? skyCrypt.profile() : skill == null ? gear.profile(settings.guideIronman) : gear.anyProfile(settings.guideIronman);
+		if (!fromSkyCrypt) {
+			profile("Normal", 0, false);
+			profile("Ironman", (width + GAP) / 2, true);
+			height += PROFILE_HEIGHT;
+		}
+		if (skill == Skill.DUNGEONS) {
+			entry("people", null, "My class", () -> NextBest.CLASSES.get(settings.upgradeClass) + ", click to change", () -> {
+				settings.upgradeClass = (settings.upgradeClass + 1) % NextBest.CLASSES.size();
+				turned.run();
+			});
+		}
 		if (skyCrypt.problem() != null) layOutPage(GuideText.read("> [!warning] No new data\n> " + skyCrypt.problem() + " It tries again every minute.\n"));
-		List<String> toOpen = fromSkyCrypt ? List.of() : gear.toOpen();
+		List<String> toOpen = fromSkyCrypt ? List.of() : skill == null ? gear.toOpen() : gear.toOpen(skill.menus);
 		if (!toOpen.isEmpty()) {
 			layOutPage(GuideText.read("## Open these menus once\n\n" + (profile == null ? "Then this page tells you what to get next." : "Until you do, it may say you are missing things you already have.")
 					+ " The mod remembers what it sees.\n\n" + toOpen.stream().map(line -> "- " + line + "\n").collect(Collectors.joining())));
 		}
-		if (!fromSkyCrypt && gear.asksForHotm()) {
+		if (skill == null && !fromSkyCrypt && gear.asksForHotm()) {
 			entry("flask", null, "My HOTM level", () -> gear.ownHotm() == 0 ? "Click to choose" : "" + gear.ownHotm(), gear::nextOwnHotm);
 		}
 		if (profile != null) {
-			Path home = mining.folder();
-			note = new LiveNote(Upgrades.page(profile, money.prices, step -> shown(content.pages(), home, Config.GUIDE, profile.ironman).stream()
-					.filter(page -> ("Step " + step).equals(page.step())).map(page -> page.step() + ": " + title(page.name()))
-					.findFirst().orElse("Step " + step)), money.prices);
+			note = new LiveNote(skill == null ? Upgrades.page(profile, money.prices, step -> step(step, profile.ironman))
+					: NextBest.page(skill, profile, settings.upgradeClass, this::slayerLevel, money.prices, step -> step(step, profile.ironman)), money.prices);
 			layOutPage(GuideText.read(note.text));
 		}
-		ItemStack stack = drill();
-		layOutPage(GuideText.read(new LiveNote(Upgrades.drillPage(stack.isEmpty() ? null : read(stack), AbilityTracker.clean(stack.getHoverName().getString()),
-				profile == null ? settings.guideIronman : profile.ironman, money.prices), money.prices).text));
+		if (skill == null) {
+			ItemStack stack = drill();
+			layOutPage(GuideText.read(new LiveNote(Upgrades.drillPage(stack.isEmpty() ? null : read(stack), AbilityTracker.clean(stack.getHoverName().getString()),
+					profile == null ? settings.guideIronman : profile.ironman, money.prices), money.prices).text));
+		}
 		layOutPage(GuideText.read(fromSkyCrypt ? "Data from SkyCrypt, read at " + clock(skyCrypt.readAt())
 				+ ". This mod is not affiliated with or endorsed by Hypixel or SkyCrypt." : FROM_GAME.formatted(
 				gear.profileName().isEmpty() ? "" : " for your profile **" + gear.profileName() + "**", settings.guideIronman ? "Ironman" : "Normal")));

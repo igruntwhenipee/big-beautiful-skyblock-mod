@@ -39,4 +39,5 @@ The short words are explained in [[Step 2 - The Words|The Words]]: **bl** both l
 | 35.5 to 36.5 | The Archer steps on the **yellow** pad |
 | 38 | Storm is crushed at yellow |
 
-- 60 dead wither skeletons at the start make his flight 6 seconds shorter.
+- 60 dead wither skeletons at the start make his flight 6 seconds shorter. With fewer, all these times come later.
+- **The pad timer of the mod** follows what he says: purple 2 seconds after his lightning line, yellow 2 seconds after "Storm is enraged".
