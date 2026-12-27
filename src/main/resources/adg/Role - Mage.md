@@ -1,0 +1,15 @@
+> **Terminals:** bl i2 ee2 / 2 / core / recore
+
+| Part | What to do |
+| --- | --- |
+| **Clearing** | Rush to blood with the Healer and the Archer. Do the 4 to 6 secrets next to it, then go back, change to Storm's Armor and **blood camp** |
+| **Maxor** | Stand in front of the conveyor belt, so he walks into the laser. Use your Hyperion when he comes. Kill him after the second crystals, then leap to the Berserk |
+| **Storm** | Clear the middle, then under yellow and green. Hit him with your beam from under yellow. Kill him at yellow the second time. Leap to the Healer |
+| **S1** | Take both levers, then blow up the gate and go in **at once**. Do the device of S2 when you get there. Everybody leaps to you |
+| **S2** | Turn and run off, you land at 2. Do it, then dig into the wall and walk through the core |
+| **S3** | Wait on the carpet at the other side until everybody has leaped to you. Change to Storm's Armor and the Golden Dragon |
+| **S4** | Dig back into the core |
+| **Goldor** | Hit him as soon as you can. His swords count, too, even while he is in the wall. Then dig into the far wall |
+| **Necron** | Hit him while he pulls you, so he looks at you. Don't stop |
+
+- **The others wait for you.** S2 begins when you are inside, so practise the way from the levers to the gate.

@@ -36,6 +36,16 @@ class BuiltInGuideTest {
 		isWholeInsideTheMod(temporary, "combat", Config.COMBAT_GUIDE, 6);
 	}
 
+	@Test
+	void dungeonsGuideIsWhole(@TempDir Path temporary) throws IOException {
+		isWholeInsideTheMod(temporary, "dungeons", Config.DUNGEON_GUIDE, 7);
+	}
+
+	@Test
+	void adgIsWhole(@TempDir Path temporary) throws IOException {
+		isWholeInsideTheMod(temporary, "adg", Config.ADG, 4);
+	}
+
 	/** In the mod it is in a jar, which is a zip. */
 	private static void isWholeInsideTheMod(Path temporary, String folder, String tab, int steps) throws IOException {
 		Path files = Path.of("src/main/resources", folder);

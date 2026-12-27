@@ -17,6 +17,8 @@ import java.util.stream.Stream;
 public final class Prices {
 	/** What the Bazaar keeps of a sale. */
 	private static final double AFTER_TAX = 0.9875;
+	/** What the Auction House leaves: 2% for the auction and 1% when claiming. */
+	private static final double AFTER_AUCTION = 0.97;
 	/** A way of mining that was measured for less time than this says too little. */
 	private static final double LEAST_HOURS = 20;
 
@@ -30,11 +32,16 @@ public final class Prices {
 			List<Requirement> requirements, List<Drop> drops) {
 		record Requirement(String label) {}
 
-		record Drop(String itemTag, String itemName, double contributionPerHour) {}
+		record Drop(String itemTag, String itemName, double contributionPerHour, double priceEach) {}
 
 		/** The hardest requirement comes last. */
 		String need() {
 			return requirements == null || requirements.isEmpty() ? "" : requirements.getLast().label;
+		}
+
+		/** The requirement that starts like this. */
+		String need(String start) {
+			return requirements == null ? "" : requirements.stream().map(Requirement::label).filter(label -> label != null && label.startsWith(start)).findFirst().orElse("");
 		}
 	}
 
@@ -47,7 +54,9 @@ public final class Prices {
 	private volatile Map<String, Double> npc = Map.of();
 	private volatile Map<String, String> idByName = Map.of();
 	private volatile Map<String, Double> auctions = Map.of();
-	private volatile List<Method> methods = List.of();
+	private volatile List<Method> methods = List.of(), dungeons = List.of();
+	/** What items really sold for lately, by SkyCofl. */
+	private volatile Map<String, Double> sales = Map.of();
 	/** When each of them was read last. */
 	private volatile long bazaarTime, auctionTime, methodTime, usualTime;
 
@@ -102,9 +111,15 @@ public final class Prices {
 
 	/** Reads SkyCofl's answer to /api/tasks. */
 	void readMethods(String json) {
-		methods = Stream.of(new Gson().fromJson(json, Method[].class))
-				.filter(method -> "Mining".equals(method.category) && method.communityTrackedHours >= LEAST_HOURS)
-				.sorted(Comparator.comparingDouble(Method::coinsPerHour).reversed()).toList();
+		List<Method> all = Stream.of(new Gson().fromJson(json, Method[].class)).sorted(Comparator.comparingDouble(Method::coinsPerHour).reversed()).toList();
+		Map<String, Double> sold = new HashMap<>();
+		for (Method method : all) {
+			if (method.drops == null) continue;
+			for (Method.Drop drop : method.drops) if (drop.itemTag != null && drop.priceEach > 0) sold.merge(drop.itemTag, drop.priceEach, Math::min);
+		}
+		sales = sold;
+		methods = all.stream().filter(method -> "Mining".equals(method.category) && method.communityTrackedHours >= LEAST_HOURS).toList();
+		dungeons = all.stream().filter(method -> "Dungeon".equals(method.category) && method.name != null && method.name.matches("[FM][1-7]")).toList();
 		methodTime = System.currentTimeMillis();
 	}
 
@@ -172,6 +187,20 @@ public final class Prices {
 	/** Ways of mining, the best first. */
 	List<Method> methods() {
 		return methods;
+	}
+
+	/** The floors of the dungeon, the best first. */
+	List<Method> dungeons() {
+		return dungeons;
+	}
+
+	/**
+	 * What one item really brings in. A single auction can ask for anything, so one only counts if real sales confirm it.
+	 * 0 if unknown.
+	 */
+	double sold(String id) {
+		if (bazaar.containsKey(id)) return single(id, false);
+		return Math.min(auctions.getOrDefault(id, 0.0), sales.getOrDefault(id, 0.0)) * AFTER_AUCTION;
 	}
 
 	/** For the mining guide. "sell" and "buy" are at once at the Bazaar, "bin" is the cheapest auction. 0 if unknown. */

@@ -54,5 +54,10 @@ SOFTWARE.
 Font: Nunito, Copyright 2014 The Nunito Project Authors, SIL Open Font License 1.1.
 The license is in licenses/Nunito-OFL.txt
 
-Mining and foraging guide: written for this mod, with numbers from the SkyBlock Wiki (https://hypixelskyblock.minecraft.wiki).
+dungeon-loot.txt (converted on 2026-12-26)
+  The chances and prices of the reward chests, from the SkyBlock Wiki, https://hypixelskyblock.minecraft.wiki
+The ADG tab retells https://hypixelskyblock.minecraft.wiki/w/Tutorial:F7_Advanced_Dungeon_Guide in our own words.
+  The roles are the work of the Advanced Dungeon Guides Discord. This mod is not affiliated with them.
+
+The guides: written for this mod, with numbers from the SkyBlock Wiki (https://hypixelskyblock.minecraft.wiki).
 Many of the HOTM trees are from the experts of the Mining Cult Discord. The pictures were drawn for this mod.

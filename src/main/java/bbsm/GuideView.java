@@ -47,7 +47,7 @@ import net.minecraft.world.item.ItemStack;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/** The tabs Mining Guide, HOTM Trees, Foraging Guide and Combat Guide: a list of the guide's pages, or the page that is open. {@link SettingsScreen} does the scrolling. */
+/** The tabs with guides: a list of the guide's pages, or the page that is open. {@link SettingsScreen} does the scrolling. */
 final class GuideView {
 	private static final Logger LOGGER = LoggerFactory.getLogger(Look.ID);
 	private static final String BACK = "< Back";
@@ -72,9 +72,12 @@ final class GuideView {
 	/** The open page's name in each tab, or null for the list. Kept while the game runs, so the guide opens where it was closed. */
 	private static final Map<String, String> open = new HashMap<>();
 
-	private final GuideFolder mining, foraging, combat;
+	private final GuideFolder mining;
+	/** The guides of the other tabs. */
+	private final Map<String, GuideFolder> others;
 	/** The folders to open. The guides that come with the mod are not in them. */
-	private final Path ownMining, ownForaging, ownCombat;
+	private final Path ownMining;
+	private final Map<String, Path> ownOthers;
 	private final MoneyTracker money;
 	private final SkyCrypt skyCrypt;
 	private final Gear gear;
@@ -114,16 +117,14 @@ final class GuideView {
 	/** The file of the picture that fills the window, or null. */
 	private String large;
 
-	GuideView(GuideFolder mining, Path ownMining, GuideFolder foraging, Path ownForaging, GuideFolder combat, Path ownCombat, MoneyTracker money,
+	GuideView(GuideFolder mining, Path ownMining, Map<String, GuideFolder> others, Map<String, Path> ownOthers, MoneyTracker money,
 			SkyCrypt skyCrypt, Gear gear, Settings settings, Runnable turned) {
 		this.gear = gear;
 		this.skyCrypt = skyCrypt;
 		this.mining = mining;
 		this.ownMining = ownMining;
-		this.foraging = foraging;
-		this.ownForaging = ownForaging;
-		this.combat = combat;
-		this.ownCombat = ownCombat;
+		this.others = others;
+		this.ownOthers = ownOthers;
 		this.money = money;
 		this.settings = settings;
 		this.turned = turned;
@@ -131,13 +132,12 @@ final class GuideView {
 		content = mining.content();
 		// Then they are ready when the player gets to their tab.
 		mining.update(now());
-		foraging.update(now());
-		combat.update(now());
+		others.values().forEach(folder -> folder.update(now()));
 	}
 
 	/** Where the open tab's pages are. */
 	private GuideFolder folder() {
-		return tab.equals(Config.FORAGING) ? foraging : tab.equals(Config.COMBAT_GUIDE) ? combat : mining;
+		return others.getOrDefault(tab, mining);
 	}
 
 	private static long now() {
@@ -201,11 +201,12 @@ final class GuideView {
 		entries.clear();
 		Page page = page();
 		// A page needs a little room below its name.
-		height = page == null && !tab.equals(Config.NEXT) && !tab.equals(Config.LOG) ? 0 : 4;
+		height = page == null && !tab.equals(Config.NEXT) && !tab.equals(Config.LOG) && !tab.equals(Config.DROPS) ? 0 : 4;
 		if (tab.equals(Config.SHARDS)) shards.layOut(this, width, find);
 		else if (tab.equals(Config.UPDATES)) layOutPage(GuideText.read(updates()));
 		else if (tab.equals(Config.NEXT)) layOutNext();
 		else if (tab.equals(Config.LOG)) layOutPage(GuideText.read(money.earnings.shafts.page(settings.npcPrices, settings.money)));
+		else if (tab.equals(Config.DROPS)) layOutPage(GuideText.read(DungeonDrops.page(money.prices)));
 		else if (page == null) layOutList();
 		else {
 			note = new LiveNote(page.text(), money.prices);
@@ -277,7 +278,7 @@ final class GuideView {
 		if (pages.isEmpty()) {
 			layOutPage(GuideText.read("Nothing here yet. Notes (.md) and pictures (.png, .jpg) in the folder below show up here by themselves."));
 		}
-		Path own = tab.equals(Config.FORAGING) ? ownForaging : tab.equals(Config.COMBAT_GUIDE) ? ownCombat : ownMining;
+		Path own = ownOthers.getOrDefault(tab, ownMining);
 		boolean builtIn = !folder().folder().equals(own);
 		Path home = tab.equals(Config.TREES) && !builtIn ? own.resolve(tab) : own;
 		entry("item_frame", null, builtIn ? "Use my own guide" : "Open the folder", () -> builtIn ? "Put your notes in this folder" : "", () -> {

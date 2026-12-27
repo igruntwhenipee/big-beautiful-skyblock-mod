@@ -1,3 +1,10 @@
+## 1.18.0
+
+- **Dungeons** is new: its own fold-out on the left
+- **Floor Guide:** from your first run to Master Mode 7, with every boss, gear, puzzles, secrets, terminals and how to get S+
+- **Best Drops:** what each floor earns an hour, and the drops that are worth the most right now. It changes with the prices
+- **ADG:** the floor 7 roles of the Advanced Dungeon Guides, explained for every class
+
 ## 1.17.0
 
 - **Combat** is new: its own fold-out on the left, like Mining Utils and Galatea

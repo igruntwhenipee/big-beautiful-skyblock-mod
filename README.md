@@ -2,7 +2,7 @@
 
 **[Join the Discord](https://discord.gg/3k6Y5eaEDU)** for help, bug reports, ideas and news.
 
-A mining, foraging and combat mod for Hypixel SkyBlock, for Minecraft 26.3 with Fabric. Everything is in one screen: `/bbsm`. The **Mod tutorial** button there shows you around.
+A mining, foraging, combat and dungeons mod for Hypixel SkyBlock, for Minecraft 26.3 with Fabric. Everything is in one screen: `/bbsm`. The **Mod tutorial** button there shows you around.
 
 - **Guide lines** in the Glacite Tunnels and in mineshafts: tungsten, corpses and gemstones, around walls instead of through them.
 - **Mine it or skip it:** says when you enter a mineshaft if it is worth your time.
@@ -13,6 +13,9 @@ A mining, foraging and combat mod for Hypixel SkyBlock, for Minecraft 26.3 with 
 - **Shard Fusion:** click an attribute shard to see the cheapest way to get it, bought or fused, as a tree and as steps, with live prices.
 - **Slayer panel:** during a slayer quest it shows how many bosses, coins and hours are left to your next slayer level, and your bosses per hour.
 - **Combat Guide:** all slayers in order, with what you need, what each boss does, and live prices.
+- **Floor Guide:** for dungeons, from the first run to Master Mode 7: bosses, gear, puzzles, secrets, terminals and score.
+- **Best Drops:** what each dungeon floor earns an hour, and which drops are worth the most right now.
+- **ADG:** the floor 7 roles of the Advanced Dungeon Guides, for every class.
 - **Next Upgrade:** what to get next. It looks at your gear and at the menus you open, and needs no API key.
 - **Money per hour**, measured from what you really get.
 - **Best mithril or titanium block** in the Dwarven Mines.
@@ -52,7 +55,7 @@ With Java 25: `./gradlew build`. The mod is then in `build/libs`.
 
 ## Credits
 
-Coordinates come from [SkyHanni-REPO](https://github.com/hannibal002/SkyHanni-REPO) and [ShaftHelperMod](https://github.com/NotWilcode/ShaftHelperMod), both MIT. The glacite spots are a route by SoSeaL1 from the [Mining Cult Discord](https://discord.gg/mining), remade for [Waypointer](https://waypointermod.com/r/WevIn_Z3hjhNyUBN7fg_-g) by go9o. The tree places are from [Skyblock21](https://github.com/sme6en/Skyblock21) by sme6en (LGPL-3.0). Shard recipes come from [SkyShards](https://github.com/Campionnn/SkyShards) (MIT). Many numbers are from the [SkyBlock Wiki](https://hypixelskyblock.minecraft.wiki). Many HOTM trees are from the experts of the Mining Cult Discord. Prices are from Hypixel, Tricked and SkyCofl, profiles from [SkyCrypt](https://sky.shiiyu.moe). The font is Nunito (SIL Open Font License). More in [CREDITS.txt](src/main/resources/glacite/CREDITS.txt).
+Coordinates come from [SkyHanni-REPO](https://github.com/hannibal002/SkyHanni-REPO) and [ShaftHelperMod](https://github.com/NotWilcode/ShaftHelperMod), both MIT. The glacite spots are a route by SoSeaL1 from the [Mining Cult Discord](https://discord.gg/mining), remade for [Waypointer](https://waypointermod.com/r/WevIn_Z3hjhNyUBN7fg_-g) by go9o. The tree places are from [Skyblock21](https://github.com/sme6en/Skyblock21) by sme6en (LGPL-3.0). Shard recipes come from [SkyShards](https://github.com/Campionnn/SkyShards) (MIT). Many numbers are from the [SkyBlock Wiki](https://hypixelskyblock.minecraft.wiki). Many HOTM trees are from the experts of the Mining Cult Discord. The floor 7 roles are the work of the Advanced Dungeon Guides Discord, retold from their page in the wiki. Prices are from Hypixel, Tricked and SkyCofl, profiles from [SkyCrypt](https://sky.shiiyu.moe). The font is Nunito (SIL Open Font License). More in [CREDITS.txt](src/main/resources/glacite/CREDITS.txt).
 
 The code was written with Claude Code. License: [MIT](LICENSE), except for the glacite spots and tree places, see the credits.
 

@@ -10,6 +10,7 @@ import bbsm.Config.Preview;
 import bbsm.Config.Slider;
 import bbsm.Config.Toggle;
 import com.mojang.blaze3d.platform.InputConstants;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -80,8 +81,13 @@ final class SettingsScreen extends Screen {
 		settings = guide.settings();
 		categories = Config.of(guide);
 		scrolled = new double[categories.size()];
-		guideView = new GuideView(guide.guideFolder(), guide.ownGuide(), guide.guideFolder(Config.FORAGING, "foraging"), guide.ownGuide(Config.FORAGING),
-				guide.guideFolder(Config.COMBAT_GUIDE, "combat"), guide.ownGuide(Config.COMBAT_GUIDE), guide.money(), guide.skyCrypt(), guide.gear(), settings, () -> {
+		Map<String, GuideFolder> others = new HashMap<>();
+		Map<String, Path> own = new HashMap<>();
+		Config.GUIDES.forEach((tab, builtIn) -> {
+			others.put(tab, guide.guideFolder(tab, builtIn));
+			own.put(tab, guide.ownGuide(tab));
+		});
+		guideView = new GuideView(guide.guideFolder(), guide.ownGuide(), others, own, guide.money(), guide.skyCrypt(), guide.gear(), settings, () -> {
 			scroll = shownScroll = 0;
 			layOut();
 		});

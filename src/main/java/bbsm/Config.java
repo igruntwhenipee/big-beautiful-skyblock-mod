@@ -2,6 +2,7 @@ package bbsm;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.IntConsumer;
@@ -14,15 +15,20 @@ import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
 final class Config {
 	/** The categories without settings. {@link GuideView} shows them. */
 	static final String GUIDE = "Mining Guide", TREES = "HOTM Trees", NEXT = "Next Upgrade", LOG = "Mineshaft Log",
-			FORAGING = "Foraging Guide", TREE_ROUTE = "Tree Route", SHARDS = "Shard Fusion", COMBAT_GUIDE = "Combat Guide", SLAYER = "Slayer", UPDATES = "Updates";
+			FORAGING = "Foraging Guide", TREE_ROUTE = "Tree Route", SHARDS = "Shard Fusion", COMBAT_GUIDE = "Combat Guide", SLAYER = "Slayer",
+			DUNGEON_GUIDE = "Floor Guide", DROPS = "Best Drops", ADG = "ADG", UPDATES = "Updates";
+	/** The guides besides the mining guide, and their folders in the mod. */
+	static final Map<String, String> GUIDES = Map.of(FORAGING, "foraging", COMBAT_GUIDE, "combat", DUNGEON_GUIDE, "dungeons", ADG, "adg");
+
 	/** A fold-out on the left, and the tabs in it. They follow each other in {@link #of}. */
 	record Fold(String name, String icon, List<String> tabs) {}
 
-	static final String MINING = "Mining Utils", GALATEA = "Galatea", COMBAT = "Combat";
+	static final String MINING = "Mining Utils", GALATEA = "Galatea", COMBAT = "Combat", DUNGEONS = "Dungeons";
 	static final List<Fold> FOLDS = List.of(
 			new Fold(MINING, "iron_pickaxe", List.of(GUIDE, TREES, NEXT, LOG, "Lines", "Tunnels", "Mineshafts", "Dwarven", "Ability", "Money")),
 			new Fold(GALATEA, "iron_axe", List.of(FORAGING, TREE_ROUTE, SHARDS)),
-			new Fold(COMBAT, "iron_sword", List.of(COMBAT_GUIDE, SLAYER)));
+			new Fold(COMBAT, "iron_sword", List.of(COMBAT_GUIDE, SLAYER)),
+			new Fold(DUNGEONS, "trial_key", List.of(DUNGEON_GUIDE, DROPS, ADG)));
 
 	/** One stop of the tutorial. */
 	record Tip(String tab, String text) {}
@@ -44,6 +50,9 @@ final class Config {
 			new Tip(SHARDS, "Click the attribute shard you want. It says if you should buy or fuse it, and shows every step. The search on top finds shards, and a button hides the ones you own."),
 			new Tip(COMBAT_GUIDE, "Everything for combat is under Combat. The guide goes through the slayers in order: what you need, what the boss does, and when to go on."),
 			new Tip(SLAYER, "This panel shows up during a slayer quest: how many bosses, coins and hours are left to your next slayer level."),
+			new Tip(DUNGEON_GUIDE, "Everything for the Catacombs is under Dungeons. From your first run to Master Mode: what to wear, what each boss does, and how to get S+."),
+			new Tip(DROPS, "What each floor earns an hour, and which drops are worth the most today. It changes with the prices."),
+			new Tip(ADG, "The roles that good floor 7 parties use, explained for every class."),
 			new Tip("Look", "Pick a theme, or drag the panels to where you want them. That is all, have fun!"));
 
 	/** @param icon an item of the game, by its texture's name */
@@ -253,6 +262,9 @@ final class Config {
 						new Toggle("Slayer panel", "Shows up during a quest. Your level and XP come from the chat, after your first boss.",
 								() -> now.slayer, on -> now.slayer = on, normal.slayer),
 						new Action("Count from zero", "Measure your bosses per hour anew, for example with better gear.", "Reset", () -> guide.slayer().reset()))),
+				new Category(DUNGEON_GUIDE, "bone", "The Catacombs, floor by floor, with live prices.", List.of()),
+				new Category(DROPS, "gold_ingot", "What pays most right now.", List.of()),
+				new Category(ADG, "nether_star", "The floor 7 roles of the Advanced Dungeon Guides.", List.of()),
 				new Category("Look", "painting", "The style of the whole mod.", List.of(
 						new Choice("Theme", "Two colors for the whole mod.",
 								Stream.concat(Look.THEMES.stream().map(Look.Theme::name), Stream.of("My own")).toList(),
