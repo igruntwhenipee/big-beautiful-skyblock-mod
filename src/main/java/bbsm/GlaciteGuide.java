@@ -178,7 +178,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 	private GuideFolder guideFolder;
 	/** The guides next to the mining guide, by their tab. */
 	private final Map<String, GuideFolder> otherFolders = new HashMap<>();
-	private boolean onSkyblock;
+	private boolean onSkyblock, miningIsland;
 	private KeyMapping skipKey;
 	private KeyMapping settingsKey;
 	private boolean openSettings;
@@ -497,6 +497,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 			mithril.clear();
 			area = Area.NONE;
 			onSkyblock = false;
+			miningIsland = false;
 			layout = "";
 			memory = new VeinMemory();
 			memoryFile = null;
@@ -548,6 +549,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 			if (settings.adgClass > 0) adg.setRole(AdgGuide.Role.values()[settings.adgClass - 1]);
 			else adg.onTabList(tabList, player.getGameProfile().name());
 			area = Area.detect(sidebar, tabList);
+			miningIsland = onSkyblock && Area.isMiningIsland(sidebar, tabList);
 			String before = layout;
 			layout = area == Area.MINESHAFT ? Mineshafts.layout(sidebar) : "";
 			openMemory();
@@ -557,7 +559,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 		}
 		adg.tick(player.position());
 		noteHits(client);
-		money.tick(client, player, area, onSkyblock);
+		money.tick(client, player, area, onSkyblock, miningIsland);
 		if (ticks % SAVE_EVERY_TICKS == 0) saveLogs();
 		if (settings.mithril && area == Area.DWARVEN_MINES) {
 			mithril.tick(level, player, hitAt.keySet(), miningSpread(), money.stats.get("Mining Speed"), money.prices, settings.npcPrices, ticks);

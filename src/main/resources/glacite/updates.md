@@ -1,3 +1,7 @@
+## 1.20.1
+
+- **Fixed:** the money panel came up when you hit a wither door or stained glass in a dungeon. It only comes up on mining islands now: Gold Mine, Deep Caverns, Dwarven Mines and Crystal Hollows
+
 ## 1.20.0
 
 - **ADG Line** is new, under Dungeons: at the floor 7 boss, a line leads you through the ADG role of your class. Which terminal, which lever, when to leap to whom, and what comes next. It reads your class by itself

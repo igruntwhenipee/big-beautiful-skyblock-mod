@@ -53,13 +53,14 @@ final class MoneyTracker {
 		this.settings = settings;
 	}
 
-	void tick(Minecraft client, LocalPlayer player, Area area, boolean onSkyblock) {
+	void tick(Minecraft client, LocalPlayer player, Area area, boolean onSkyblock, boolean miningIsland) {
 		long now = System.currentTimeMillis();
 		long passed = Math.clamp(now - lastTick, 0, 250);
 		lastTick = now;
 		shown = false;
 		if (!settings.money || !onSkyblock) return;
 		fetcher.update(now);
+		if (!miningIsland) return;
 
 		if (client.options.keyAttack.isDown() && client.gui.screen() == null && client.hitResult instanceof BlockHitResult hit
 				&& hit.getType() == HitResult.Type.BLOCK) {
@@ -78,7 +79,7 @@ final class MoneyTracker {
 		if (busyMillis > 0 && now - busyMillis < IDLE_MILLIS) {
 			earnings.spend(now - minedMillis < SAME_MATERIAL_MILLIS ? material : null, passed);
 		}
-		shown = area != Area.NONE && !area.hasTrees() || busyMillis > 0 && now - busyMillis < SACK_MILLIS;
+		shown = area != Area.NONE || busyMillis > 0 && now - busyMillis < SACK_MILLIS;
 	}
 
 	/** Call this often while the mining guide is open. */

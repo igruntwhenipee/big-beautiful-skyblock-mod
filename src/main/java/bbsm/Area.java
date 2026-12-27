@@ -13,6 +13,22 @@ public enum Area {
 			"Palace Bridge", "Royal Palace", "Aristocrat Passage", "Hanging Court", "Grand Library", "Barracks of Heroes",
 			"Miner's Guild", "C&C Minecarts Co.");
 
+	/** Places on the other mining islands, for the same players. */
+	private static final Set<String> MINING_PLACES = Set.of("Gold Mine", "Deep Caverns", "Gunpowder Mines", "Lapis Quarry", "Pigmen's Den",
+			"Slimehill", "Diamond Reserve", "Obsidian Sanctuary", "Crystal Hollows", "Crystal Nucleus", "Jungle", "Mithril Deposits",
+			"Goblin Holdout", "Precursor Remnants", "Magma Fields");
+
+	/** Whether this is an island for mining. Elsewhere blocks that look like ore are only decoration, like the wither doors in dungeons. */
+	public static boolean isMiningIsland(List<String> sidebar, List<String> tabList) {
+		Area area = detect(sidebar, tabList);
+		if (area != NONE) return !area.hasTrees();
+		for (String line : tabList) {
+			String text = AbilityTracker.clean(line);
+			if (text.startsWith("Area:")) return MINING_PLACES.contains(text.substring(5).trim());
+		}
+		return sidebar.stream().map(AbilityTracker::clean).anyMatch(MINING_PLACES::contains);
+	}
+
 	/** Whether the guide lines lead to trees here. */
 	public boolean hasTrees() {
 		return this == MOONGLADE || this == TORRHUS;

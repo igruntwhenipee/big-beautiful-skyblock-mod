@@ -193,6 +193,14 @@ class GlaciteGuideTest {
 		assertEquals(Area.DWARVEN_MINES, Area.detect(List.of(" \u23e3 Royal Mines"), List.of()));
 		assertEquals(Area.BASE_CAMP, Area.detect(List.of(" \u23e3 Dwarven Base Camp"), List.of("Area: Dwarven Mines")));
 		assertEquals(Area.NONE, Area.detect(List.of(" \u23e3 Village"), List.of("Area: Hub")));
+		for (String island : List.of("Gold Mine", "Deep Caverns", "Dwarven Mines", "Crystal Hollows", "Mineshaft")) {
+			assertTrue(Area.isMiningIsland(List.of(), List.of("\u00a7b\u00a7lArea: \u00a77" + island)), island);
+		}
+		assertTrue(Area.isMiningIsland(List.of(" \u00a77\u23e3 \u00a7bMithril Deposits"), List.of()));
+		for (String island : List.of("Hub", "Galatea", "The End", "Private Island", "Crimson Isle")) {
+			assertFalse(Area.isMiningIsland(List.of(), List.of("Area: " + island)), island);
+		}
+		assertFalse(Area.isMiningIsland(List.of(" \u00a77\u23e3 \u00a7cThe Catacombs \u00a77(F7)"), List.of("Dungeon: Catacombs")));
 		// The guide lines are only for the glacite areas.
 		for (Area area : Area.values()) assertEquals(area == Area.TUNNELS || area == Area.MINESHAFT, area.hasLines());
 	}
