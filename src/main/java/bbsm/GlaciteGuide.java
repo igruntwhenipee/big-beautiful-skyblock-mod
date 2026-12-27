@@ -321,6 +321,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 			if (settings.shaftText && verdict != null) AbilityBar.drawVerdict(graphics, settings, verdict, now - verdictAt);
 			if (settings.readyText && onSkyblock) AbilityBar.drawReady(graphics, settings, ability.millisReady(now));
 		});
+		new TerminalView(settings).register();
 		ClientTickEvents.END_CLIENT_TICK.register(this::tick);
 		ClientReceiveMessageEvents.GAME.register((message, overlay) -> onMessage(message, overlay));
 		// Other mods may hide the ability message from chat, so listen for hidden ones too.

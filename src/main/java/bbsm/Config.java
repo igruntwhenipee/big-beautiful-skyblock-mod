@@ -19,7 +19,7 @@ final class Config {
 	static final String NEXT = "Mining" + NEXT_BEST, NEXT_FORAGING = "Foraging" + NEXT_BEST, NEXT_COMBAT = "Combat" + NEXT_BEST, NEXT_DUNGEONS = "Dungeon" + NEXT_BEST;
 	static final String GUIDE = "Mining Guide", TREES = "HOTM Trees", LOG = "Mineshaft Log",
 			FORAGING = "Foraging Guide", TREE_ROUTE = "Tree Route", SHARDS = "Shard Fusion", COMBAT_GUIDE = "Combat Guide", SLAYER = "Slayer",
-			DUNGEON_GUIDE = "Floor Guide", DROPS = "Best Drops", ADG = "ADG", ADG_LINE = "ADG Line", TIMERS = "Boss Timers", UPDATES = "Updates", WORDS = "Hard Words";
+			DUNGEON_GUIDE = "Floor Guide", DROPS = "Best Drops", ADG = "ADG", ADG_LINE = "ADG Line", TIMERS = "Boss Timers", TERMINALS = "Terminals", UPDATES = "Updates", WORDS = "Hard Words";
 	/** The guides besides the mining guide, and their folders in the mod. */
 	static final Map<String, String> GUIDES = Map.of(FORAGING, "foraging", COMBAT_GUIDE, "combat", DUNGEON_GUIDE, "dungeons", ADG, "adg");
 
@@ -32,7 +32,7 @@ final class Config {
 			new Fold(MINING, "pickaxe", List.of(GUIDE, TREES, LOG, "Lines", "Tunnels", "Mineshafts", "Dwarven", "Ability", "Money")),
 			new Fold(GALATEA, "tree", List.of(FORAGING, TREE_ROUTE, SHARDS)),
 			new Fold(COMBAT, "sword", List.of(COMBAT_GUIDE, SLAYER)),
-			new Fold(DUNGEONS, "door", List.of(DUNGEON_GUIDE, DROPS, ADG, ADG_LINE, TIMERS)),
+			new Fold(DUNGEONS, "door", List.of(DUNGEON_GUIDE, DROPS, ADG, ADG_LINE, TIMERS, TERMINALS)),
 			new Fold(UPGRADES, "up", NEXTS));
 
 	/** One stop of the tutorial. */
@@ -61,6 +61,7 @@ final class Config {
 			new Tip(ADG, "This is for very good players. On floor 7 every player has their own jobs. Here you see yours, with maps."),
 			new Tip(ADG_LINE, "On floor 7 you see your next job, one step at a time, from the first room to the last boss. Turn it off if your party does it another way."),
 			new Tip(TIMERS, "In some boss fights you have to do a thing at the right second. A box counts down and tells you when: the pads at Storm, and the Fire Freeze Staff at the Professor."),
+			new Tip(TERMINALS, "The terminals on floor 7 turn all black, and only what you have to click is green. You still click everything yourself."),
 			new Tip(NEXT, "Under Upgrades you see the next best thing to get for mining. First open the menus it asks for, so it knows what you have."),
 			new Tip(NEXT_FORAGING, "The same for cutting trees: axes, armor, pets and shards, the next one on top."),
 			new Tip(NEXT_COMBAT, "The same for fighting slayer bosses: swords, armor and healing."),
@@ -312,6 +313,10 @@ final class Config {
 								() -> now.freezeTimer, on -> now.freezeTimer = on, normal.freezeTimer),
 						new Choice("Professor", "Fast: everybody in your party has finished this floor before. Slow: somebody is new, so he talks longer.", List.of("Fast", "Slow"),
 								() -> now.freezeSlow ? 1 : 0, value -> now.freezeSlow = value == 1, normal.freezeSlow ? 1 : 0))),
+				new Category(TERMINALS, "cube", "Makes the terminals on floor 7 easy to see.", List.of(
+						new Toggle("Simple terminals", "All black, and only what you have to click is green. It never clicks for you, and it can't stop a wrong click.",
+								() -> now.terminals, on -> now.terminals = on, normal.terminals),
+						new Color("Click color", "The color of what you have to click.", () -> now.terminalColor, value -> now.terminalColor = value, normal.terminalColor))),
 				new Category(NEXT, "pickaxe", "What to get next to mine better.", List.of()),
 				new Category(NEXT_FORAGING, "tree", "What to get next to cut trees better.", List.of()),
 				new Category(NEXT_COMBAT, "sword", "What to get next to fight better.", List.of()),

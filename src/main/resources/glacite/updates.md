@@ -1,3 +1,9 @@
+## 1.23.0
+
+- **New: Simple terminals** for floor 7. The terminals turn all black, and only what you have to click is **green**. It works for all six: panes, same color, in order, starts with, select the color, and the melody
+- **You still click everything yourself.** The mod only paints over the menu, it never clicks and never stops a click
+- New tab **Terminals** under Dungeons: turn it off, or pick another color
+
 ## 1.22.0
 
 - **ADG Line goes step by step now**, from the first room of floor 7 to Necron. It tells you every single thing: run here, clear this, blow up the gate, wait here, leap to the Mage

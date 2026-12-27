@@ -46,6 +46,8 @@ public final class Settings {
 	public int adgColor = 0xFFFF9BE0;
 	/** The countdown to the pads in the Storm fight. */
 	public boolean padTimer = true;
+	public boolean terminals = true;
+	public int terminalColor = 0xFF22D64A;
 	/** The countdown to the Fire Freeze Staff. It is never up at the same time as the pads, so both share a place. */
 	public boolean freezeTimer = true;
 	/** Somebody in the party has not finished the floor before. */
@@ -153,6 +155,8 @@ public final class Settings {
 		adgClass = number(values, "adgClass", adgClass, 0, AdgGuide.Role.values().length);
 		adgColor = color(values, "adgColor", adgColor);
 		padTimer = Boolean.parseBoolean(values.getProperty("padTimer", "" + padTimer));
+		terminals = Boolean.parseBoolean(values.getProperty("terminals", "" + terminals));
+		terminalColor = color(values, "terminalColor", terminalColor);
 		freezeTimer = Boolean.parseBoolean(values.getProperty("freezeTimer", "" + freezeTimer));
 		freezeSlow = Boolean.parseBoolean(values.getProperty("freezeSlow", "" + freezeSlow));
 		padX = number(values, "padX", padX, 0, 10_000);
@@ -241,6 +245,8 @@ public final class Settings {
 		values.setProperty("adgClass", "" + adgClass);
 		values.setProperty("adgColor", ColorPicker.code(adgColor));
 		values.setProperty("padTimer", "" + padTimer);
+		values.setProperty("terminals", "" + terminals);
+		values.setProperty("terminalColor", ColorPicker.code(terminalColor));
 		values.setProperty("freezeTimer", "" + freezeTimer);
 		values.setProperty("freezeSlow", "" + freezeSlow);
 		values.setProperty("padX", "" + padX);
