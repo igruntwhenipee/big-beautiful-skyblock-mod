@@ -43,7 +43,9 @@ final class NextBest {
 				"Agatha's Power, Miria's Power, boosters, gem slots and Rosemary's shop. They are worth it, look into the Foraging Guide."),
 		COMBAT(Config.COMBAT_GUIDE, List.of("Stats & Equipment"), "Your Accessory Power. Endermen need a lot of it, look into the Combat Guide."),
 		DUNGEONS(Config.DUNGEON_GUIDE, List.of("Stats & Equipment"),
-				"Your Accessory Power and your Catacombs level. Get 250 Accessory Power before your first run, it matters more than any sword. Master Mode needs 800.");
+				"Your Accessory Power and your Catacombs level. Get 250 Accessory Power before your first run, it matters more than any sword."),
+		MASTER(Config.DUNGEON_GUIDE, List.of("Stats & Equipment", "Pets"),
+				"Your Accessory Power, your Catacombs level, and the stars and gems on your gear. Have 800 Accessory Power for M1, 1,000 for M4, 1,200 for M6 and 1,400 for M7.");
 
 		/** The tab with the guide that this follows. */
 		final String guide;
@@ -95,6 +97,16 @@ final class NextBest {
 
 	private static Goal of(String classes, Goal goal) {
 		return new Goal(goal.step, classes, goal.name, goal.needs, goal.cost, goal.gives, goal.done);
+	}
+
+	/** The same things as in another list, but for a later step. */
+	private static Stream<Goal> again(List<Goal> list, int step, String... names) {
+		return Stream.of(names).flatMap(name -> list.stream().filter(goal -> goal.name.equals(name)))
+				.map(goal -> new Goal(step, goal.classes, goal.name, goal.needs, goal.cost, goal.gives, goal.done));
+	}
+
+	private static Predicate<Profile> starred(String name) {
+		return profile -> profile.items.stream().anyMatch(item -> item.name().contains(name) && fiveStars(item));
 	}
 
 	private static Predicate<Profile> whole(String[] slots) {
@@ -320,6 +332,15 @@ final class NextBest {
 	private static final String[] GIANT = Stream.concat(Stream.of(BIG_SWORDS), Stream.of("giant cleaver")).toArray(String[]::new);
 	private static final String[] LEAPERS = {"aspect of the end", "aspect of the void", "hyperion"};
 
+	/** What all classes but the Mage wear, tanks too. Bad Skeleton Master Chestplates drop all the time, so only a starred one counts. */
+	private static final Predicate<Profile> NECRON = profile -> profile.has("necron's leggings")
+			&& (profile.has("necron's chestplate") || starred("skeleton master chestplate").test(profile));
+	private static final Pattern BOSS_HEAD = Pattern.compile("(golden|diamond) (bonzo|scarf|professor|thorn|livid|sadan|necron) head");
+	private static final Predicate<Profile> HEAD = profile -> profile.items.stream().anyMatch(item -> BOSS_HEAD.matcher(item.name()).find());
+	private static final Predicate<Profile> STORM = profile -> profile.has("storm's chestplate") && profile.has("storm's leggings") && profile.has("storm's boots", "maxor's boots");
+	private static final String BODY = "Necron's Chestplate and Leggings", BODY_GIVES = "The most damage, and it fits every class but Mage. Tanks wear it, too";
+	private static final String STORM_NAME = "Storm's Chestplate, Leggings and Boots";
+
 	private static final List<Goal> DUNGEONS_NORMAL = List.of(
 			item(1, "Wand of Healing", "Zombie Slayer 1", "bin:WAND_OF_HEALING", "Heals you", "wand of healing", "wand of mending", "wand of restoration", "wand of atonement"),
 			item(1, "Aspect of the End", "", "bin:ASPECT_OF_THE_END", "Gets you around, and out of trouble", LEAPERS),
@@ -352,12 +373,13 @@ final class NextBest {
 			of("B", item(4, "Bouquet of Lies", "Floor 6", "bin:BOUQUET_OF_LIES", "Clears rooms fast", "bouquet of lies", "terminator", "hyperion")),
 			item(5, "Jerry-chine Gun", "", "bin:JERRY_STAFF", "Throws you up to the ledges on floor 7", "jerry-chine gun", "bonzo's staff"),
 			item(5, "Wither Cloak Sword", "Floor 7", "bin:WITHER_CLOAK", "Survives lava and lightning", "wither cloak"),
-			of("BAH", goal(5, "Necron's Armor", "Floor 7", set("POWER_WITHER"), "The best damage armor", pieces(3, "necron"))),
-			of("M", goal(5, "Storm's Armor", "Floor 7", set("WISE_WITHER"), "The best armor for Mage", pieces(3, "storm"))),
-			of("T", goal(5, "Goldor's Armor", "Floor 7", set("TANK_WITHER"), "The best armor for Tank", pieces(3, "goldor"))),
+			of("BATH", goal(5, BODY, "Floor 7", "bin:POWER_WITHER_CHESTPLATE + bin:POWER_WITHER_LEGGINGS", BODY_GIVES, NECRON.or(pieces(3, "goldor")))),
+			of("BATH", item(5, "Maxor's Boots", "Floor 7", "bin:SPEED_WITHER_BOOTS", "Speed. Nearly everybody wears them instead of Necron's Boots", "maxor's boots")),
+			of("BATH", goal(5, "Necron's Helmet", "Floor 7", "bin:POWER_WITHER_HELMET", "Your helmet until you have a Golden Boss Head",
+					HEAD.or(profile -> profile.has("necron's helmet", "goldor's helmet", "reaper mask")))),
+			of("M", goal(5, STORM_NAME, "Floor 7", "bin:WISE_WITHER_CHESTPLATE + bin:WISE_WITHER_LEGGINGS + bin:WISE_WITHER_BOOTS", "The best armor for Mage, with your Wither Goggles", STORM)),
 			of("BA", item(5, "Terminator", "Enderman Slayer 7, Catacombs 27", "bin:TERMINATOR", "The goal for your class", "terminator")),
-			of("M", item(5, "Hyperion", "Floor 7", "bin:HYPERION", "The goal for your class", "hyperion")),
-			of("B", item(7, "Dark Claymore", "Master Mode 7", "bin:DARK_CLAYMORE", "A big sword from the last floor", "dark claymore")));
+			of("M", item(5, "Hyperion", "Floor 7", "bin:HYPERION", "The goal for your class", "hyperion", "astraea", "scylla", "valkyrie")));
 
 	private static final List<Goal> DUNGEONS_IRONMAN = List.of(
 			item(1, "Wand of Healing", "Zombie Slayer 1", "16 Revenant Flesh and a stick", "Heals you", "wand of healing", "wand of mending", "wand of restoration", "wand of atonement"),
@@ -383,13 +405,56 @@ final class NextBest {
 			item(4, "Soulweaver Gloves", "Floor 6", "Bedrock Chest on floor 6, about 1 in 49", "The gloves for everybody", "soulweaver gloves"),
 			item(5, "Wither Cloak Sword", "Floor 7", "Bedrock Chest on floor 7, about 1 in 18", "Survives lava and lightning", "wither cloak"),
 			item(5, "InfiniLeap", "", "25,000 Wither Essence at Malik", "Takes you to a teammate, and never runs out", "infinileap"),
-			of("BAH", goal(5, "Necron's Armor", "Floor 7", "Every piece: a Wither piece and 8 Diamante's Handles", "The best damage armor", pieces(3, "necron"))),
-			of("M", goal(5, "Storm's Armor", "Floor 7", "Every piece: a Wither piece and 8 L.A.S.R.'s Eyes", "The best armor for Mage", pieces(3, "storm"))),
-			of("T", goal(5, "Goldor's Armor", "Floor 7", "Every piece: a Wither piece and 8 Jolly Pink Rocks", "The best armor for Tank", pieces(3, "goldor"))),
+			of("BATH", goal(5, BODY, "Floor 7", "Every piece: a Wither piece and 8 Diamante's Handles", BODY_GIVES, NECRON.or(pieces(3, "goldor")))),
+			of("M", goal(5, STORM_NAME, "Floor 7", "Every piece: a Wither piece and 8 L.A.S.R.'s Eyes", "The best armor for Mage, with your Wither Goggles", STORM)),
 			of("BA", item(5, "Terminator", "Enderman Slayer 7", "1 Judgement Core, 3 Null Blades, 128 Tarantula Silk, 8 Tessellated Ender Pearls, 4 Braided Griffin Feathers", "The goal for your class", "terminator")),
-			of("M", item(5, "Hyperion", "Floor 7", "Necron's Handle, 24 Wither Catalysts, 8 L.A.S.R.'s Eyes", "The goal for your class", "hyperion")),
-			item(6, "Fire Freeze Staff", "", "5 Spell Powder from Mage Outlaws, 20 Wither Souls, a stick", "Freezes the Professor on Master Mode 3", "fire freeze staff"),
-			item(6, "Gyrokinetic Wand", "Enderman Slayer 6", "96 Null Ovoids, 30 Enchanted Eyes of Ender, 30 Enchanted Blaze Rods", "Pulls mobs together, for Master Mode 6", "gyrokinetic wand"));
+			of("M", item(5, "Hyperion", "Floor 7", "Necron's Handle, 24 Wither Catalysts, 8 L.A.S.R.'s Eyes", "The goal for your class", "hyperion", "astraea", "scylla", "valkyrie")));
+
+	private static final String JUJU = "Juju Shortbow", TERM_GIVES = "All classes but Mage shoot from Master Mode 4 on. Swords do too little there";
+	private static final Goal GOLDEN_HEAD = of("BATH", goal(6, "Golden Boss Head", "", "Free after 100 wins against one boss, in /collections. A master floor counts as 2",
+			"The best helmet. Twice as strong on the floor of its boss", HEAD));
+
+	/** From what players write in the forums and wear, not only from the wiki. Tanks wear Necron's, too: Goldor's has too little damage for clearing. */
+	private static final List<Goal> MASTER_NORMAL = Stream.of(
+			// Goldor's Armor is no longer good enough here.
+			Stream.of(of("BATH", goal(6, BODY, "Floor 7", "bin:POWER_WITHER_CHESTPLATE + bin:POWER_WITHER_LEGGINGS", BODY_GIVES, NECRON))),
+			again(DUNGEONS_NORMAL, 6, "Maxor's Boots", "Necron's Helmet", STORM_NAME, "Wither Goggles", "Wither Cloak Sword", "Dungeonbreaker", "Bonzo's Mask",
+					"Shadow Assassin Cloak", "Bone Necklace", "Soulweaver Gloves"),
+			Stream.of(of("BATH", item(6, "Adaptive Belt", "", "bin:ADAPTIVE_BELT", "The best belt for your class", "adaptive belt")),
+					of("M", item(6, "Implosion Belt", "", "bin:IMPLOSION_BELT", "The best belt for Mage", "implosion belt")),
+					of("BATH", item(6, JUJU, "Enderman Slayer 5, Catacombs 15", "bin:JUJU_SHORTBOW", "Good enough up to Master Mode 3", "juju shortbow", "terminator"))),
+			again(DUNGEONS_NORMAL, 6, "Hyperion"),
+			Stream.of(item(6, "Fire Freeze Staff", "", "bin:FIRE_FREEZE_STAFF", "Freezes the Professor on Master Mode 3", "fire freeze staff"),
+					GOLDEN_HEAD,
+					of("H", item(6, "Tribal Spear", "", "bin:TRIBAL_SPEAR", "Stuns Thorn on Master Mode 4. That is the Healer's job", "tribal spear", "bonemerang")),
+					of("T", goal(6, "Baby Yeti pet, legendary", "", "bin:PET-BABY_YETI-LEGENDARY", "Lets you survive in Necron's Armor", profile -> profile.pet("Baby Yeti", "legendary"))),
+					of("BATH", item(6, "Terminator", "Enderman Slayer 7, Catacombs 27", "bin:TERMINATOR", TERM_GIVES, "terminator")),
+					of("BATM", item(6, "Gyrokinetic Wand", "Enderman Slayer 6", "bin:GYROKINETIC_WAND", "Pulls mobs together, for Master Mode 4 to 6", "gyrokinetic wand")),
+					item(6, "Spirit Mask", "Master Mode 4, Catacombs 15", "bin:SPIRIT_MASK", "Saves you from one more death", "spirit mask"),
+					of("BATH", item(7, "Hyperion", "Floor 7", "bin:HYPERION", "Clears rooms and heals you. Many parties want it", "hyperion", "astraea", "scylla", "valkyrie")),
+					of("BAMH", goal(7, "Golden Dragon pet", "", "bin:PET-GOLDEN_DRAGON-LEGENDARY", "The strongest pet for damage", profile -> profile.pet("Golden Dragon", "legendary"))),
+					of("M", item(7, "Dark Claymore", "Master Mode 7", "bin:DARK_CLAYMORE", "The sword for left-click Mages", "dark claymore")),
+					of("BATH", goal(7, "Skeleton Master Chestplate", "", "Look for 50/50 quality, and put 5 stars on it", "Your special arrows never run out. A bit less damage than Necron's",
+							starred("skeleton master chestplate"))))).flatMap(goals -> goals).toList();
+
+	private static final List<Goal> MASTER_IRONMAN = Stream.of(
+			Stream.of(of("BATH", goal(6, BODY, "Floor 7", "Every piece: a Wither piece and 8 Diamante's Handles", BODY_GIVES, NECRON)),
+					of("BATH", item(6, "Maxor's Boots", "Floor 7", "Wither Boots and 8 Bigfoot's Bolas", "Speed. Nearly everybody wears them instead of Necron's Boots", "maxor's boots"))),
+			again(DUNGEONS_IRONMAN, 6, STORM_NAME, "Wither Goggles", "Wither Cloak Sword", "Dungeonbreaker", "Bonzo's Mask", "Bone Necklace", "Shadow Assassin Cloak", "Soulweaver Gloves", "Adaptive Belt"),
+			Stream.of(of("BATH", item(6, JUJU, "Enderman Slayer 5, Catacombs 15", "32 Null Ovoids, 192 Enchanted String, 32 Enchanted Eyes of Ender, 32 Enchanted Quartz Blocks",
+					"Good enough up to Master Mode 3", "juju shortbow", "terminator"))),
+			again(DUNGEONS_IRONMAN, 6, "Hyperion"),
+			Stream.of(item(6, "Fire Freeze Staff", "", "5 Spell Powder from Mage Outlaws, 20 Wither Souls, a stick", "Freezes the Professor on Master Mode 3", "fire freeze staff"),
+					GOLDEN_HEAD,
+					of("H", item(6, "Bonemerang", "Floor 4", "5 Spirit Bones, 10 Enchanted Bone Blocks, 15 Enchanted String", "Stuns Thorn on Master Mode 4. That is the Healer's job", "bonemerang", "tribal spear")),
+					of("T", goal(6, "Baby Yeti pet, legendary", "", "From Yetis you fish up at Jerry's Workshop", "Lets you survive in Necron's Armor", profile -> profile.pet("Baby Yeti", "legendary"))),
+					of("BATH", item(6, "Terminator", "Enderman Slayer 7", "1 Judgement Core, 3 Null Blades, 128 Tarantula Silk, 8 Tessellated Ender Pearls, 4 Braided Griffin Feathers", TERM_GIVES, "terminator")),
+					of("BATM", item(6, "Gyrokinetic Wand", "Enderman Slayer 6", "96 Null Ovoids, 30 Enchanted Eyes of Ender, 30 Enchanted Blaze Rods", "Pulls mobs together, for Master Mode 4 to 6", "gyrokinetic wand")),
+					item(6, "Spirit Mask", "Master Mode 4, Catacombs 15", "Obsidian Chest on Master Mode 4, about 1 in 289. 15M coins to take", "Saves you from one more death", "spirit mask"),
+					of("BATH", item(7, "Hyperion", "Floor 7", "Necron's Handle, 24 Wither Catalysts, 8 L.A.S.R.'s Eyes", "Clears rooms and heals you. Many parties want it", "hyperion", "astraea", "scylla", "valkyrie")),
+					of("M", item(7, "Dark Claymore", "Master Mode 7", "Master Mode 7, about 1 in 1,390. 150M coins to take", "The sword for left-click Mages", "dark claymore")),
+					of("BATH", goal(7, "Skeleton Master Chestplate", "", "From Skeleton Masters on Master Mode 7. Keep one with 50/50 quality, and put 5 stars on it",
+							"Your special arrows never run out. A bit less damage than Necron's", starred("skeleton master chestplate"))))).flatMap(goals -> goals).toList();
 
 	// ---- The page ----
 
@@ -399,6 +464,7 @@ final class NextBest {
 			case FORAGING -> ironman ? FORAGING_IRONMAN : FORAGING_NORMAL;
 			case COMBAT -> ironman ? COMBAT_IRONMAN : COMBAT_NORMAL;
 			case DUNGEONS -> ironman ? DUNGEONS_IRONMAN : DUNGEONS_NORMAL;
+			case MASTER -> ironman ? MASTER_IRONMAN : MASTER_NORMAL;
 		}).stream().filter(goal -> goal.classes.isEmpty() || goal.classes.contains(letter)).toList();
 	}
 

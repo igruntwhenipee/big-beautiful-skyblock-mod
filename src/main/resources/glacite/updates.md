@@ -1,3 +1,10 @@
+## 1.25.0
+
+- **Dungeon upgrades have two big buttons now: Regular and Master Mode.** Each one has its own list for Normal and Ironman
+- **The gear players really wear:** Tanks get Necron's Armor now, not Goldor's. Everybody but Mage gets Maxor's Boots and a Golden Boss Head
+- **New on the Master Mode list:** Golden Boss Head, Spirit Mask, Skeleton Master Chestplate, Gyrokinetic Wand, Fire Freeze Staff, and pets
+- **The Dungeon Guide** has a new part for Master Mode: what players wear there
+
 ## 1.24.0
 
 - **Better tree routes:** Fig (22 trees), Mangrove (20) and Helix (26), in the order of **M2AT's** routes from Waypointer. The first tree has grown back when you come around again. You can go back to the old round with **Route** in the Tree Route tab

@@ -49,9 +49,11 @@ Every piece is a **Wither** piece and **8** of the same giant drop:
 
 | Armor | Giant drop | For |
 | --- | --- | --- |
-| **Necron's** | Diamante's Handle | Berserk and Archer |
+| **Necron's** | Diamante's Handle | Everybody but Mage |
 | **Storm's** | L.A.S.R.'s Eye | Mage |
-| **Goldor's** | Jolly Pink Rock | Tank |
+
+- **Tanks wear Necron's, too.** It clears rooms much faster, and it fits four classes, so you buy only one set. Goldor's Armor takes more hits. It is fine for a new Tank on floor 7, but most players skip it.
+- Swap the boots for **Maxor's Boots**: they are fast. The helmet makes way for a **Golden Boss Head**, free after 100 wins against one boss, in `/collections`.
 
 | Wither piece | Free after | In a Bedrock Chest |
 | --- | --- | --- |
@@ -71,4 +73,4 @@ Every piece is a **Wither** piece and **8** of the same giant drop:
 
 - **Necron's Handle** is 1 in 937 Bedrock Chests and costs 100M coins to take. **Set the RNG meter to it on your first floor 7 run**, and never change it.
 
-> **Done when:** you killed Necron and wear your class's Wither Armor.
+> **Done when:** you killed Necron and wear Necron's or Storm's Armor.

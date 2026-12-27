@@ -60,7 +60,7 @@ class NextBestTest {
 
 		own("Withered Hyperion \u272a\u272a\u272a\u272a\u272a", "Storm's Helmet", "Storm's Chestplate", "Storm's Leggings", "Storm's Boots");
 		List<String> mage = missing(Skill.DUNGEONS, MAGE, UNKNOWN);
-		for (String done : List.of("Dreadlord Sword", "Spirit Sceptre", "Dark Goggles", "Wither Goggles", "Wise Dragon Armor", "Necromancer Lord Armor", "Storm's Armor", "Hyperion"))
+		for (String done : List.of("Dreadlord Sword", "Spirit Sceptre", "Dark Goggles", "Wither Goggles", "Wise Dragon Armor", "Necromancer Lord Armor", "Storm's Chestplate, Leggings and Boots", "Hyperion"))
 			assertFalse(mage.contains(done), done);
 		assertTrue(mage.contains("Bonzo's Mask"));
 	}
@@ -103,7 +103,30 @@ class NextBestTest {
 	void everyClassHasItsOwnGear() {
 		assertTrue(missing(Skill.DUNGEONS, BERSERK, UNKNOWN).contains("Giant Cleaver"));
 		assertTrue(missing(Skill.DUNGEONS, ARCHER, UNKNOWN).contains("Juju Shortbow") && !missing(Skill.DUNGEONS, ARCHER, UNKNOWN).contains("Giant Cleaver"));
-		assertTrue(missing(Skill.DUNGEONS, TANK, UNKNOWN).contains("Goldor's Armor") && !missing(Skill.DUNGEONS, TANK, UNKNOWN).contains("Necron's Armor"));
+		// Players don't buy Goldor's Armor any more. Who has it may keep it on the regular floors.
+		String necron = "Necron's Chestplate and Leggings";
+		for (int i = 0; i < NextBest.CLASSES.size(); i++) for (Skill skill : List.of(Skill.DUNGEONS, Skill.MASTER)) {
+			List<String> all = missing(skill, i, UNKNOWN);
+			assertFalse(all.toString().contains("Goldor"), all.toString());
+			assertEquals(i != MAGE, all.contains(necron) && all.contains("Maxor's Boots"));
+			assertEquals(i == MAGE, all.contains("Storm's Chestplate, Leggings and Boots"));
+		}
+		own("Goldor's Helmet", "Goldor's Chestplate", "Goldor's Leggings", "Goldor's Boots");
+		assertFalse(missing(Skill.DUNGEONS, TANK, UNKNOWN).contains(necron));
+		assertTrue(missing(Skill.MASTER, TANK, UNKNOWN).contains(necron));
+	}
+
+	@Test
+	void masterModeKnowsTheSetPlayersWear() {
+		own("Ancient Diamond Sadan Head", "Skeleton Master Chestplate", "Ancient Necron's Leggings", "Necrotic Maxor's Boots", "Juju Shortbow");
+		String necron = "Necron's Chestplate and Leggings";
+		assertTrue(missing(Skill.MASTER, ARCHER, UNKNOWN).contains(necron), "A bad chestplate is not enough");
+		own("Ancient Diamond Sadan Head", "Skeleton Master Chestplate \u272a\u272a\u272a\u272a\u272a", "Ancient Necron's Leggings", "Necrotic Maxor's Boots", "Juju Shortbow");
+		List<String> left = missing(Skill.MASTER, ARCHER, UNKNOWN);
+		for (String done : List.of(necron, "Maxor's Boots", "Necron's Helmet", "Golden Boss Head", "Skeleton Master Chestplate", "Juju Shortbow")) assertFalse(left.contains(done), done);
+		assertTrue(left.containsAll(List.of("Terminator", "Spirit Mask", "Gyrokinetic Wand")) && !left.contains("Dark Claymore"), left.toString());
+		assertFalse(missing(Skill.DUNGEONS, ARCHER, UNKNOWN).contains("Gyrokinetic Wand"));
+		assertTrue(missing(Skill.MASTER, MAGE, UNKNOWN).containsAll(List.of("Dark Claymore", "Implosion Belt")));
 	}
 
 	@Test

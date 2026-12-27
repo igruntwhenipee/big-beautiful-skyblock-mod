@@ -3,15 +3,30 @@
 ## 1. Before you start
 - Finish floor 7 and reach Catacombs 24.
 - **800 Accessory Power**, and 1,000 or more from M4 on.
-- Wither Armor with stars, a Wither Cloak Sword, a Dungeonbreaker, a Spirit Mask or Bonzo's Mask.
+- Necron's or Storm's Armor with stars, a Wither Cloak Sword, a Dungeonbreaker, a Spirit Mask or Bonzo's Mask.
 - A Juju Shortbow is enough up to M3. After that you want a Terminator.
-- **Tank** is the cheapest class here. **Don't play Mage** unless you are very rich.
+- **Don't play Mage** unless you are very rich.
 
 A master floor counts as **two** normal runs for the boss collection. You need all secrets on every floor.
 
 - **Double kills help you most:** the free Wither, Shadow Assassin and Necromancer Lord pieces come in half the runs.
 
-## 2. The floors in the best order
+## 2. What players wear here
+
+| | Everybody but Mage, Tank too | Mage |
+| --- | --- | --- |
+| **Helmet** | Golden or Diamond Head of the floor's boss | Wither Goggles to clear, Storm's Helmet or a Diamond Head for the boss |
+| **Chestplate** | Necron's, or a Skeleton Master with 50/50 quality | Storm's |
+| **Leggings** | Necron's | Storm's |
+| **Boots** | Maxor's | Storm's |
+| **Weapon** | Terminator | Hyperion, later a Dark Claymore |
+
+- **Almost nobody wears Goldor's Armor here.** A Tank has to clear rooms, too. In Necron's Armor take a legendary **Baby Yeti** pet for the boss.
+- A **Skeleton Master Chestplate** does a bit less damage, but your special arrows never run out.
+- No head yet? Wear a Spirit Mask or Necron's Helmet.
+- The **Dungeon Next Best Upgrade** tab has a **Master Mode** button. It tells you what to get next.
+
+## 3. The floors in the best order
 | Floor | You may enter | It goes well from | Why go |
 | --- | --- | --- | --- |
 | **M1**, **M2** | 24, 26 | 30 | Once, to get on. Bonzo and Scarf Shards for sure |
@@ -22,7 +37,7 @@ A master floor counts as **two** normal runs for the boss collection. You need a
 
 - To enter a floor you have to finish the one before. Most people do M4 once with help, then stay on M5.
 
-## 3. What changes
+## 4. What changes
 
 | Floor | Do this |
 | --- | --- |
@@ -35,7 +50,7 @@ A master floor counts as **two** normal runs for the boss collection. You need a
 
 - **Fire Freeze Staff:** 5 Spell Powder from Mage Outlaws, 20 Wither Souls and a stick. **Gyrokinetic Wand:** Enderman Slayer 6.
 
-## 4. What to take
+## 5. What to take
 
 | Drop | Floor |
 | --- | --- |

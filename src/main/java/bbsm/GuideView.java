@@ -58,7 +58,7 @@ final class GuideView {
 	private static final int EXPLAINED = 0xB3FFFFFF;
 	static final int LINE = 11;
 	private static final int PADDING = 8, INDENT = 10;
-	private static final int ENTRY_HEIGHT = 24, PROFILE_HEIGHT = 20, GAP = 4;
+	private static final int ENTRY_HEIGHT = 24, PROFILE_HEIGHT = 20, FLOORS_HEIGHT = 34, GAP = 4;
 	private static final int CELL_PADDING = 5, ARROW = 9;
 	/** The table with this in its first cell has rows that fold out, see {@link LiveNote#details}. */
 	private static final String FOLDS = "Method";
@@ -355,15 +355,21 @@ final class GuideView {
 	 *
 	 * @param skill null for mining
 	 */
-	private void layOutNext(Skill skill) {
+	private void layOutNext(Skill opened) {
+		Skill skill = opened == Skill.DUNGEONS && settings.upgradeMaster ? Skill.MASTER : opened;
 		boolean hasKey = !settings.skyCryptKey.isEmpty(), fromSkyCrypt = skyCrypt.profile() != null;
 		Profile profile = fromSkyCrypt ? skyCrypt.profile() : skill == null ? gear.profile(settings.guideIronman) : gear.anyProfile(settings.guideIronman);
+		if (opened == Skill.DUNGEONS) {
+			floors("Regular", "Floors 1 to 7", 0, false);
+			floors("Master Mode", "M1 to M7", (width + GAP) / 2, true);
+			height += FLOORS_HEIGHT + GAP;
+		}
 		if (!fromSkyCrypt) {
 			profile("Normal", 0, false);
 			profile("Ironman", (width + GAP) / 2, true);
 			height += PROFILE_HEIGHT;
 		}
-		if (skill == Skill.DUNGEONS) {
+		if (opened == Skill.DUNGEONS) {
 			entry("people", null, "My class", () -> NextBest.CLASSES.get(settings.upgradeClass) + ", click to change", () -> {
 				settings.upgradeClass = (settings.upgradeClass + 1) % NextBest.CLASSES.size();
 				turned.run();
@@ -412,6 +418,20 @@ final class GuideView {
 	private static String clock(long time) {
 		return DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).format(Instant.ofEpochMilli(time).atZone(ZoneId.systemDefault()))
 				.replace('\u202F', ' ');
+	}
+
+	/** One of the two big buttons above everything else on the page of dungeon upgrades. */
+	private void floors(String name, String under, int left, boolean master) {
+		int buttonWidth = (width - GAP) / 2;
+		pieces.add(new Piece(left, height, buttonWidth, FLOORS_HEIGHT, (graphics, x, y, hovered) -> {
+			boolean chosen = settings.upgradeMaster == master;
+			Look.frame(graphics, x, y, buttonWidth, FLOORS_HEIGHT, Look.MEDIUM, chosen ? Look.CONTROL : hovered ? Look.CARD_HOVER : Look.CARD, chosen ? Look.first() : Look.CARD_EDGE);
+			Look.centered(graphics, name, x + buttonWidth / 2, y + 8, chosen ? Look.first() : hovered ? Look.TEXT : Look.SOFT, true);
+			Look.centered(graphics, under, x + buttonWidth / 2, y + 21, Look.SOFT, false);
+		}, () -> {
+			settings.upgradeMaster = master;
+			turned.run();
+		}));
 	}
 
 	/** One of the two buttons above the list. */

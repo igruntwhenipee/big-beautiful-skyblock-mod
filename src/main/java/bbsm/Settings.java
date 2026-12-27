@@ -110,6 +110,8 @@ public final class Settings {
 	public boolean guideIronman = false;
 	/** For the dungeon upgrades, a place in {@link NextBest#CLASSES}. */
 	public int upgradeClass = 0;
+	/** Whether the dungeon upgrades are those for Master Mode. */
+	public boolean upgradeMaster = false;
 	/** In the list of shards: only those the player does not have yet. */
 	public boolean hideOwnedShards = false;
 	/** The player's own key for SkyCrypt, or empty. Never show or log it. */
@@ -201,6 +203,7 @@ public final class Settings {
 		guideFolder = values.getProperty("guideFolder", guideFolder).trim();
 		guideIronman = Boolean.parseBoolean(values.getProperty("guideIronman", "" + guideIronman));
 		upgradeClass = number(values, "upgradeClass", upgradeClass, 0, NextBest.CLASSES.size() - 1);
+		upgradeMaster = Boolean.parseBoolean(values.getProperty("upgradeMaster", "" + upgradeMaster));
 		hideOwnedShards = Boolean.parseBoolean(values.getProperty("hideOwnedShards", "" + hideOwnedShards));
 		skyCryptKey = values.getProperty("skyCryptKey", "").trim();
 		if (!SkyCrypt.isKey(skyCryptKey)) skyCryptKey = "";
@@ -288,6 +291,7 @@ public final class Settings {
 		values.setProperty("guideFolder", guideFolder);
 		values.setProperty("guideIronman", "" + guideIronman);
 		values.setProperty("upgradeClass", "" + upgradeClass);
+		values.setProperty("upgradeMaster", "" + upgradeMaster);
 		values.setProperty("hideOwnedShards", "" + hideOwnedShards);
 		values.setProperty("skyCryptKey", skyCryptKey);
 		Files.createDirectories(file.getParent());

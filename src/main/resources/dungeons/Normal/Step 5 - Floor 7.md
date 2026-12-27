@@ -50,12 +50,13 @@ After the last one, run into the core and kill him. How to solve them: [[Extra -
 
 | Get | Chestplate | For |
 | --- | --- | --- |
-| **Necron's Armor** | 20.4M%%=bin:POWER_WITHER_CHESTPLATE%% | Berserk and Archer |
+| **Necron's Armor** | 20.4M%%=bin:POWER_WITHER_CHESTPLATE%% | Everybody but Mage |
 | **Storm's Armor** | 27.9M%%=bin:WISE_WITHER_CHESTPLATE%% | Mage |
-| **Goldor's Armor** | 10.9M%%=bin:TANK_WITHER_CHESTPLATE%% | Tank |
 
+- **Tanks wear Necron's, too.** It clears rooms much faster, and it fits four classes, so you buy only one set. Goldor's Armor takes more hits. It is fine for a new Tank on floor 7, but most players skip it.
+- Swap the boots for **Maxor's Boots**: they are fast. The helmet makes way for a **Golden Boss Head**, free after 100 wins against one boss, in `/collections`.
 - **Terminator**, 370.0M%%=bin:TERMINATOR%%: Enderman Slayer 7 and Catacombs 27. The goal for Archer and Berserk.
 - **Hyperion**, 502.0M%%=bin:HYPERION%%: the goal for Mage.
 - **Necron's Handle**, 413.0M%%=bin:NECRON_HANDLE%%: 1 in 937 Bedrock Chests. Set your RNG meter to it.
 
-> **Done when:** you killed Necron and wear your class's Wither Armor.
+> **Done when:** you killed Necron and wear Necron's or Storm's Armor.

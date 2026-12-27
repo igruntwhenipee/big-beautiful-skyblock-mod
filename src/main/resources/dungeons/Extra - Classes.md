@@ -32,8 +32,8 @@ Every class goes to level 50. You also get some XP for the classes of your teamm
 
 - You take 80% of the damage of everybody within 30 blocks. **Stay close to them.**
 - **Castle of Stone:** 70% less damage for 20 seconds.
-- Clear rooms in damage gear, and change for the boss.
-- **Pets:** Turtle first, Blue Whale later.
+- Wear damage gear like the others: Necron's Armor and Maxor's Boots. Most Tanks don't buy Goldor's Armor.
+- **Pets:** Turtle first, Blue Whale later. With Necron's Armor a legendary Baby Yeti.
 
 ## Healer
 
