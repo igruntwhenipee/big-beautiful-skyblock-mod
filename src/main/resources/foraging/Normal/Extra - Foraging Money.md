@@ -18,7 +18,7 @@ Sold at once at the Bazaar as enchanted logs, before tax.
 - **Good players make far more.** On the Foraging Islands Discord they say about 34 million an hour early on. With the best gear it is 70 to 90 million, at 12 to 15 trees a minute.
 - So after gear, a good route counts most: an empty lobby, a fixed round of trees, and teleporting instead of walking.
 - **Use the weather.** In Moonglade it changes every hour from :35 to :55. Every third time is a Thunderstorm: 25 Fortune and 10% more Forest Whispers.
-- **Stay in one round.** `/bbsm`, **Tree Route** leads you around 17 trees. When you finish, the first one is back.
+- **Stay in one round.** `/bbsm`, **Tree Route** leads you around 20 to 26 trees, on a route by M2AT. When you finish, the first one is back.
 - **Figs from 234 Sweep, helix from about 600.** On figs more Sweep earns nothing more, on helix every step does.
 - Trees in The Park pay very little. Leave them once you are Foraging 12.
 

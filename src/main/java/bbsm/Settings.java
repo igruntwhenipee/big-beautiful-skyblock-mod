@@ -35,6 +35,8 @@ public final class Settings {
 	/** Which trees to cut in the Moonglade Marsh. */
 	public boolean mangrove = false;
 	public int treeRound = 17;
+	/** Whether to follow the published tree routes. */
+	public boolean treeRoute = true;
 	/** Count what an NPC pays instead of the Bazaar. */
 	public boolean npcPrices = false;
 	public int moneyX = 8;
@@ -147,6 +149,7 @@ public final class Settings {
 		trees = Boolean.parseBoolean(values.getProperty("trees", "" + trees));
 		mangrove = Boolean.parseBoolean(values.getProperty("mangrove", "" + mangrove));
 		treeRound = number(values, "treeRound", treeRound, 5, 45);
+		treeRoute = Boolean.parseBoolean(values.getProperty("treeRoute", "" + treeRoute));
 		treeColor = color(values, "treeColor", treeColor);
 		npcPrices = Boolean.parseBoolean(values.getProperty("npcPrices", "" + npcPrices));
 		moneyX = number(values, "moneyX", moneyX, 0, 10_000);
@@ -237,6 +240,7 @@ public final class Settings {
 		values.setProperty("trees", "" + trees);
 		values.setProperty("mangrove", "" + mangrove);
 		values.setProperty("treeRound", "" + treeRound);
+		values.setProperty("treeRoute", "" + treeRoute);
 		values.setProperty("treeColor", ColorPicker.code(treeColor));
 		values.setProperty("npcPrices", "" + npcPrices);
 		values.setProperty("moneyX", "" + moneyX);

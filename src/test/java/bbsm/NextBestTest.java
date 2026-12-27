@@ -65,6 +65,40 @@ class NextBestTest {
 		assertTrue(mage.contains("Bonzo's Mask"));
 	}
 
+	/** A player with 10 star Storm's armor was told to get Shadow Assassin Armor. */
+	@Test
+	void theBestArmorOfAnotherClassIsStillBetter() {
+		own("Necrotic Wither Goggles", "Loving Storm's Chestplate \u272a\u272a\u272a\u272a\u272a\u278d", "Necrotic Storm's Leggings", "Necrotic Storm's Boots",
+				"Ancient Diamond Necron Head", "Heroic Hyperion", "Blended Implosion Belt");
+		for (int i = 0; i < NextBest.CLASSES.size(); i++) {
+			List<String> left = missing(Skill.DUNGEONS, i, UNKNOWN);
+			for (String done : List.of("Shadow Assassin Armor", "Old Dragon Armor", "Unstable Dragon Armor", "Necromancer Lord Armor", "Tarantula Helmet", "Zombie's Heart"))
+				assertFalse(left.contains(done), NextBest.CLASSES.get(i) + ": " + done);
+			assertEquals(i != MAGE, left.contains("Adaptive Belt"));
+		}
+		List<String> combat = missing(Skill.COMBAT, BERSERK, UNKNOWN);
+		for (String done : List.of("Recluse Fang", "Tarantula Fang", "Edible Mace", "Shaman Sword", "Mastiff Armor", "Tarantula Helmet")) assertFalse(combat.contains(done), done);
+		assertTrue(combat.contains("Voidwalker Katana"));
+	}
+
+	/** The menu scrolls, and the core is not on the first screen. */
+	@Test
+	void doesNotAskForACoreItHasNotSeen() {
+		List<Gear.Thing> tiers = java.util.stream.IntStream.rangeClosed(6, 10).mapToObj(i -> new Gear.Thing("\u00a7aTier " + i, List.of())).toList();
+		gear.readThings("Heart of the Mountain", tiers);
+		assertFalse(mining().contains("Core of the Mountain"), mining());
+		assertTrue(gear.toOpen().toString().contains("Heart of the Mountain"));
+		gear.readThings("Heart of the Mountain", List.of(new Gear.Thing("\u00a7aCore of the Mountain", List.of("\u00a77Level 7"))));
+		assertFalse(gear.toOpen().toString().contains("Heart of the Mountain"));
+		assertTrue(mining().contains("Core of the Mountain 10") && !mining().contains("Core of the Mountain 7") && !mining().contains("Core of the Mountain 3"), mining());
+		gear.readThings("Heart of the Mountain", List.of(new Gear.Thing("\u00a7cCore of the Mountain", List.of("\u00a77Level 1"))));
+		assertTrue(mining().contains("Core of the Mountain 3"), mining());
+	}
+
+	private String mining() {
+		return Upgrades.missing(gear.profile(false), new Prices()).stream().map(Upgrades.Upgrade::name).toList().toString();
+	}
+
 	@Test
 	void everyClassHasItsOwnGear() {
 		assertTrue(missing(Skill.DUNGEONS, BERSERK, UNKNOWN).contains("Giant Cleaver"));

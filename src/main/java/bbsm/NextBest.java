@@ -22,6 +22,9 @@ final class NextBest {
 	private static final String[] CLEAVERS = {"super cleaver", "hyper cleaver", "giant cleaver"},
 			BIG_SWORDS = {"bouquet of lies", "giant's sword", "dark claymore", "hyperion", "valkyrie", "scylla", "astraea", "terminator"};
 	private static final String[] GOOD_ARMOR = {"dragon", "shadow assassin", "final destination", "mastiff", "necron", "storm", "goldor", "maxor"};
+	private static final String[] WITHER = {"necron", "storm", "goldor", "maxor"};
+	/** These kill the lower slayer bosses without any help. */
+	private static final String[] TOP = {"hyperion", "valkyrie", "scylla", "astraea", "dark claymore"};
 	/** One name for every slot of an armor whose pieces have names of their own, with what replaces it. */
 	private static final String[] CANOPY = {"canopy mask,fig cap,helix helmet", "canopy shirt,figmail,helix chestplate",
 			"canopy pants,fig trousers,helix leggings", "canopy sandals,fig striders,helix boots"},
@@ -96,6 +99,15 @@ final class NextBest {
 
 	private static Predicate<Profile> whole(String[] slots) {
 		return profile -> Stream.of(slots).allMatch(slot -> profile.has(slot.split(",")));
+	}
+
+	/** Whatever class it is for, wither armor beats all armor before it. */
+	private static Predicate<Profile> orWither(String... sets) {
+		return pieces(3, sets).or(pieces(3, WITHER));
+	}
+
+	private static String[] orTop(String... names) {
+		return Stream.concat(Stream.of(names), Stream.of(TOP)).toArray(String[]::new);
 	}
 
 	private static Predicate<Profile> pieces(int count, String... sets) {
@@ -227,7 +239,8 @@ final class NextBest {
 
 	private static final String[] ALL_SWORDS = {"undead sword", "revenant falchion", "reaper falchion", "halberd of the shredded", "aspect of the dragons", "hyper cleaver", "giant cleaver",
 			"hyperion", "valkyrie", "dark claymore"};
-	private static final Predicate<Profile> TARANTULA = profile -> profile.has("tarantula helmet", "necron's helmet");
+	private static final Predicate<Profile> TARANTULA = profile -> profile.has("tarantula helmet") || Stream.of(WITHER)
+			.anyMatch(lord -> profile.has(lord + "'s helmet", lord + " head"));
 
 	/** The big swords come last, because the next slayer does not need them. */
 	private static final List<Goal> COMBAT_NORMAL = List.of(
@@ -238,15 +251,15 @@ final class NextBest {
 			item(1, "Wand of Mending", "Zombie Slayer 3", "bin:WAND_OF_MENDING", "Heals you more", "wand of mending", "wand of restoration", "wand of atonement"),
 			item(1, "Reaper Falchion", "Zombie Slayer 6", "bin:REAPER_SWORD", "200% more damage to zombies, 45 Combat Wisdom", "reaper falchion", "halberd of the shredded"),
 			item(2, "Artisanal Shortbow", "Combat 4", "bin:ARTISANAL_SHORTBOW", "For the egg sacs of the spider boss", "shortbow", "terminator"),
-			item(2, "Recluse Fang", "Spider Slayer 2", "bin:RECLUSE_FANG", "150% more damage to spiders, and it cuts webs", "recluse fang", "tarantula fang", "scorpion foil", "sting"),
+			item(2, "Recluse Fang", "Spider Slayer 2", "bin:RECLUSE_FANG", "150% more damage to spiders, and it cuts webs", orTop("recluse fang", "tarantula fang", "scorpion foil", "sting")),
 			item(2, "Spider Shortbow", "Spider Slayer 3", "bin:SCORPION_BOW", "Double damage to egg sacs", "spider shortbow", "juju shortbow", "terminator"),
 			goal(2, "Tarantula Helmet", "Spider Slayer 4", "bin:TARANTULA_HELMET", "Better than almost every other helmet here", TARANTULA),
-			item(2, "Tarantula Fang", "Spider Slayer 4", "bin:TARANTULA_FANG", "200% more damage to spiders", "tarantula fang", "scorpion foil", "sting"),
+			item(2, "Tarantula Fang", "Spider Slayer 4", "bin:TARANTULA_FANG", "200% more damage to spiders", orTop("tarantula fang", "scorpion foil", "sting")),
 			item(3, "Radiant Power Orb", "Wolf Slayer 2", "bin:RADIANT_POWER_ORB", "Heals you", "radiant power orb", "mana flux", "overflux", "plasmaflux"),
-			item(3, "Edible Mace", "Wolf Slayer 2", "bin:EDIBLE_MACE", "50% more damage to wolves, 20% less damage taken", "edible mace", "shaman sword", "pooch sword"),
-			item(3, "Shaman Sword", "Wolf Slayer 4", "bin:SHAMAN_SWORD", "100% more damage to wolves", "shaman sword", "pooch sword"),
+			item(3, "Edible Mace", "Wolf Slayer 2", "bin:EDIBLE_MACE", "50% more damage to wolves, 20% less damage taken", orTop("edible mace", "shaman sword", "pooch sword")),
+			item(3, "Shaman Sword", "Wolf Slayer 4", "bin:SHAMAN_SWORD", "100% more damage to wolves", orTop("shaman sword", "pooch sword")),
 			item(3, "Mana Flux Power Orb", "Wolf Slayer 4", "bin:MANA_FLUX_POWER_ORB", "Heals more, and gives Strength", "mana flux", "overflux", "plasmaflux"),
-			goal(3, "Mastiff Armor", "Wolf Slayer 5", set("MASTIFF"), "Enough health for tier 4", whole(MASTIFF)),
+			goal(3, "Mastiff Armor", "Wolf Slayer 5", set("MASTIFF"), "Enough health for tier 4", whole(MASTIFF).or(pieces(3, WITHER))),
 			item(4, "Wand of Atonement", "Zombie Slayer 7", "bin:WAND_OF_ATONEMENT", "The best healing wand, for every slayer", "wand of atonement"),
 			item(5, "Voidwalker Katana", "", "bin:VOIDWALKER_KATANA", "150% more damage to endermen", "voidwalker", "voidedge", "vorpal", "atomsplit"),
 			item(5, "Voidedge Katana", "Enderman Slayer 3", "bin:VOIDEDGE_KATANA", "200% more, and Soulcry", "voidedge", "vorpal", "atomsplit"),
@@ -257,8 +270,8 @@ final class NextBest {
 					daggers("firedust", "kindlebane", "pyrochaos").and(daggers("twilight", "mawdredge", "deathripper"))),
 			goal(6, "Kindlebane and Mawdredge Dagger", "Blaze Slayer 4", "bin:BURSTFIRE_DAGGER + bin:BURSTMAW_DAGGER", "The same, stronger",
 					daggers("kindlebane", "pyrochaos").and(daggers("mawdredge", "deathripper"))),
-			item(6, "Scorpion Foil", "Spider Slayer 6", "bin:SCORPION_FOIL", "250% more damage to spiders", "scorpion foil", "sting"),
-			item(6, "Pooch Sword", "Wolf Slayer 6", "bin:POOCH_SWORD", "200% more damage to wolves", "pooch sword"),
+			item(6, "Scorpion Foil", "Spider Slayer 6", "bin:SCORPION_FOIL", "250% more damage to spiders", orTop("scorpion foil", "sting")),
+			item(6, "Pooch Sword", "Wolf Slayer 6", "bin:POOCH_SWORD", "200% more damage to wolves", orTop("pooch sword")),
 			item(6, "Halberd of the Shredded", "Zombie Slayer 8", "bin:AXE_OF_THE_SHREDDED", "For the tier 5 zombie", "halberd of the shredded"),
 			goal(6, "Pyrochaos and Deathripper Dagger", "Blaze Slayer 6", "bin:HEARTFIRE_DAGGER + bin:HEARTMAW_DAGGER", "The strongest daggers", daggers("pyrochaos").and(daggers("deathripper"))),
 			item(6, "Sting", "Spider Slayer 8", "bin:STING", "For the tier 5 spider", "sting"));
@@ -273,13 +286,13 @@ final class NextBest {
 			item(1, "Revenant Falchion", "Zombie Slayer 3", "Undead Sword, 1 Undead Catalyst, 1 Crystallized Heart", "150% more damage to zombies", "revenant falchion", "reaper falchion", "halberd of the shredded"),
 			item(1, "Reaper Falchion", "Zombie Slayer 6", "Revenant Falchion, 1 Revenant Catalyst, 1 Revived Heart", "200% more damage to zombies", "reaper falchion", "halberd of the shredded"),
 			item(2, "Artisanal Shortbow", "Combat 4", "600 coins from the Weaponsmith", "For the egg sacs of the spider boss", "shortbow", "terminator"),
-			item(2, "Recluse Fang", "Spider Slayer 2", "Spider Sword, 16 Tarantula Webs, 1 Spider Catalyst", "150% more damage to spiders, and it cuts webs", "recluse fang", "tarantula fang", "scorpion foil", "sting"),
+			item(2, "Recluse Fang", "Spider Slayer 2", "Spider Sword, 16 Tarantula Webs, 1 Spider Catalyst", "150% more damage to spiders, and it cuts webs", orTop("recluse fang", "tarantula fang", "scorpion foil", "sting")),
 			goal(2, "Tarantula Helmet", "Spider Slayer 4", "3 Tarantula Silk, 128 Enchanted Iron", "Better than almost every other helmet here", TARANTULA),
-			item(2, "Tarantula Fang", "Spider Slayer 4", "Recluse Fang, 16 Tarantula Silk, 1 Tarantula Catalyst", "200% more damage to spiders", "tarantula fang", "scorpion foil", "sting"),
+			item(2, "Tarantula Fang", "Spider Slayer 4", "Recluse Fang, 16 Tarantula Silk, 1 Tarantula Catalyst", "200% more damage to spiders", orTop("tarantula fang", "scorpion foil", "sting")),
 			item(3, "Radiant Power Orb", "Wolf Slayer 2", "16 Wolf Teeth, 8 Enchanted Emeralds", "Heals you", "radiant power orb", "mana flux", "overflux", "plasmaflux"),
-			item(3, "Edible Mace", "Wolf Slayer 2", "32 Wolf Teeth, 18 Enchanted Raw Mutton", "50% more damage to wolves, 20% less damage taken", "edible mace", "shaman sword", "pooch sword"),
-			item(3, "Shaman Sword", "Wolf Slayer 4", "Edible Mace, 2 Golden Teeth, 64 Enchanted Iron", "100% more damage to wolves", "shaman sword", "pooch sword"),
-			goal(3, "Mastiff Armor", "Wolf Slayer 5", "Armor of the Pack, 16 Golden Teeth, 256 Enchanted Fig Logs, 128 Enchanted Gold, 128 Enchanted Diamonds", "Enough health for tier 4", whole(MASTIFF)),
+			item(3, "Edible Mace", "Wolf Slayer 2", "32 Wolf Teeth, 18 Enchanted Raw Mutton", "50% more damage to wolves, 20% less damage taken", orTop("edible mace", "shaman sword", "pooch sword")),
+			item(3, "Shaman Sword", "Wolf Slayer 4", "Edible Mace, 2 Golden Teeth, 64 Enchanted Iron", "100% more damage to wolves", orTop("shaman sword", "pooch sword")),
+			goal(3, "Mastiff Armor", "Wolf Slayer 5", "Armor of the Pack, 16 Golden Teeth, 256 Enchanted Fig Logs, 128 Enchanted Gold, 128 Enchanted Diamonds", "Enough health for tier 4", whole(MASTIFF).or(pieces(3, WITHER))),
 			item(3, "Mana Flux Power Orb", "Wolf Slayer 4", "Radiant Power Orb, 32 Golden Teeth, 4 Enchanted Lapis Blocks", "Heals more, and gives Strength", "mana flux", "overflux", "plasmaflux"),
 			item(4, "Wand of Restoration", "Zombie Slayer 6", "Wand of Mending, 16 Revenant Viscera, 64 Enchanted Dark Oak Logs", "Heals you more", "wand of restoration", "wand of atonement"),
 			item(4, "Wand of Atonement", "Zombie Slayer 7", "Wand of Restoration, 64 Revenant Viscera, 64 Enchanted Dark Oak Logs", "The best healing wand, for every slayer", "wand of atonement"),
@@ -315,12 +328,13 @@ final class NextBest {
 			of("M", item(1, "Dreadlord Sword", "", "bin:CRYPT_DREADLORD_SWORD", "The first weapon", "dreadlord sword", "bonzo's staff", "spirit sceptre", "hyperion")),
 			of("BAH", goal(1, "Unstable Dragon Armor", "Combat 16", set("UNSTABLE_DRAGON"), "Cheap, and a lot of Crit Chance", pieces(3, GOOD_ARMOR))),
 			of("M", goal(1, "Wise Dragon Armor", "Combat 16", "bin:WISE_DRAGON_CHESTPLATE + bin:WISE_DRAGON_LEGGINGS + bin:WISE_DRAGON_BOOTS", "More mana and ability damage",
-					pieces(3, "wise dragon", "necromancer lord", "storm"))),
-			of("M", item(1, "Dark Goggles", "", "bin:DARK_GOGGLES", "The helmet for it", "dark goggles", "wither goggles", "storm's helmet")),
-			of("T", goal(1, "Old Dragon Armor", "Combat 16", set("OLD_DRAGON"), "Health for the boss", pieces(3, "old dragon", "protector dragon", "holy dragon", "superior dragon", "goldor"))),
-			of("T", item(1, "Zombie's Heart", "", "bin:ZOMBIE_HEART", "Heals you", "zombie's heart", "crystallized heart", "revived heart", "reaper mask")),
+					orWither("wise dragon", "necromancer lord"))),
+			of("M", item(1, "Dark Goggles", "", "bin:DARK_GOGGLES", "The helmet for it", "dark goggles", "wither goggles", "storm's helmet", "storm head")),
+			of("T", goal(1, "Old Dragon Armor", "Combat 16", set("OLD_DRAGON"), "Health for the boss", orWither("old dragon", "protector dragon", "holy dragon", "superior dragon"))),
+			of("T", goal(1, "Zombie's Heart", "", "bin:ZOMBIE_HEART", "Heals you", pieces(3, WITHER).or(profile -> profile.has("zombie's heart", "crystallized heart", "revived heart", "reaper mask")))),
 			item(2, "Bonzo's Mask", "", "bin:BONZO_MASK", "Saves you from one death. You need it up to floor 7", "bonzo's mask", "spirit mask"),
-			item(2, "Adaptive Belt", "", "bin:ADAPTIVE_BELT", "The best belt for most classes", "adaptive belt"),
+			of("BATH", item(2, "Adaptive Belt", "", "bin:ADAPTIVE_BELT", "The best belt for most classes", "adaptive belt")),
+			of("M", item(2, "Adaptive Belt", "", "bin:ADAPTIVE_BELT", "A good belt until you have an Implosion Belt", "adaptive belt", "implosion belt")),
 			item(2, "Dungeonbreaker", "Floor 3", "bin:DUNGEONBREAKER", "Breaks blocks. The biggest help for secrets", "dungeonbreaker"),
 			of("BTH", item(2, "Hyper Cleaver", "Floor 3", "bin:HYPER_CLEAVER", "The next weapon", HYPER)),
 			of("A", item(3, "Juju Shortbow", "Enderman Slayer 5, Catacombs 15", "bin:JUJU_SHORTBOW", "The bow up to Master Mode 3", "juju shortbow", "terminator")),
@@ -328,12 +342,12 @@ final class NextBest {
 			item(3, "Shadow Assassin Cloak", "Floor 5", "bin:SHADOW_ASSASSIN_CLOAK", "The best cloak here", "shadow assassin cloak"),
 			of("BA", goal(3, "Tarantula Helmet", "Spider Slayer 4, Catacombs 16", "bin:TARANTULA_HELMET", "The best helmet here", TARANTULA)),
 			of("BAT", goal(3, "Shadow Assassin Armor", "Floor 5", "bin:SHADOW_ASSASSIN_CHESTPLATE + bin:SHADOW_ASSASSIN_LEGGINGS + bin:SHADOW_ASSASSIN_BOOTS", "Your armor up to floor 7",
-					pieces(3, "shadow assassin", "necron", "goldor"))),
+					orWither("shadow assassin"))),
 			item(3, "Bone Necklace", "Floor 4", "bin:BONE_NECKLACE", "The best necklace here", "bone necklace"),
 			of("BTH", item(4, "Giant Cleaver", "Floor 6", "bin:GIANT_CLEAVER", "The best weapon for its price", GIANT)),
 			of("M", goal(4, "Necromancer Lord Armor", "Floor 6", "bin:NECROMANCER_LORD_CHESTPLATE + bin:NECROMANCER_LORD_LEGGINGS + bin:NECROMANCER_LORD_BOOTS", "Your armor up to floor 7",
-					pieces(3, "necromancer lord", "storm"))),
-			of("M", item(4, "Wither Goggles", "Floor 6", "bin:WITHER_GOGGLES", "The helmet for it", "wither goggles", "storm's helmet")),
+					orWither("necromancer lord"))),
+			of("M", item(4, "Wither Goggles", "Floor 6", "bin:WITHER_GOGGLES", "The helmet for it", "wither goggles", "storm's helmet", "storm head")),
 			item(4, "Soulweaver Gloves", "Floor 6", "bin:SOULWEAVER_GLOVES", "The gloves for everybody", "soulweaver gloves"),
 			of("B", item(4, "Bouquet of Lies", "Floor 6", "bin:BOUQUET_OF_LIES", "Clears rooms fast", "bouquet of lies", "terminator", "hyperion")),
 			item(5, "Jerry-chine Gun", "", "bin:JERRY_STAFF", "Throws you up to the ledges on floor 7", "jerry-chine gun", "bonzo's staff"),
@@ -356,16 +370,16 @@ final class NextBest {
 			item(2, "Bonzo's Mask", "", "Free after 50 Bonzos, in /collections", "Saves you from one death. You need it up to floor 7", "bonzo's mask", "spirit mask"),
 			item(2, "Dungeonbreaker", "Floor 3", "500 Wither Essence at Ophelia", "Breaks blocks. The biggest help for secrets", "dungeonbreaker"),
 			of("BTH", item(2, "Hyper Cleaver", "Floor 3", "800,000 coins and your Super Cleaver at Ophelia", "The next weapon", HYPER)),
-			item(2, "Adaptive Belt", "Floor 2", "Obsidian Chest on floor 2, 500,000 coins. Set the RNG meter to it", "The best belt for most classes", "adaptive belt"),
+			item(2, "Adaptive Belt", "Floor 2", "Obsidian Chest on floor 2, 500,000 coins. Set the RNG meter to it", "The best belt for most classes", "adaptive belt", "implosion belt"),
 			item(2, "Bonzo's Staff", "", "Free after 150 Bonzos, in /collections", "Throws you up to the ledges on floor 7", "bonzo's staff", "jerry-chine gun"),
 			of("A", item(3, "Juju Shortbow", "Enderman Slayer 5, Catacombs 15", "32 Null Ovoids, 192 Enchanted String, 32 Enchanted Eyes of Ender, 32 Enchanted Quartz Blocks", "The bow up to Master Mode 3", "juju shortbow", "terminator")),
 			of("M", item(3, "Spirit Sceptre", "Floor 4", "3 Spirit Wings, 6 Enchanted Lapis Blocks", "Good up to floor 7", "spirit sceptre", "hyperion")),
 			of("BA", goal(3, "Tarantula Helmet", "Spider Slayer 4, Catacombs 16", "3 Tarantula Silk, 128 Enchanted Iron", "The best helmet here", TARANTULA)),
 			item(3, "Bone Necklace", "Floor 4", "2 Spirit Bones, 1 Spirit Wing, 96 Soul String", "The best necklace here", "bone necklace"),
-			of("BAT", goal(3, "Shadow Assassin Armor", "Floor 5", "The chests of floor 5. The chestplate is free after 750 Livids", "Your armor up to floor 7", pieces(3, "shadow assassin", "necron", "goldor"))),
+			of("BAT", goal(3, "Shadow Assassin Armor", "Floor 5", "The chests of floor 5. The chestplate is free after 750 Livids", "Your armor up to floor 7", orWither("shadow assassin"))),
 			item(3, "Shadow Assassin Cloak", "Floor 5", "Bedrock Chest on floor 5, about 1 in 50", "The best cloak here", "shadow assassin cloak"),
 			of("BTH", item(4, "Giant Cleaver", "Floor 6", "5M coins and your Hyper Cleaver at Ophelia", "No luck needed, good up to floor 7", GIANT)),
-			of("M", item(4, "Wither Goggles", "Floor 6", "Dark Goggles for 80,000 coins at Ophelia, then 800,000, then 5M", "The best helmet here", "wither goggles", "storm's helmet")),
+			of("M", item(4, "Wither Goggles", "Floor 6", "Dark Goggles for 80,000 coins at Ophelia, then 800,000, then 5M", "The best helmet here", "wither goggles", "storm's helmet", "storm head")),
 			item(4, "Soulweaver Gloves", "Floor 6", "Bedrock Chest on floor 6, about 1 in 49", "The gloves for everybody", "soulweaver gloves"),
 			item(5, "Wither Cloak Sword", "Floor 7", "Bedrock Chest on floor 7, about 1 in 18", "Survives lava and lightning", "wither cloak"),
 			item(5, "InfiniLeap", "", "25,000 Wither Essence at Malik", "Takes you to a teammate, and never runs out", "infinileap"),

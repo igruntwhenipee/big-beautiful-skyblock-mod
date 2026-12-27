@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.function.IntPredicate;
 import java.util.function.IntToDoubleFunction;
+import java.util.stream.IntStream;
 
 /** One fixed lap past every published tungsten vein, or past some trees. It is always the same, wherever the player starts. */
 final class FixedLap {
@@ -24,6 +25,11 @@ final class FixedLap {
 	 */
 	FixedLap(double[][] way, int size) {
 		order = shortestLap(way, Math.min(size, way.length));
+	}
+
+	/** For places that are in the right order already. */
+	FixedLap(int count) {
+		order = IntStream.range(0, count).boxed().toList();
 	}
 
 	/** The numbers of the places, in the order to visit them. */

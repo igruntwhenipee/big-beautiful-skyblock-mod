@@ -24,6 +24,13 @@ tree-spots.txt (LGPL-3.0, not MIT)
   Changed: only the places of the trees, written in another text format on 2026-12-24.
   The licence is in licenses/tree-spots-LGPL-3.0.txt and licenses/tree-spots-GPL-3.0.txt
 
+tree-routes.txt (not under the MIT licence of this mod)
+  "Simple Fig Route", "Simple Mangrove Route" and "Just A Simple Helix Route" by M2AT, shared on Waypointer
+  https://waypointermod.com/r/MnoGfp33UVd4M4Ol5Kwk7A
+  https://waypointermod.com/r/IeQfdAbHvDXbenSIK3dArQ
+  https://waypointermod.com/r/QprQYkTY3vvTr19jP1oR2A
+  If you made them and don't want them here, tell us and they come out.
+
 glacite-spots.txt (not under the MIT licence of this mod)
   "pickobulus glacite 20 waypoint" by SoSeaL1, posted in the Mining Cult Discord (https://discord.gg/mining)
   Taken over from the Waypointer remake by go9o, https://waypointermod.com/r/WevIn_Z3hjhNyUBN7fg_-g

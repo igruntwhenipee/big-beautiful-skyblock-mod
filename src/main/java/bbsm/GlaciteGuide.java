@@ -637,7 +637,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 				repick = false;
 				tunnelSearch = trees.map().search(player.position().add(0, 0.6, 0), (a, b) -> clear(level, player, a, b));
 				TreeKind kind = area == Area.TORRHUS ? TreeKind.HELIX : settings.mangrove ? TreeKind.MANGROVE : TreeKind.FIG;
-				setTarget(trees.pick(level, player.getEyePosition(), kind, settings.treeRound, now));
+				setTarget(trees.pick(level, player.getEyePosition(), kind, settings.treeRoute, settings.treeRound, now));
 				if (target == null && ticks % 100 == 0 && hinted.add(OreKind.TREE)) {
 					say(player, "No " + kind.label.toLowerCase() + " trees known here yet. Look at some and I will remember them.");
 				}

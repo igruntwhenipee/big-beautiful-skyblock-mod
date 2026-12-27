@@ -14,7 +14,8 @@ import java.util.stream.Stream;
 
 /** What SkyCrypt or {@link Gear} knows about the player's mining. SkyCrypt changes its answers without notice, so whatever is missing stays empty. */
 final class Profile {
-	static final List<String> ARMOR = List.of("helmet", "chestplate", "leggings", "boots");
+	/** The heads of the wither lords are helmets, too. */
+	static final List<String> ARMOR = List.of("helmet|head", "chestplate", "leggings", "boots");
 	static final List<String> EQUIPMENT = List.of("necklace|pendant", "cloak", "belt", "gauntlet|handwarmers");
 	static final List<String> RARITIES = List.of("common", "uncommon", "rare", "epic", "legendary", "mythic");
 	static final Pattern LEVEL = Pattern.compile("^Level (\\d+)( ?/.*)?$");
@@ -74,6 +75,7 @@ final class Profile {
 	final String id;
 	final boolean ironman, inventoryOpen;
 	final double coins;
+	/** The core is -1 as long as it is not known. */
 	final int hotm, coreOfTheMountain, forging;
 	final double mithril, gemstone, glacite;
 	final List<Item> items = new ArrayList<>();
@@ -95,7 +97,7 @@ final class Profile {
 		JsonElement mining = at(all, "skills", "mining");
 		if (at(mining, "level", "level") == null) throw new IllegalStateException("SkyCrypt sent no HOTM level");
 		hotm = (int) number(mining, "level", "level");
-		coreOfTheMountain = (int) number(mining, "peakOfTheMountain", "level");
+		coreOfTheMountain = at(mining, "peakOfTheMountain", "level") == null ? -1 : (int) number(mining, "peakOfTheMountain", "level");
 		mithril = number(mining, "powder", "mithril", "total");
 		gemstone = number(mining, "powder", "gemstone", "total");
 		glacite = number(mining, "powder", "glacite", "total");
@@ -195,9 +197,14 @@ final class Profile {
 		return attributes.getOrDefault(name, 0);
 	}
 
-	/** Also true if SkyCrypt sent no perks at all, so that nobody is told to level what may be done. */
+	/** Also true for a perk that was not seen yet, so that nobody is told to level what may be done. */
 	boolean maxed(String perk) {
-		return perks.isEmpty() || perks.containsKey(perk) && perks.get(perk).maxed;
+		return !perks.containsKey(perk) || perks.get(perk).maxed;
+	}
+
+	/** Also true as long as its level is not known. */
+	boolean core(int level) {
+		return coreOfTheMountain < 0 || coreOfTheMountain >= level;
 	}
 
 	// ---- Reading ----

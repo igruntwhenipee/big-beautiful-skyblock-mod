@@ -55,11 +55,28 @@ class TreeGuideTest {
 		TreeGuide guide = new TreeGuide(TreeGuideTest::resource);
 		Vec3 farAway = new Vec3(100_000, 70, 100_000);
 		guide.enter(Area.MOONGLADE, folder);
-		assertNotNull(guide.pick(null, farAway, TreeKind.FIG, 17, 1000));
+		assertNotNull(guide.pick(null, farAway, TreeKind.FIG, false, 17, 1000));
 		guide.enter(Area.TORRHUS, folder);
-		assertNull(guide.pick(null, farAway, TreeKind.HELIX, 17, 2000));
+		assertNull(guide.pick(null, farAway, TreeKind.HELIX, false, 17, 2000));
 		guide.enter(Area.MOONGLADE, folder);
-		assertNotNull(guide.pick(null, farAway, TreeKind.FIG, 17, 3000));
+		assertNotNull(guide.pick(null, farAway, TreeKind.FIG, false, 17, 3000));
+	}
+
+	@Test
+	void followsThePublishedRouteInItsOrder(@TempDir Path folder) throws IOException {
+		TreeGuide guide = new TreeGuide(TreeGuideTest::resource);
+		guide.enter(Area.TORRHUS, folder);
+		// Without having seen a single helix tree.
+		assertEquals(new BlockPos(-725, 122, -15), startAt(guide, Area.MOONGLADE, TreeKind.FIG, new Vec3(-725, 122, -15), folder));
+		assertEquals(new BlockPos(-600, 137, 171), startAt(guide, Area.TORRHUS, TreeKind.HELIX, new Vec3(-600, 137, 171), folder));
+		guide.skip(1000);
+		assertEquals(new BlockPos(-587, 139, 181), guide.pick(null, Vec3.ZERO, TreeKind.HELIX, true, 17, 2000).pos());
+		assertEquals("Tree 11 of 26", guide.progress());
+	}
+
+	private static BlockPos startAt(TreeGuide guide, Area area, TreeKind kind, Vec3 eye, Path folder) throws IOException {
+		guide.enter(area, folder);
+		return guide.pick(null, eye, kind, true, 17, 1000).pos();
 	}
 
 	@Test

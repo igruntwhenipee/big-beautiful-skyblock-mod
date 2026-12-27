@@ -10,7 +10,7 @@
 
 All other trees: as you like.
 
-**The mod shows you:** on Galatea a line goes to the next tree, and one log is marked. Cut that one. It is in the right part of the tree and takes the most logs with your Sweep. Settings: `/bbsm`, **Tree Route**.
+**The mod shows you:** on Galatea a line goes to the next tree that still stands. When your Tree Gift comes, it goes on. Settings: `/bbsm`, **Tree Route**.
 
 - It remembers every tree you look at. So walk through the area once, then the round is complete.
 - Trees with a **Tree Protection Order** can't be cut. The round leaves them out.

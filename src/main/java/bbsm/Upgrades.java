@@ -79,8 +79,11 @@ final class Upgrades {
 	}
 
 	private static Upgrade fourth(int step) {
-		return new Upgrade(step, 5, true, "Core of the Mountain 3", "150k Mithril Powder", "A fourth commission at a time",
-				profile -> profile.coreOfTheMountain >= 3);
+		return core(step, 5, 3, "150k Mithril Powder", "A fourth commission at a time");
+	}
+
+	private static Upgrade core(int step, int hotm, int level, String cost, String why) {
+		return new Upgrade(step, hotm, level == 3, "Core of the Mountain " + level, cost, why, profile -> profile.core(level));
 	}
 
 	private static Upgrade explorer(int step) {
@@ -127,6 +130,8 @@ final class Upgrades {
 			new Upgrade(4, 6, true, "Divan armor with all gem slots and Flawless gems", DIVAN + " + " + CHAMBERS + " + " + FLAWLESS_GEMS,
 					"784 speed, 336 Fortune, 6.4 Pristine. Buy it all together", profile -> divan(profile, FINE)),
 			explorer(5), powderBuff(5),
+			core(6, 7, 7, "1.4M Mithril Powder", "Two tokens, more powder from gems"),
+			core(8, 10, 10, "3M powder in all", "10% more mineshafts, two tokens"),
 			new Upgrade(6, 7, false, "Common Scatha pet, level 100", "bin:PET-SCATHA-COMMON-100", "The pet for the tunnels",
 					profile -> profile.pet("Scatha", "common")),
 			new Upgrade(7, 8, false, "Legendary Glacite Golem, level 100", "bin:PET-GLACITE_GOLEM-LEGENDARY-100",
@@ -191,6 +196,8 @@ final class Upgrades {
 			new Upgrade(3, 4, true, "Topaz in every Yog piece", "Rough Topaz from the Yogs, Fine later", "One in each piece doubles your gems",
 					profile -> profile.gems(TOPAZ, 0, "yog", "divan") >= 4),
 			fourth(4), explorer(4), powderBuff(4),
+			core(6, 7, 7, "1.4M Mithril Powder", "Two tokens, more powder from gems"),
+			core(8, 10, 10, "3M powder in all", "10% more mineshafts, two tokens"),
 			new Upgrade(4, 3, false, "Mithril Drill SX-R226", "3 Refined Mithril, 1 Refined Diamond, 5 Glacite Jewels, 10 Treasurite",
 					"The first part of the big drills", profile -> profile.has("sx-r", "dr-x")),
 			new Upgrade(4, 5, false, "Titanium Drill DR-X355", "8 Refined Mithril, 8 Refined Titanium, 7 Refined Diamond, 35 Glacite Jewels",

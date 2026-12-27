@@ -58,6 +58,8 @@ final class Gear {
 	}
 
 	static final String INVENTORY = "Inventory";
+	/** It is in the middle of the tree, so it is not on the screen at once. */
+	private static final String CORE = "Core of the Mountain";
 	private static final String HOTM = "Heart of the Mountain", PETS = "Pets", ATTRIBUTES = "Attribute Menu";
 	/** What the next upgrade needs, and how to get there. */
 	private static final Map<String, String> NEEDED = new LinkedHashMap<>();
@@ -187,7 +189,7 @@ final class Gear {
 			if (!menus.contains(menu)) return;
 			List<String> seen = kept().menus.keySet().stream().filter(key -> isOf(key, menu)).toList();
 			int pages = seen.isEmpty() || !seen.getFirst().contains("/") ? 1 : Integer.parseInt(seen.getFirst().replaceAll(".*/", ""));
-			if (seen.isEmpty() || menu.equals(HOTM) && hotm() < 0) open.add("**" + menu + "**: " + way);
+			if (seen.isEmpty() || menu.equals(HOTM) && (hotm() < 0 || all(HOTM).stream().noneMatch(thing -> thing.name().equals(CORE)))) open.add("**" + menu + "**: " + way);
 			else if (seen.size() < pages) open.add("**" + menu + "**: " + way + ". Look at all " + pages + " pages, " + seen.size() + " done");
 		});
 		return open;
@@ -261,8 +263,9 @@ final class Gear {
 			// The menu shows the first level of these, too.
 			boolean locked = thing.display_name.startsWith("\u00a7c");
 			perks.add(gson.toJsonTree(new Thing(thing.name(), locked ? List.of() : thing.lore)));
-			if (thing.name().equals("Core of the Mountain") && !locked) {
-				thing.lore.stream().map(line -> Profile.LEVEL.matcher(Profile.plain(line).trim())).filter(Matcher::matches)
+			if (thing.name().equals(CORE)) {
+				mining.add("peakOfTheMountain", level(0));
+				if (!locked) thing.lore.stream().map(line -> Profile.LEVEL.matcher(Profile.plain(line).trim())).filter(Matcher::matches)
 						.forEach(found -> mining.add("peakOfTheMountain", level(Integer.parseInt(found.group(1)))));
 			}
 		}

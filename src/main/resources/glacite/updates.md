@@ -1,3 +1,12 @@
+## 1.24.0
+
+- **Better tree routes:** Fig (22 trees), Mangrove (20) and Helix (26), in the order of **M2AT's** routes from Waypointer. The first tree has grown back when you come around again. You can go back to the old round with **Route** in the Tree Route tab
+- **The tree line sees chopped trees:** if somebody was faster, it goes to the next tree that still stands, and it comes back when the tree has grown
+- **Helix trees are known from the start** now, you don't have to find them first
+- **Upgrades fixed:** Storm's, Necron's, Goldor's and Maxor's armor all count as better than Shadow Assassin Armor, and the diamond heads count as helmets
+- **Upgrades fixed:** if you have a Hyperion or a Dark Claymore, it no longer tells you to buy the small slayer swords
+- **Upgrades fixed:** Core of the Mountain. The mod waits until you have scrolled to it in /hotm, and it also tells you when to get level 7 and 10
+
 ## 1.23.0
 
 - **New: Simple terminals** for floor 7. The terminals turn all black, and only what you have to click is **green**. It works for all six: panes, same color, in order, starts with, select the color, and the melody

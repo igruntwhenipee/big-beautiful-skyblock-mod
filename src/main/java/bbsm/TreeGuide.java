@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.Deque;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -18,6 +19,7 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -39,9 +41,11 @@ final class TreeGuide {
 	private static final int WIDTH = 14, BELOW = 10, ABOVE = 30;
 	/** Fewer logs are a tree that is nearly cut, or no tree. */
 	private static final int MIN_LOGS = 15, MAX_LOGS = 900;
-	private static final double CHECK_RANGE = 32, NEAR = 24;
-	/** The Tree Gift can come a moment after the last log. Somebody else's tree never gives one. */
-	private static final long GIFT_WAIT_MILLIS = 3000;
+	private static final double CHECK_RANGE = 32, NEAR = 24, AT_WORK = 16;
+	/** The Tree Gift can come a moment after the last log, and longer if branches are left. Somebody else's tree never gives one. */
+	private static final long GIFT_WAIT_MILLIS = 3000, BRANCH_WAIT_MILLIS = 8000;
+	/** Trees far away are looked at every so many times only. */
+	private static final int FAR_EVERY = 4;
 	private static final Pattern GIFT = Pattern.compile("You helped cut [\\d.]+% of the (Fig|Mangrove|Helix) Tree\\.?(?: \\(\\d+\\))?");
 
 	record Tree(TreeKind kind, BlockPos pos) {}
@@ -60,12 +64,26 @@ final class TreeGuide {
 	private FixedLap lap = new FixedLap(new double[0][0], 0);
 	private int lapSize;
 	private Tree current;
-	/** Since when nothing is left of the current tree, or 0. */
+	/** Since when the current tree has no trunk any more, or 0. */
 	private long goneSince;
+	/** Whether the player was at the current tree while it stood. Only then a Tree Gift can still come. */
+	private boolean atWork;
+	private int looks;
+	/** The published routes, in their order. */
+	private final Map<TreeKind, List<Tree>> routes = new EnumMap<>(TreeKind.class);
+	private boolean onRoute;
 
 	/** @param resources reads one of the mod's own files */
 	TreeGuide(Function<String, List<String>> resources) {
 		this.resources = resources;
+		for (String line : resources.apply("tree-routes.txt")) {
+			if (!line.startsWith("#")) routes.computeIfAbsent(tree(line).kind, kind -> new ArrayList<>()).add(tree(line));
+		}
+	}
+
+	private static Tree tree(String line) {
+		String[] parts = line.split(" ");
+		return new Tree(TreeKind.valueOf(parts[0]), new BlockPos(Integer.parseInt(parts[1]), Integer.parseInt(parts[2]), Integer.parseInt(parts[3])));
 	}
 
 	RouteMap map() {
@@ -104,10 +122,8 @@ final class TreeGuide {
 
 	private void read(List<String> lines) {
 		for (String line : lines) {
-			String[] parts = line.split(" ");
 			try {
-				add(new Tree(TreeKind.valueOf(parts[0]),
-						new BlockPos(Integer.parseInt(parts[1]), Integer.parseInt(parts[2]), Integer.parseInt(parts[3]))));
+				add(tree(line));
 			} catch (IllegalArgumentException | ArrayIndexOutOfBoundsException e) {
 				// Skip a damaged line, keep the rest.
 			}
@@ -206,7 +222,8 @@ final class TreeGuide {
 
 	/** Whether any log of a tree is there. */
 	private boolean anyLeft(ClientLevel level, Tree tree) {
-		List<Tree> others = trees.stream().filter(other -> other != tree && other.kind == tree.kind && flat(other.pos, tree.pos) <= WIDTH * 2).toList();
+		// The same tree can be known twice: from the route, and from having seen it.
+		List<Tree> others = all().filter(other -> other.kind == tree.kind && flat(other.pos, tree.pos) > SAME_TREE && flat(other.pos, tree.pos) <= WIDTH * 2).toList();
 		for (BlockPos pos : BlockPos.betweenClosed(tree.pos.offset(-WIDTH, -BELOW, -WIDTH), tree.pos.offset(WIDTH, ABOVE, WIDTH))) {
 			if (kindAt(level, pos) != tree.kind) continue;
 			double distance = flat(pos, tree.pos);
@@ -214,49 +231,76 @@ final class TreeGuide {
 		}
 		return false;
 	}
-	/** Whether the trunk of a tree is there. */
+
+	private Stream<Tree> all() {
+		return Stream.concat(trees.stream(), routes.values().stream().flatMap(List::stream));
+	}
+
+	/** Whether the trunk of a tree is there. Those of helix trees wind around the middle. */
 	private boolean stands(ClientLevel level, Tree tree) {
-		for (BlockPos pos : BlockPos.betweenClosed(tree.pos.offset(-3, -3, -3), tree.pos.offset(3, 12, 3))) {
+		int wide = tree.kind == TreeKind.HELIX ? 6 : 4;
+		for (BlockPos pos : BlockPos.betweenClosed(tree.pos.offset(-wide, -4, -wide), tree.pos.offset(wide, 12, wide))) {
 			if (kindAt(level, pos) == tree.kind) return true;
 		}
 		return false;
 	}
 
 	private void setCut(Tree tree, boolean cut, long now) {
-		if (!cut) cutUntil.remove(tree.pos);
+		if (!cut) {
+			// It was gone and has grown back, even if that was quicker than usual.
+			if (cutUntil.remove(tree.pos) != null) skippedUntil.remove(tree.pos);
+		}
 		else if (cutUntil.merge(tree.pos, now + REGROW_MILLIS, (before, fresh) -> before) <= now) cutUntil.put(tree.pos, now + STILL_GONE_MILLIS);
 	}
 
 	// ---- Choosing ----
 
-	/** @return the next tree, or null as long as no tree of the kind is known */
-	Target pick(ClientLevel level, Vec3 eye, TreeKind kind, int size, long now) throws IOException {
+	/**
+	 * @param route whether to follow the published route. Otherwise it is the shortest round
+	 * @param size how many trees that round has
+	 * @return the next tree, or null as long as no tree of the kind is known
+	 */
+	Target pick(ClientLevel level, Vec3 eye, TreeKind kind, boolean route, int size, long now) throws IOException {
 		learn(level);
-		List<Tree> wanted = trees.stream().filter(tree -> tree.kind == kind).toList();
-		if (!wanted.equals(choice) || lapSize != size) {
-			choice = wanted;
+		List<Tree> published = routes.getOrDefault(kind, List.of());
+		boolean follow = route && !published.isEmpty();
+		List<Tree> wanted = follow ? published : trees.stream().filter(tree -> tree.kind == kind).toList();
+		if (!wanted.equals(choice) || lapSize != size || onRoute != follow) {
+			choice = List.copyOf(wanted);
 			lapSize = size;
-			lap = round(wanted.stream().map(Tree::pos).toList(), size);
+			onRoute = follow;
+			lap = follow ? new FixedLap(wanted.size()) : round(wanted.stream().map(Tree::pos).toList(), size);
 		}
+		boolean far = looks++ % FAR_EVERY == 0;
 		for (int i : lap.order()) {
 			Tree tree = choice.get(i);
-			if (tree.equals(current) || !tree.pos.closerToCenterThan(eye, CHECK_RANGE) || !level.isLoaded(tree.pos)) continue;
+			if (tree.equals(current) || !far && !tree.pos.closerToCenterThan(eye, CHECK_RANGE) || level == null || !level.isLoaded(tree.pos)) continue;
 			setCut(tree, !stands(level, tree), now);
 		}
-		if (current != null && current.pos.closerToCenterThan(eye, NEAR) && level.isLoaded(current.pos)) {
-			if (anyLeft(level, current)) {
-				goneSince = 0;
-				setCut(current, false, now);
-			} else if (goneSince == 0) goneSince = now;
-			else if (now - goneSince >= GIFT_WAIT_MILLIS) setCut(current, true, now);
-		}
+		if (current != null && level != null && level.isLoaded(current.pos)) lookAtCurrent(level, eye, now);
 		int next = lap.next(i -> Vec3.atCenterOf(choice.get(i).pos).distanceTo(eye), i -> readyAt(choice.get(i)) > now);
 		// All cut: wait at the one that grows back first.
 		if (next < 0) next = lap.order().stream().min(Comparator.comparingLong(i -> readyAt(choice.get(i)))).orElse(-1);
 		Tree before = current;
 		current = next < 0 ? null : choice.get(next);
-		if (current == null || !current.equals(before)) goneSince = 0;
+		if (current == null || !current.equals(before)) {
+			goneSince = 0;
+			atWork = false;
+		}
 		return current == null ? null : new Target(OreKind.TREE, current.pos, 1);
+	}
+
+	private void lookAtCurrent(ClientLevel level, Vec3 eye, long now) {
+		if (stands(level, current)) {
+			goneSince = 0;
+			atWork |= current.pos.closerToCenterThan(eye, AT_WORK);
+			setCut(current, false, now);
+			return;
+		}
+		if (goneSince == 0) goneSince = now;
+		// Somebody else was here first, so there is nothing to wait for.
+		long wait = !atWork ? 0 : anyLeft(level, current) ? BRANCH_WAIT_MILLIS : GIFT_WAIT_MILLIS;
+		if (now - goneSince >= wait) setCut(current, true, now);
 	}
 
 	/** The kind of tree a chat line says was cut, or null for any other line. */
@@ -268,7 +312,7 @@ final class TreeGuide {
 	/** The Tree Gift came, so the tree is done, even if some logs still hang around. */
 	void done(TreeKind kind, Vec3 player, long now) {
 		Tree tree = current != null && current.kind == kind && current.pos.closerToCenterThan(player, NEAR) ? current
-				: trees.stream().filter(each -> each.kind == kind && each.pos.closerToCenterThan(player, CHECK_RANGE))
+				: choice.stream().filter(each -> each.kind == kind && each.pos.closerToCenterThan(player, CHECK_RANGE))
 				.min(Comparator.comparingDouble(each -> Vec3.atCenterOf(each.pos).distanceTo(player))).orElse(null);
 		if (tree != null) skippedUntil.put(tree.pos, now + REGROW_MILLIS);
 	}
@@ -297,7 +341,7 @@ final class TreeGuide {
 		return "Tree " + lap.position() + " of " + lap.order().size();
 	}
 	boolean ready(Target target, long now) {
-		return trees.stream().filter(tree -> tree.pos.equals(target.pos())).allMatch(tree -> readyAt(tree) <= now);
+		return choice.stream().filter(tree -> tree.pos.equals(target.pos())).allMatch(tree -> readyAt(tree) <= now);
 	}
 
 	List<Tree> trees() {
