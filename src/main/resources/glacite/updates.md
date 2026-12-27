@@ -1,3 +1,9 @@
+## 1.17.0
+
+- **Combat** is new: its own fold-out on the left, like Mining Utils and Galatea
+- **Slayer panel:** shows up during a slayer quest. How many bosses, coins and hours are left to your next slayer level, and your bosses per hour. It reads your level and XP from the chat, so slay one boss first
+- **Combat Guide:** all slayers in order, from the first zombie to tier 4 blazes, with live prices. Made for SkyBlock 0.28, with the new wolf boss and the new drop chances
+
 ## 1.16.0
 
 - **Hide shards I own:** a new button in Shard Fusion, so the list only shows the shards you do not have yet. The mod knows yours once you opened your Attribute Menu: type /huntingbox and click the item at the top. This idea came from our Discord, thank you!

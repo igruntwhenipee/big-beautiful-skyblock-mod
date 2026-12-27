@@ -80,7 +80,8 @@ final class SettingsScreen extends Screen {
 		settings = guide.settings();
 		categories = Config.of(guide);
 		scrolled = new double[categories.size()];
-		guideView = new GuideView(guide.guideFolder(), guide.ownGuide(), guide.foragingFolder(), guide.ownForaging(), guide.money(), guide.skyCrypt(), guide.gear(), settings, () -> {
+		guideView = new GuideView(guide.guideFolder(), guide.ownGuide(), guide.guideFolder(Config.FORAGING, "foraging"), guide.ownGuide(Config.FORAGING),
+				guide.guideFolder(Config.COMBAT_GUIDE, "combat"), guide.ownGuide(Config.COMBAT_GUIDE), guide.money(), guide.skyCrypt(), guide.gear(), settings, () -> {
 			scroll = shownScroll = 0;
 			layOut();
 		});

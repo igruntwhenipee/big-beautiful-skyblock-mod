@@ -172,7 +172,10 @@ public final class GlaciteGuide implements ClientModInitializer {
 	private final MoneyTracker money = new MoneyTracker(settings);
 	private final SkyCrypt skyCrypt = new SkyCrypt();
 	private final Gear gear = new Gear();
-	private GuideFolder guideFolder, foragingFolder;
+	private final SlayerTracker slayer = new SlayerTracker();
+	private GuideFolder guideFolder;
+	/** The guides next to the mining guide, by their tab. */
+	private final Map<String, GuideFolder> otherFolders = new HashMap<>();
 	private boolean onSkyblock;
 	private KeyMapping skipKey;
 	private KeyMapping settingsKey;
@@ -302,6 +305,9 @@ public final class GlaciteGuide implements ClientModInitializer {
 			if (settings.money && money.shown()) {
 				InfoPanel.draw(graphics, settings, money.lines(), settings.moneyX, settings.moneyY, money.accent());
 			}
+			if (settings.slayer && onSkyblock && slayer.quest() != null) {
+				InfoPanel.draw(graphics, settings, slayer.lines(), settings.slayerX, settings.slayerY, slayer.accent());
+			}
 			long now = System.currentTimeMillis();
 			if (settings.abilityBar && showAbility()) {
 				AbilityBar.draw(graphics, settings, ability.progress(now), ability.millisLeft(now));
@@ -382,6 +388,10 @@ public final class GlaciteGuide implements ClientModInitializer {
 		return money;
 	}
 
+	SlayerTracker slayer() {
+		return slayer;
+	}
+
 	Settings settings() {
 		return settings;
 	}
@@ -416,19 +426,22 @@ public final class GlaciteGuide implements ClientModInitializer {
 	}
 
 	/** Next to the mining guide. */
-	Path ownForaging() {
-		return ownGuide().toAbsolutePath().resolveSibling(Config.FORAGING);
+	Path ownGuide(String tab) {
+		return ownGuide().toAbsolutePath().resolveSibling(tab);
 	}
 
-	/** Like {@link #guideFolder}, for the foraging guide. */
-	GuideFolder foragingFolder() {
-		Path wanted = ownForaging();
-		String[] own = wanted.toFile().list();
-		if (own == null || own.length == 0) {
-			wanted = FabricLoader.getInstance().getModContainer(Look.ID).flatMap(mod -> mod.findPath("foraging")).orElse(wanted);
-		}
-		if (foragingFolder == null || !foragingFolder.folder().equals(wanted)) foragingFolder = new GuideFolder(wanted, Util.nonCriticalIoPool());
-		return foragingFolder;
+	/**
+	 * Like {@link #guideFolder}, for another tab's guide.
+	 *
+	 * @param builtIn the folder in the mod
+	 */
+	GuideFolder guideFolder(String tab, String builtIn) {
+		Path own = ownGuide(tab);
+		String[] files = own.toFile().list();
+		Path wanted = files != null && files.length > 0 ? own
+				: FabricLoader.getInstance().getModContainer(Look.ID).flatMap(mod -> mod.findPath(builtIn)).orElse(own);
+		return otherFolders.compute(tab, (name, before) -> before != null && before.folder().equals(wanted) ? before
+				: new GuideFolder(wanted, Util.nonCriticalIoPool()));
 	}
 
 	boolean hasJadeRoute() {
@@ -445,6 +458,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 		if (overlay) return;
 		ability.onChat(message.getString());
 		money.onChat(message);
+		slayer.onChat(message.getString());
 		gear.onText(message.getString());
 		LocalPlayer player = Minecraft.getInstance().player;
 		TreeKind cut = area.hasTrees() && player != null ? TreeGuide.gift(message.getString()) : null;
@@ -476,6 +490,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 			mostIce.clear();
 			tungstenRoute.restart();
 			trees.leave();
+			slayer.leave();
 			shaftVein = null;
 			shaftMost = 0;
 			visited.clear();
@@ -509,7 +524,10 @@ public final class GlaciteGuide implements ClientModInitializer {
 			money.stats.onTabList(tabList);
 			Objective title = level.getScoreboard().getDisplayObjective(DisplaySlot.SIDEBAR);
 			onSkyblock = title != null && AbilityTracker.clean(title.getDisplayName().getString()).contains("SKYBLOCK");
-			if (onSkyblock) readGear(client, player, tabList);
+			if (onSkyblock) {
+				readGear(client, player, tabList);
+				slayer.tick(sidebar, tabList, gear.profileName(), System.currentTimeMillis());
+			}
 			area = Area.detect(sidebar, tabList);
 			String before = layout;
 			layout = area == Area.MINESHAFT ? Mineshafts.layout(sidebar) : "";

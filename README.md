@@ -2,7 +2,7 @@
 
 **[Join the Discord](https://discord.gg/3k6Y5eaEDU)** for help, bug reports, ideas and news.
 
-A mining and foraging mod for Hypixel SkyBlock, for Minecraft 26.3 with Fabric. Everything is in one screen: `/bbsm`. The **Mod tutorial** button there shows you around.
+A mining, foraging and combat mod for Hypixel SkyBlock, for Minecraft 26.3 with Fabric. Everything is in one screen: `/bbsm`. The **Mod tutorial** button there shows you around.
 
 - **Guide lines** in the Glacite Tunnels and in mineshafts: tungsten, corpses and gemstones, around walls instead of through them.
 - **Mine it or skip it:** says when you enter a mineshaft if it is worth your time.
@@ -11,6 +11,8 @@ A mining and foraging mod for Hypixel SkyBlock, for Minecraft 26.3 with Fabric. 
 - **Foraging Guide:** the same for foraging, from The Park to max setup, with the Heart of the Forest and all shards.
 - **Tree Route:** on Galatea a line leads around one fixed round of fig, mangrove or helix trees, and goes on to the next one when your Tree Gift comes. It knows most trees already and learns the others by seeing them.
 - **Shard Fusion:** click an attribute shard to see the cheapest way to get it, bought or fused, as a tree and as steps, with live prices.
+- **Slayer panel:** during a slayer quest it shows how many bosses, coins and hours are left to your next slayer level, and your bosses per hour.
+- **Combat Guide:** all slayers in order, with what you need, what each boss does, and live prices.
 - **Next Upgrade:** what to get next. It looks at your gear and at the menus you open, and needs no API key.
 - **Money per hour**, measured from what you really get.
 - **Best mithril or titanium block** in the Dwarven Mines.

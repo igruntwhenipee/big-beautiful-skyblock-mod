@@ -14,14 +14,15 @@ import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
 final class Config {
 	/** The categories without settings. {@link GuideView} shows them. */
 	static final String GUIDE = "Mining Guide", TREES = "HOTM Trees", NEXT = "Next Upgrade", LOG = "Mineshaft Log",
-			FORAGING = "Foraging Guide", TREE_ROUTE = "Tree Route", SHARDS = "Shard Fusion", UPDATES = "Updates";
+			FORAGING = "Foraging Guide", TREE_ROUTE = "Tree Route", SHARDS = "Shard Fusion", COMBAT_GUIDE = "Combat Guide", SLAYER = "Slayer", UPDATES = "Updates";
 	/** A fold-out on the left, and the tabs in it. They follow each other in {@link #of}. */
 	record Fold(String name, String icon, List<String> tabs) {}
 
-	static final String MINING = "Mining Utils", GALATEA = "Galatea";
+	static final String MINING = "Mining Utils", GALATEA = "Galatea", COMBAT = "Combat";
 	static final List<Fold> FOLDS = List.of(
 			new Fold(MINING, "iron_pickaxe", List.of(GUIDE, TREES, NEXT, LOG, "Lines", "Tunnels", "Mineshafts", "Dwarven", "Ability", "Money")),
-			new Fold(GALATEA, "iron_axe", List.of(FORAGING, TREE_ROUTE, SHARDS)));
+			new Fold(GALATEA, "iron_axe", List.of(FORAGING, TREE_ROUTE, SHARDS)),
+			new Fold(COMBAT, "iron_sword", List.of(COMBAT_GUIDE, SLAYER)));
 
 	/** One stop of the tutorial. */
 	record Tip(String tab, String text) {}
@@ -41,6 +42,8 @@ final class Config {
 			new Tip(FORAGING, "Everything for foraging and hunting is under Galatea. This is the same kind of guide: from The Park to max setup, with live prices."),
 			new Tip(TREE_ROUTE, "On Galatea the line leads you around one fixed round of trees. It goes on to the next one when the Tree Gift is in the chat."),
 			new Tip(SHARDS, "Click the attribute shard you want. It says if you should buy or fuse it, and shows every step. The search on top finds shards, and a button hides the ones you own."),
+			new Tip(COMBAT_GUIDE, "Everything for combat is under Combat. The guide goes through the slayers in order: what you need, what the boss does, and when to go on."),
+			new Tip(SLAYER, "This panel shows up during a slayer quest: how many bosses, coins and hours are left to your next slayer level."),
 			new Tip("Look", "Pick a theme, or drag the panels to where you want them. That is all, have fun!"));
 
 	/** @param icon an item of the game, by its texture's name */
@@ -245,6 +248,11 @@ final class Config {
 								() -> now.treeRound, value -> now.treeRound = value, normal.treeRound),
 						new Color("Tree color", "", () -> now.treeColor, value -> now.treeColor = value, normal.treeColor))),
 				new Category(SHARDS, "amethyst_shard", "Click a shard to see the cheapest way to get it.", List.of()),
+				new Category(COMBAT_GUIDE, "diamond_sword", "The slayers in order. The prices update by themselves.", List.of()),
+				new Category(SLAYER, "rotten_flesh", "Your slayer quest, and the way to the next level.", List.of(
+						new Toggle("Slayer panel", "Shows up during a quest. Your level and XP come from the chat, after your first boss.",
+								() -> now.slayer, on -> now.slayer = on, normal.slayer),
+						new Action("Count from zero", "Measure your bosses per hour anew, for example with better gear.", "Reset", () -> guide.slayer().reset()))),
 				new Category("Look", "painting", "The style of the whole mod.", List.of(
 						new Choice("Theme", "Two colors for the whole mod.",
 								Stream.concat(Look.THEMES.stream().map(Look.Theme::name), Stream.of("My own")).toList(),
@@ -268,6 +276,8 @@ final class Config {
 							now.panelY = normal.panelY;
 							now.moneyX = normal.moneyX;
 							now.moneyY = normal.moneyY;
+							now.slayerX = normal.slayerX;
+							now.slayerY = normal.slayerY;
 							now.barX = normal.barX;
 							now.barY = normal.barY;
 						}),

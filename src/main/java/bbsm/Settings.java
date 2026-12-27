@@ -39,6 +39,10 @@ public final class Settings {
 	public boolean npcPrices = false;
 	public int moneyX = 8;
 	public int moneyY = 130;
+	/** The panel for slayer quests. */
+	public boolean slayer = true;
+	public int slayerX = 180;
+	public int slayerY = 24;
 	/** The pickaxe ability's cooldown bar. */
 	public boolean abilityBar = true;
 	public boolean readyText = true;
@@ -128,6 +132,9 @@ public final class Settings {
 		npcPrices = Boolean.parseBoolean(values.getProperty("npcPrices", "" + npcPrices));
 		moneyX = number(values, "moneyX", moneyX, 0, 10_000);
 		moneyY = number(values, "moneyY", moneyY, 0, 10_000);
+		slayer = Boolean.parseBoolean(values.getProperty("slayer", "" + slayer));
+		slayerX = number(values, "slayerX", slayerX, 0, 10_000);
+		slayerY = number(values, "slayerY", slayerY, 0, 10_000);
 		abilityBar = Boolean.parseBoolean(values.getProperty("abilityBar", "" + abilityBar));
 		readyText = Boolean.parseBoolean(values.getProperty("readyText", "" + readyText));
 		shaftText = Boolean.parseBoolean(values.getProperty("shaftText", "" + shaftText));
@@ -200,6 +207,9 @@ public final class Settings {
 		values.setProperty("npcPrices", "" + npcPrices);
 		values.setProperty("moneyX", "" + moneyX);
 		values.setProperty("moneyY", "" + moneyY);
+		values.setProperty("slayer", "" + slayer);
+		values.setProperty("slayerX", "" + slayerX);
+		values.setProperty("slayerY", "" + slayerY);
 		values.setProperty("abilityBar", "" + abilityBar);
 		values.setProperty("readyText", "" + readyText);
 		values.setProperty("shaftText", "" + shaftText);

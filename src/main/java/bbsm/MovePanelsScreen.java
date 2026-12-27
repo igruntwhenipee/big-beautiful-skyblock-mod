@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 
 /** Lets the player drag the on-screen panels around. */
 final class MovePanelsScreen extends Screen {
-	private enum Panel { INFO, MONEY, BAR }
+	private enum Panel { INFO, MONEY, SLAYER, BAR }
 
 	/** Where something is drawn, which differs from its setting if that would stick out of the window. */
 	private record Box(int x, int y, int width, int height) {
@@ -44,6 +44,7 @@ final class MovePanelsScreen extends Screen {
 		if (settings.money) {
 			InfoPanel.draw(graphics, settings, guide.money().lines(), settings.moneyX, settings.moneyY, guide.money().accent());
 		}
+		if (settings.slayer) InfoPanel.draw(graphics, settings, slayerLines(), settings.slayerX, settings.slayerY, guide.slayer().accent());
 		// An example, so there is something to see while the ability is ready.
 		if (settings.abilityBar) AbilityBar.draw(graphics, settings, 0.6, 16_000);
 	}
@@ -54,11 +55,18 @@ final class MovePanelsScreen extends Screen {
 				new InfoPanel.Line("Shows up in the tunnels", 0xFFFFFFFF)) : lines;
 	}
 
+	private List<InfoPanel.Line> slayerLines() {
+		List<InfoPanel.Line> lines = guide.slayer().lines();
+		return lines.isEmpty() ? List.of(new InfoPanel.Line("Slayer", Look.TEXT),
+				new InfoPanel.Line("Shows up during a slayer quest", 0xFFFFFFFF)) : lines;
+	}
+
 	/** Null if it is switched off. */
 	private Box box(Panel panel) {
 		return switch (panel) {
 			case INFO -> settings.panel ? box(infoLines(), settings.panelX, settings.panelY) : null;
 			case MONEY -> settings.money ? box(guide.money().lines(), settings.moneyX, settings.moneyY) : null;
+			case SLAYER -> settings.slayer ? box(slayerLines(), settings.slayerX, settings.slayerY) : null;
 			case BAR -> settings.abilityBar ? new Box(AbilityBar.x(settings, width), AbilityBar.y(settings, height),
 					AbilityBar.WIDTH * settings.barSize / 100, AbilityBar.HEIGHT * settings.barSize / 100) : null;
 		};
@@ -100,6 +108,10 @@ final class MovePanelsScreen extends Screen {
 			case MONEY -> {
 				settings.moneyX = x;
 				settings.moneyY = y;
+			}
+			case SLAYER -> {
+				settings.slayerX = x;
+				settings.slayerY = y;
 			}
 			case BAR -> {
 				settings.barX = x;
