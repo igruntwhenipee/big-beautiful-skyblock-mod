@@ -106,7 +106,7 @@ class MoneyTest {
 		Prices prices = prices();
 		Earnings earnings = new Earnings(prices);
 		ShaftLog log = earnings.shafts;
-		assertTrue(log.page(true, false).contains("Nothing is counted") && log.page(true, true).startsWith("No mineshaft yet."));
+		assertTrue(log.page(true, false).contains("Nothing is counted") && log.page(true, true).startsWith("You were in no mineshaft yet."));
 		log.enter("ONYX_1", 100_000);
 		log.enter("ONYX_1", 110_000);
 		earnings.spend(Material.ONYX, 120_000);

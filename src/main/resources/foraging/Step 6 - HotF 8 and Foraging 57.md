@@ -10,7 +10,7 @@
 | HotF 7 | 150,000 | 26 days |
 | HotF 8 | 200,000 | 35 days |
 
-- **Do the chapters first.** Chapters 6 and 7 in Moonglade and all seven in Torrhus give 42,250 HotF XP, as much as 7 days of contests. Type `/chapters`.
+- **Do the chapters first.** Do chapters 6 and 7 in Moonglade and all seven in Torrhus. They give 42,250 HotF XP. That is as much as 7 days of contests. Type `/chapters`.
 - Tree Gifts come on top: 30 HotF XP for a helix tree, 20 for a mangrove, 10 for a fig tree.
 - Cut at least **33% of a tree** yourself, that doubles its gift.
 - You can be in Agatha's and Miria's contests at the same time.

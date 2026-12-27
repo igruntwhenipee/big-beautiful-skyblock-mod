@@ -18,7 +18,7 @@ Stay on fig trees while you get these. **At 234 Sweep figs are done**, they can'
 | **64 Mochibear shards** | 3.4M%%=64 * buy:SHARD_MOCHIBEAR%% | 30 Sweep when you don't throw the axe |
 | **96 Groundhog and 96 Phanpyre shards** | 10.9M%%=96 * buy:SHARD_GROUNDHOG + 96 * buy:SHARD_PHANPYRE%% | 10 Sweep, one works by day and one by night |
 
-- **You can buy coupons at the Bazaar.** But every level of Agatha's Power also needs a higher milestone, and that only counts coupons from contests.
+- **You can buy coupons at the Bazaar.** But every level of Agatha's Power also needs a higher milestone. For the milestone, only coupons you won in contests count.
 - **Skip Crow shards.** They give 50 Sweep, but only on figs, and there you are at the maximum anyway.
 - **David's Cloak is Sweep for almost nothing:** get one of every cheap shard, only the number of different attributes counts.
 - **Swoop** gives Sweep for your Tree Gifts, up to 42. Go and claim it.

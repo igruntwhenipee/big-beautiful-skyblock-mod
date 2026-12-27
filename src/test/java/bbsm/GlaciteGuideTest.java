@@ -134,18 +134,36 @@ class GlaciteGuideTest {
 	}
 
 	@Test
+	void theNewLookLeavesOwnColorsAlone(@TempDir Path folder) throws IOException {
+		Path file = folder.resolve("settings.properties");
+		Files.writeString(file, "firstColor=#FFC94D\nsecondColor=#6FE0FF\nsmoothFont=true\n");
+		Settings plain = new Settings(file);
+		plain.load();
+		assertEquals(Look.THEMES.getFirst().first(), plain.firstColor);
+		Files.writeString(file, "firstColor=#FF5C6C\nsecondColor=#6FE0FF\n");
+		Settings own = new Settings(file);
+		own.load();
+		assertEquals(0xFFFF5C6C, own.firstColor);
+		// Picking gold again in the new version counts.
+		Files.writeString(file, "firstColor=#FFC94D\nsecondColor=#6FE0FF\nfont=0\n");
+		Settings again = new Settings(file);
+		again.load();
+		assertEquals(0xFFFFC94D, again.firstColor);
+	}
+
+	@Test
 	void lookIsSaved(@TempDir Path folder) throws IOException {
 		Path file = folder.resolve("settings.properties");
 		Settings settings = new Settings(file);
 		settings.tungstenColor = 0xFF123ABC;
 		settings.lineStyle = LineStyle.FLOW;
-		settings.smoothFont = false;
+		settings.font = Look.MINECRAFT;
 		settings.save();
 		Settings loaded = new Settings(file);
 		loaded.load();
 		assertEquals(0xFF123ABC, loaded.tungstenColor);
 		assertEquals(LineStyle.FLOW, loaded.lineStyle);
-		assertFalse(loaded.smoothFont);
+		assertEquals(Look.MINECRAFT, loaded.font);
 		assertEquals(OreKind.CORPSE.color, loaded.corpseColor);
 		assertEquals(0xFF123ABC, LineStyle.of(loaded, OreKind.TUNGSTEN));
 		loaded.lineColors = LineStyle.ONE_COLOR;
@@ -724,7 +742,7 @@ class GlaciteGuideTest {
 		assertEquals(new Mineshafts.Verdict(Mineshafts.Answer.MINE, "Onyx is a good gem. 3 corpses, 3 are enough."), Mineshafts.verdict("ONYX_2", 3, true, 0));
 		assertEquals(new Mineshafts.Verdict(Mineshafts.Answer.SKIP, "Jade is a weak gem. 2 Lapis corpses, it needs 3. Open them, then leave."), Mineshafts.verdict("JADE_1", 2, false, 0));
 		assertEquals(new Mineshafts.Verdict(Mineshafts.Answer.SKIP, "Citrine is a good gem. 0 Lapis corpses, it needs 2."), Mineshafts.verdict("CITR_1", 0, false, 0));
-		assertEquals(new Mineshafts.Verdict(Mineshafts.Answer.CHECK, "Peridot is a good gem. Mine it from 2 Lapis corpses."), Mineshafts.verdict("PERI_1", -1, false, 0));
+		assertEquals(new Mineshafts.Verdict(Mineshafts.Answer.CHECK, "Peridot is a good gem. Mine it if you find 2 Lapis corpses or more."), Mineshafts.verdict("PERI_1", -1, false, 0));
 		assertEquals(new Mineshafts.Verdict(Mineshafts.Answer.SKIP, "No gems, only a Vanguard corpse. Its key costs 43.0M."), Mineshafts.verdict("FAIR_1", 1, false, 43e6));
 		assertNull(Mineshafts.verdict("TEST_1", 2, false, 0));
 		// Every published layout has an answer, however many corpses there are.

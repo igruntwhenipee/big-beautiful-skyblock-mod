@@ -130,19 +130,19 @@ final class MoneyTracker {
 		List<InfoPanel.Line> lines = new ArrayList<>();
 		lines.add(new InfoPanel.Line("Money per hour", npc ? "NPC" : "Bazaar", GOLD));
 		if (!(npc ? prices.hasItems() : prices.hasBazaar() && prices.hasItems())) {
-			lines.add(new InfoPanel.Line(fetcher.failed() ? "No prices, trying again" : "Getting prices...", GRAY));
+			lines.add(new InfoPanel.Line(fetcher.failed() ? "No prices yet, trying again" : "Getting prices...", GRAY));
 		} else {
 			if (material != null) {
 				lines.add(new InfoPanel.Line(material.label, rate(earnings.rate(material, npc)), material.color));
 			}
-			lines.add(new InfoPanel.Line("Everything", rate(earnings.totalRate(npc)), GREEN));
-			if (earnings.hasCorpses()) lines.add(new InfoPanel.Line("Corpse loot, total", coins(earnings.corpseLoot(npc)), 0xFFB79CFF));
-			if (earnings.keyCost() > 0) lines.add(new InfoPanel.Line("Keys used, total", coins(-earnings.keyCost()), 0xFFB79CFF));
+			lines.add(new InfoPanel.Line("All together", rate(earnings.totalRate(npc)), GREEN));
+			if (earnings.hasCorpses()) lines.add(new InfoPanel.Line("From corpses", coins(earnings.corpseLoot(npc)), 0xFFB79CFF));
+			if (earnings.keyCost() > 0) lines.add(new InfoPanel.Line("Paid for keys", coins(-earnings.keyCost()), 0xFFB79CFF));
 			double most = material == null ? -1 : stats.mostPerHour(material);
-			if (most > 0) lines.add(new InfoPanel.Line("Most, from stats", coins(most * prices.raw(material, npc)), GRAY));
-			lines.add(new InfoPanel.Line("Earned in " + time(earnings.sessionMillis()), coins(earnings.sessionCoins(npc)), WHITE));
+			if (most > 0) lines.add(new InfoPanel.Line("The most you could get", coins(most * prices.raw(material, npc)), GRAY));
+			lines.add(new InfoPanel.Line("You made in " + time(earnings.sessionMillis()), coins(earnings.sessionCoins(npc)), WHITE));
 			if (!sacksSeen && earnings.sessionMillis() > SACK_MILLIS) {
-				lines.add(new InfoPanel.Line("Turn on sack messages in SkyBlock's settings", GOLD));
+				lines.add(new InfoPanel.Line("Turn on Sack Messages in the SkyBlock settings", GOLD));
 			}
 			if (material != null && prices.hasBazaar()) {
 				double mine = prices.raw(material, npc), other = prices.raw(material, !npc);
@@ -156,9 +156,9 @@ final class MoneyTracker {
 			if (stats.known()) {
 				boolean gem = material != null && material.isGem();
 				for (String stat : gem ? GEM_STATS : METAL_STATS) if (stats.has(stat)) lines.add(new InfoPanel.Line(stat, stats.text(stat), WHITE));
-				if (!stats.has("Mining Spread")) lines.add(new InfoPanel.Line("Add Mining Spread in /widgets", GOLD));
+				if (!stats.has("Mining Spread")) lines.add(new InfoPanel.Line("Type /widgets, add Mining Spread", GOLD));
 			} else {
-				lines.add(new InfoPanel.Line("Turn on Stats in /widgets", GOLD));
+				lines.add(new InfoPanel.Line("Type /widgets, turn on Stats", GOLD));
 			}
 			if (!stats.pet().isEmpty()) lines.add(new InfoPanel.Line("Pet", stats.pet(), WHITE));
 		}
@@ -166,7 +166,7 @@ final class MoneyTracker {
 	}
 
 	private static String rate(double coins) {
-		return Double.isNaN(coins) ? "measuring" : coins(coins);
+		return Double.isNaN(coins) ? "counting..." : coins(coins);
 	}
 
 	static String coins(double coins) {

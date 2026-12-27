@@ -294,7 +294,7 @@ final class TreeGuide {
 	}
 
 	String progress() {
-		return "Tree " + lap.position() + "/" + lap.order().size();
+		return "Tree " + lap.position() + " of " + lap.order().size();
 	}
 	boolean ready(Target target, long now) {
 		return trees.stream().filter(tree -> tree.pos.equals(target.pos())).allMatch(tree -> readyAt(tree) <= now);

@@ -63,24 +63,24 @@ final class DungeonDrops {
 			Method top = floors.getFirst();
 			text.append("> [!tip] Best floor right now: ").append(top.name()).append(", ").append(MoneyTracker.coins(top.coinsPerHour()))
 					.append(" an hour\n> Pick the highest floor in this list that your party clears every time.\n\n## Coins an hour\n\n")
-					.append("| Floor | An hour | You need | Measured |\n| --- | --- | --- | --- |\n");
+					.append("| Floor | An hour | You need | Counted from |\n| --- | --- | --- | --- |\n");
 			for (Method floor : floors) {
 				text.append("| **").append(floor.name()).append("** | ").append(MoneyTracker.coins(floor.coinsPerHour())).append(" | ")
 						.append(LiveNote.clean(floor.need("Catacombs"))).append(" | ").append(floor.contributors()).append(" players |\n");
 			}
-			text.append("\nM is Master Mode. These are real players, measured by SkyCofl, after paying for the chests. A slow party earns less.\n\n");
+			text.append("\nM means Master Mode. SkyCofl counted what real players made, after they paid for the chests. A slow party makes less.\n\n");
 		}
 		table(text, "Best drops, normal floors", best(prices, false));
 		table(text, "Best drops, Master Mode", best(prices, true));
 		return text.append("""
 				## How to read this
 
-				- **You keep:** its price today after tax, minus the price of the chest it is in.
-				- **A run:** what it brings on average, if you always look for it. The best one is on top.
-				- The chances are without any bonuses. An S+, Treasure accessories and the Boss Luck perk make them better.
-				- You open one chest a run. A second one needs a Dungeon Chest Key.
-				- **1 in 900 can also take 2,000 runs.** Set your RNG meter to the drop you want.
-				- A drop from the Auction House is only listed while real sales confirm its price.
+				- **You keep:** the coins you have left after you sell it and pay for the chest.
+				- **Chance:** "1 in 900" means you get it about once in 900 runs. It can also take 2,000 runs. That is luck.
+				- **A run:** the coins of the drop, shared out over all those runs. The best one is on top.
+				- Pick the drop you want in your RNG meter. When the meter is full, you get it for sure.
+				- An S+ score, Treasure accessories and the Boss Luck perk give you better chances.
+				- You can open one chest a run. For a second one you need a Dungeon Chest Key.
 				""").toString();
 	}
 

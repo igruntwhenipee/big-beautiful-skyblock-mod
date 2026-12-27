@@ -46,6 +46,6 @@ Arrows and abilities do nothing to this boss, at any tier. Hit it with a sword.
 
 ## 4. Where
 
-The Ruins in the Hub at first. Then the wolf caves in The Park, or the Restless Cave in the Moonglade Marsh, that came with 0.28 and is the biggest place for wolves.
+The Ruins in the Hub at first. Then go to the wolf caves in The Park, or to the Restless Cave in the Moonglade Marsh. That cave is new and the biggest place for wolves.
 
 > **Done when:** you are Wolf Slayer 6 with a Shaman Sword and Mastiff Armor. With Zombie, Spider and Wolf Slayer at 6 you get **Auto-Slayer**: the next quest starts by itself. Switch it on in Maddox's menu.

@@ -3,7 +3,7 @@ saved prices: 2026-12-24, live in the game
 ---
 > **Goal:** the best of everything. Go from top to bottom, the best for your coins comes first.
 
-- **At HotF 8:** the perks Forest Speed and Forest Strength turn your Speed and Strength into Sweep and Fortune, up to 500 Speed and 1,000 Strength. At level 50 that is 50 of each from Speed and 50 from Strength. An accessory power with Strength, like Demonic, and tuning on Speed get you there. **Accessories are cheap at first:** 300 points cost about 14M, 400 about 27M, from there it gets expensive.
+- **At HotF 8:** the perks Forest Speed and Forest Strength turn your Speed and Strength into Sweep and Fortune. They count up to 500 Speed and 1,000 Strength. At level 50 that is 50 of each from Speed and 50 from Strength. An accessory power with Strength, like Demonic, and tuning on Speed get you there. **Accessories are cheap at first:** 300 points cost about 14M, 400 about 27M, from there it gets expensive.
 
 ## 1. Axe and armor
 

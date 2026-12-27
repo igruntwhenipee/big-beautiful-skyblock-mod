@@ -10,7 +10,7 @@
 6. **Perfect gems** in Divan. Each takes 5 Flawless and a Crystal, 100 Flawless for the whole set.
 7. **Pendant of Divan** at HOTM 10.
 
-**Reforge the drill:** Stellar first (a Petrified Starfall, forged from Starfall at HOTM 3), for the tunnels and mineshafts later **Glacial** (a Frigid Husk, Glacite V and HOTM 7). Glacial gives 2 Fortune for every Cold. A **Recombobulator** from dungeon chests goes on Divan or the drill, it raises the gems and the reforge too.
+**Reforge the drill:** First Stellar. It needs a Petrified Starfall, forged from Starfall at HOTM 3. Later take **Glacial** for the tunnels and mineshafts. It needs a Frigid Husk, Glacite V and HOTM 7. Glacial gives 2 Fortune for every Cold. A **Recombobulator** from dungeon chests goes on Divan or the drill, it raises the gems and the reforge too.
 
 In every Mining Fiesta make Titanium equipment first and Divan's Powder Coating last: [[Extra - Ironman Daily and Events]].
 

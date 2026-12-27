@@ -23,4 +23,4 @@ When a party asks for ADG, it most likely wants you to know these roles.
 
 ## Where this comes from
 
-A short version in our own words, from the page "F7 Advanced Dungeon Guide" in the SkyBlock Wiki, read on December 26, 2026. The roles are the work of the Advanced Dungeon Guides Discord, discord.gg/adg. This mod does not belong to them. If they change something, their version is right.
+This is a short version in our own words. We read the page "F7 Advanced Dungeon Guide" in the SkyBlock Wiki on December 26, 2026. The roles are the work of the Advanced Dungeon Guides Discord, discord.gg/adg. This mod does not belong to them. If they change something, their version is right.

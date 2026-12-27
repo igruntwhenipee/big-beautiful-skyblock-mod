@@ -17,7 +17,7 @@ final class AbilityBar {
 	/** Where it is until the player moves it. */
 	private static final double NORMAL_Y = 0.62;
 
-	private static final String READY = "Pickaxe Ability Ready";
+	private static final String READY = "Pickaxe Power Ready";
 	private static final long SHOWN = 3000, FADE = 500;
 	private static final long VERDICT_SHOWN = 8000;
 
@@ -75,7 +75,7 @@ final class AbilityBar {
 		String title = switch (verdict.answer()) {
 			case MINE -> "MINE IT";
 			case SKIP -> "SKIP IT";
-			case CHECK -> "CHECK THE CORPSES";
+			case CHECK -> "COUNT THE CORPSES";
 		};
 		int color = switch (verdict.answer()) {
 			case MINE -> 0xFF62E57C;

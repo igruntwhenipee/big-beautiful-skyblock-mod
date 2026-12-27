@@ -116,7 +116,7 @@ final class ShardView {
 		});
 		page.space(CHIP_HEIGHT + GAP * 2);
 		if (settings.hideOwnedShards && gear.ownedAttributes() == null) {
-			page.text("Your shards are not known yet, so all of them are shown. Type /huntingbox and click the item at the top once.");
+			page.text("The mod doesn't know your shards yet, so you see all of them. Type /huntingbox and click the item at the top once.");
 		}
 		List<Shard> shown = shown(find);
 		if (shown.isEmpty()) page.text("No shard found. Look under **All**, or search for something else."
@@ -125,7 +125,7 @@ final class ShardView {
 		for (int i = 0; i < shown.size(); i++) {
 			Shard shard = shown.get(i);
 			page.put(i % columns * (card + GAP), card, CARD_HEIGHT, () -> open(shard), (graphics, left, top, hovered) -> {
-				Look.box(graphics, left, top, card, CARD_HEIGHT, Look.MEDIUM, hovered ? Look.CARD_HOVER : Look.CARD);
+				Look.card(graphics, left, top, card, CARD_HEIGHT, hovered ? 1 : 0);
 				graphics.fill(left + 3, top + 5, left + 5, top + CARD_HEIGHT - 5, COLORS[shard.rarity()]);
 				graphics.item(head(shard), left + 8, top + 5);
 				Look.text(graphics, Look.cut(shard.name(), true, card - 32), left + 28, top + 4, COLORS[shard.rarity()], true);
@@ -157,8 +157,8 @@ final class ShardView {
 
 	private static void chip(GuideView page, int x, int width, String name, boolean chosen, Runnable click) {
 		page.put(x, width, CHIP_HEIGHT, click, (graphics, left, top, hovered) -> {
-			Look.box(graphics, left, top, width, CHIP_HEIGHT, Look.MEDIUM, chosen ? Look.CONTROL : hovered ? Look.CARD_HOVER : Look.CARD);
-			Look.centered(graphics, name, left + width / 2, top + 4, chosen ? Look.first() : hovered ? Look.TEXT : Look.SOFT, true);
+			Look.frame(graphics, left, top, width, CHIP_HEIGHT, Look.MEDIUM, chosen ? Look.CONTROL : hovered ? Look.CARD_HOVER : Look.CARD, chosen ? Look.first() : Look.CARD_EDGE);
+			Look.centered(graphics, name, left + width / 2, top + 4, chosen || hovered ? Look.TEXT : Look.SOFT, true);
 		});
 	}
 
@@ -172,13 +172,13 @@ final class ShardView {
 		page.text("**" + shard.attribute() + ":** " + shard.effect());
 		page.space(GAP);
 		amounts(page, amount);
-		page.text(level < 0 ? "Counted from level 0. Type /huntingbox and click the item at the top once, then this knows your level."
+		page.text(level < 0 ? "This starts from level 0. Type /huntingbox and click the item at the top once, then the mod knows your level."
 				: level == Fusion.TOP ? "You have this at level 10 already." : "You are at level " + level + ".");
 		plan = null;
 		wanted = amount;
 		if (amount == 0) return;
 		if (!money.prices.hasBazaar()) {
-			page.text("Waiting for the Bazaar's prices...");
+			page.text("Getting the prices...");
 			return;
 		}
 		Started before = started.get(shard);
@@ -189,9 +189,9 @@ final class ShardView {
 		plan = before != null ? before.plan : Fusion.LOADED.join().best(shard, amount, money.prices::offers, Math.max(0, gear.attribute("Pure Reptile")));
 		page.text(answer(shard, amount));
 		if (plan.fused().isEmpty()) return;
-		page.text("## Tree");
+		page.text("## What it is made of");
 		tree(page, width, amount);
-		page.text("## Steps");
+		page.text("## What to do\n\nClick a step when you are done with it.");
 		steps(page, width, amount, before == null ? Set.of() : before.done);
 	}
 
@@ -221,36 +221,36 @@ final class ShardView {
 		boolean sold = buy < Double.POSITIVE_INFINITY, fuse = !plan.fused().isEmpty();
 		List<String> lines = new ArrayList<>();
 		if (!fuse && !sold) {
-			return money.prices.offers(shard.item()).length == 0 ? "> [!tip] Not for sale\n> Nobody sells it at the Bazaar right now, and what you need to fuse it isn't there, either."
-					: "> [!tip] Not enough for sale\n> The Bazaar doesn't have " + amount + " of them, and fusing them isn't possible right now. Try a smaller number.";
+			return money.prices.offers(shard.item()).length == 0 ? "> [!tip] You can't get it now\n> Nobody sells it at the Bazaar right now, and you can't buy the parts to fuse it."
+					: "> [!tip] Too few for sale\n> The Bazaar doesn't have " + amount + " of them, and you can't fuse them right now. Try a smaller number.";
 		}
 		String coins = MoneyTracker.coins(plan.coins());
 		Prices.Usual usual = money.prices.usual(shard.item());
 		double normal = usual == null ? 0 : usual.buy() * amount;
 		boolean dear = sold && usual != null && buy > normal * DEAR;
 		if (dear && normal < plan.coins() * 1.1) {
-			lines.add("[!tip] Wait: it normally costs " + MoneyTracker.coins(normal));
-			lines.add("**Unusually dear today.** Buying costs " + MoneyTracker.coins(buy) + (fuse ? ", fusing " + coins + " with " + plan.fusions() + " fusions." : "."));
+			lines.add("[!tip] Wait! It normally costs " + MoneyTracker.coins(normal));
+			lines.add("**It costs too much today.** Buying costs " + MoneyTracker.coins(buy) + (fuse ? ", fusing " + coins + " with " + plan.fusions() + " fusions." : "."));
 		} else if (!fuse) {
 			lines.add("[!tip] Buy it: " + coins);
-			lines.add("Fusing would not save at least 10%.");
+			lines.add("Fusing it would save you almost nothing.");
 		} else {
 			lines.add("[!tip] Fuse it: " + coins + (sold && buy > plan.coins() ? ", saves " + MoneyTracker.coins(buy - plan.coins()) : ""));
 			lines.add((sold ? "Buying all " + amount + " costs " + MoneyTracker.coins(buy) + "." : "The Bazaar doesn't have " + amount + " of them.")
 					+ " This takes " + plan.fusions() + " fusions.");
-			if (dear) lines.add("**Unusually dear today:** buying normally costs about " + MoneyTracker.coins(normal) + ".");
+			if (dear) lines.add("**It costs too much today.** Normally you can buy it for about " + MoneyTracker.coins(normal) + ".");
 		}		if (fuse) plan.bought().forEach((part, count) -> {
 			Prices.Usual week = money.prices.usual(part.item());
 			if (week != null && plan.paid().get(part) > week.buy() * count * DEAR) {
-				lines.add("**" + part.name() + " is dear today:** normally about " + MoneyTracker.coins(week.buy() * count) + ".");
+				lines.add("**" + part.name() + " costs a lot today.** Normally it is about " + MoneyTracker.coins(week.buy() * count) + ".");
 			}
 		});
 		if (plan.bought().keySet().stream().allMatch(part -> money.prices.usual(part.item()) != null)) {
 			double orders = plan.bought().entrySet().stream().mapToDouble(part -> money.prices.usual(part.getKey().item()).order() * part.getValue()).sum();
-			if (orders < plan.coins() * 0.95) lines.add("If you can wait: buy orders for " + (fuse ? "the parts" : "it") + " normally cost about " + MoneyTracker.coins(orders) + ".");
+			if (orders < plan.coins() * 0.95) lines.add("You can wait? Then buy orders for " + (fuse ? "the parts" : "it") + " normally cost about " + MoneyTracker.coins(orders) + ".");
 		}
 		if (fuse && gear.attribute("Pure Reptile") > 0 && plan.recipes().values().stream().anyMatch(recipe -> recipe.first().reptile() || recipe.second().reptile())) {
-			lines.add("Counts on your Pure Reptile for doubles. With bad luck you need a few more.");
+			lines.add("Your Pure Reptile sometimes gives you two at once, so this counts on some luck. You may need a few more.");
 		}
 		return "> " + String.join("\n> ", lines);
 	}
@@ -278,7 +278,7 @@ final class ShardView {
 			Set<String> now = started.computeIfAbsent(shard, key -> new Started(amount, plan, new HashSet<>())).done;
 			if (!now.remove(what + pick)) now.add(what + pick);
 		}, (graphics, left, top, hovered) -> {
-			Look.box(graphics, left, top, width, height, Look.MEDIUM, hovered ? Look.CARD_HOVER : Look.CARD);
+			Look.card(graphics, left, top, width, height, hovered ? 1 : 0);
 			Look.box(graphics, left + 6, top + 5, 10, 10, Look.SMALL, checked ? Look.first() : Look.CONTROL);
 			graphics.item(head(icon), left + 22, top + (height - 16) / 2);
 			int noteWidth = Look.width(note, true);
@@ -367,7 +367,7 @@ final class ShardView {
 			draw(graphics, placed.first, box, first, below);
 			draw(graphics, placed.second, box, second, below);
 		}
-		Look.box(graphics, middle - box / 2, top, box, BOX_HEIGHT, Look.MEDIUM, node.fused ? Look.CONTROL : Look.CARD);
+		Look.frame(graphics, middle - box / 2, top, box, BOX_HEIGHT, Look.MEDIUM, node.fused ? Look.CONTROL : Look.CARD, node.fused ? Look.first() : Look.CARD_EDGE);
 		graphics.item(head(node.shard), middle - 8, top + 4);
 		Look.centered(graphics, Look.cut(node.shard.name(), true, box - 6), middle, top + 21, COLORS[node.shard.rarity()], true);
 		Look.centered(graphics, node.middle, middle, top + 32, Look.TEXT, false);

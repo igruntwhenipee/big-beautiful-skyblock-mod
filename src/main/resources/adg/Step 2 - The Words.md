@@ -1,4 +1,6 @@
-The role of the Mage in the terminals is written like this: **bl i2 ee2 / 2 / core / recore**. The lines divide the four sections, S1 to S4.
+Players write their jobs in short words, so they can type them fast. The Mage's jobs look like this: **bl i2 ee2 / 2 / core / recore**.
+
+There are four rooms with terminals: S1, S2, S3 and S4. Each **/** means "now the next room". You don't have to learn all of this at once. Come back here when you see a word you don't know.
 
 | Word | Meaning |
 | --- | --- |

@@ -77,9 +77,10 @@ public final class Settings {
 	public boolean filledMarkers = true;
 	public boolean labels = true;
 	/** The two colors of the theme. */
-	public int firstColor = 0xFFFFC94D;
-	public int secondColor = 0xFF6FE0FF;
-	public boolean smoothFont = true;
+	public int firstColor = Look.THEMES.getFirst().first();
+	public int secondColor = Look.THEMES.getFirst().second();
+	/** See {@link Look#PIXEL}. */
+	public int font = Look.PIXEL;
 	public boolean roundCorners = true;
 	/** Percent. */
 	public int panelOpacity = 80;
@@ -100,6 +101,7 @@ public final class Settings {
 	/** The player's own key for SkyCrypt, or empty. Never show or log it. */
 	public String skyCryptKey = "";
 
+	private static final int OLD_FIRST = 0xFFFFC94D, OLD_SECOND = 0xFF6FE0FF;
 	private final Path file;
 
 	public Settings(Path file) {
@@ -160,9 +162,13 @@ public final class Settings {
 		lineOpacity = number(values, "lineOpacity", lineOpacity, 20, 100);
 		filledMarkers = Boolean.parseBoolean(values.getProperty("filledMarkers", "" + filledMarkers));
 		labels = Boolean.parseBoolean(values.getProperty("labels", "" + labels));
-		firstColor = color(values, "firstColor", firstColor);
-		secondColor = color(values, "secondColor", secondColor);
-		smoothFont = Boolean.parseBoolean(values.getProperty("smoothFont", "" + smoothFont));
+		// Until 1.20 gold and ice came with the mod. Who never picked something else gets the new look.
+		boolean old = !values.containsKey("font") && color(values, "firstColor", OLD_FIRST) == OLD_FIRST && color(values, "secondColor", OLD_SECOND) == OLD_SECOND;
+		if (!old) {
+			firstColor = color(values, "firstColor", firstColor);
+			secondColor = color(values, "secondColor", secondColor);
+		}
+		font = number(values, "font", font, 0, 2);
 		roundCorners = Boolean.parseBoolean(values.getProperty("roundCorners", "" + roundCorners));
 		panelOpacity = number(values, "panelOpacity", panelOpacity, 0, 100);
 		panelSize = number(values, "panelSize", panelSize, 70, 200);
@@ -240,7 +246,7 @@ public final class Settings {
 		values.setProperty("labels", "" + labels);
 		values.setProperty("firstColor", ColorPicker.code(firstColor));
 		values.setProperty("secondColor", ColorPicker.code(secondColor));
-		values.setProperty("smoothFont", "" + smoothFont);
+		values.setProperty("font", "" + font);
 		values.setProperty("roundCorners", "" + roundCorners);
 		values.setProperty("panelOpacity", "" + panelOpacity);
 		values.setProperty("panelSize", "" + panelSize);

@@ -51,8 +51,8 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-Font: Nunito, Copyright 2014 The Nunito Project Authors, SIL Open Font License 1.1.
-The license is in licenses/Nunito-OFL.txt
+Font: Rubik, Copyright (c) 2015 by Hubert & Fischer, Hebrew characters (c) 2016 by Meir Sadan, SIL Open Font License 1.1.
+The license is in licenses/Rubik-OFL.txt
 
 dungeon-loot.txt (converted on 2026-12-26)
   The chances and prices of the reward chests, from the SkyBlock Wiki, https://hypixelskyblock.minecraft.wiki
@@ -61,6 +61,8 @@ The ADG tab retells https://hypixelskyblock.minecraft.wiki/w/Tutorial:F7_Advance
 
 The guides: written for this mod, with numbers from the SkyBlock Wiki (https://hypixelskyblock.minecraft.wiki).
 Many of the HOTM trees are from the experts of the Mining Cult Discord. The pictures were drawn for this mod.
+
+The icons and the banner: cut out of a design picture that the owner of this mod provided, some icons drawn to match it.
 
 Pictures in the ADG guide (adg/*.jpg)
 Made from "Goldor Phase Area Top-Down View with Notes" by AAAHHHHAHHAAHAAH, SkyBlock Wiki:

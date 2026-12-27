@@ -20,6 +20,7 @@ final class Look {
 	record Theme(String name, int first, int second) {}
 
 	static final List<Theme> THEMES = List.of(
+			new Theme("Sky Islands", 0xFFB266FF, 0xFF7FB2FF),
 			new Theme("Gold & Ice", 0xFFFFC94D, 0xFF6FE0FF),
 			new Theme("Ruby", 0xFFFF5C6C, 0xFFFFB36B),
 			new Theme("Jade", 0xFF4FE08A, 0xFFD3F06B),
@@ -27,10 +28,14 @@ final class Look {
 			new Theme("Sapphire", 0xFF5B9DFF, 0xFF7FF0E0),
 			new Theme("Snow", 0xFFFFFFFF, 0xFFA9B8DC));
 
-	/** Midnight blue, from the deepest to the lightest. */
-	static final int RAIL = 0xFF0A0E1A, INK = 0xFF0F1526, CARD = 0xFF19213A, CARD_HOVER = 0xFF212B4A, CONTROL = 0xFF2C3860,
-			CONTROL_HOVER = 0xFF3A487A;
-	static final int TEXT = 0xFFF6F2E9, SOFT = 0xFFAEB9D6;
+	/** Night purple, from the deepest to the lightest. */
+	static final int RAIL = 0xFF0B071B, INK = 0xFF110B26, CARD = 0xFF190F36, CARD_HOVER = 0xFF26184F, CONTROL = 0xFF3B2589,
+			CONTROL_HOVER = 0xFF5B3BC4;
+	/** The thin edge around windows and cards. */
+	static final int EDGE = 0xFF4B31A0, CARD_EDGE = 0xFF33216F;
+	static final int TEXT = 0xFFFBF7FF, SOFT = 0xFFCDC3EA;
+	/** What {@link Settings#font} can be. Pixel letters for names, smooth ones for reading. */
+	static final int PIXEL = 0, SMOOTH = 1, MINECRAFT = 2;
 	/** Corner sizes there are pictures for. */
 	static final int SMALL = 2, MEDIUM = 4, LARGE = 6;
 	static final int LINE = 10;
@@ -96,6 +101,68 @@ final class Look {
 		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, id("round/r" + corner + "_" + pixels), x, y, width, height, color);
 	}
 
+	/** Only the edge of a box. */
+	static void edge(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int corner, int color) {
+		if (width <= 0 || height <= 0) return;
+		if (!settings.roundCorners) {
+			graphics.outline(x, y, width, height, color);
+			return;
+		}
+		int pixels = Math.clamp(Math.round(guiScale() * zoom), 2, 4);
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, id("round/e" + corner + "_" + pixels), x, y, width, height, color);
+	}
+
+	static void frame(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int corner, int fill, int edge) {
+		box(graphics, x, y, width, height, corner, fill);
+		edge(graphics, x, y, width, height, corner, edge);
+	}
+
+	/** Something in a list. @param hover from 0 to 1 */
+	static void card(GuiGraphicsExtractor graphics, int x, int y, int width, int height, double hover) {
+		frame(graphics, x, y, width, height, MEDIUM, ARGB.srgbLerp((float) hover, CARD, CARD_HOVER), ARGB.srgbLerp((float) hover, CARD_EDGE, first()));
+	}
+
+	/** The main color, but darker and stronger. */
+	static int deep() {
+		int color = first();
+		return ARGB.color(deep(ARGB.red(color)), deep(ARGB.green(color)), deep(ARGB.blue(color)));
+	}
+
+	private static int deep(int part) {
+		return part * part * 85 / 25_500;
+	}
+
+	/** White, or dark on a light color. */
+	private static int letters(int background) {
+		return ARGB.red(background) * 3 + ARGB.green(background) * 6 + ARGB.blue(background) > 1350 ? RAIL : TEXT;
+	}
+
+	/** A button that stands out, with light from above. @param hover from 0 to 1 */
+	static void button(GuiGraphicsExtractor graphics, String label, int x, int y, int width, int height, double hover) {
+		int fill = ARGB.srgbLerp((float) hover * 0.35f, deep(), first());
+		frame(graphics, x, y, width, height, MEDIUM, fill, first());
+		graphics.fill(x + 3, y + 1, x + width - 3, y + 2, ARGB.srgbLerp(0.4f, first(), 0xFFFFFFFF));
+		graphics.fill(x + 3, y + height - 2, x + width - 3, y + height - 1, ARGB.srgbLerp(0.4f, fill, RAIL));
+		centered(graphics, label, x + width / 2, y + (height - 8) / 2, letters(fill), true);
+	}
+
+	/** A short number in a small frame. */
+	static void number(GuiGraphicsExtractor graphics, String number, int x, int y) {
+		frame(graphics, x, y, 16, 16, MEDIUM, deep(), first());
+		centered(graphics, number, x + 8, y + 4, letters(deep()), true);
+	}
+
+	/** An icon in a frame of its own. */
+	static void tile(GuiGraphicsExtractor graphics, String icon, int x, int y, int size, boolean hovered) {
+		frame(graphics, x, y, size, size, LARGE, hovered ? CARD_HOVER : RAIL, hovered ? first() : CONTROL_HOVER);
+		icon(graphics, icon, x + size / 8, y + size / 8, size - size / 4);
+	}
+
+	/** A size at which pixel letters stay sharp. */
+	static float sharp(float scale) {
+		return Math.max(1, (float) Math.round(scale * guiScale()) / guiScale());
+	}
+
 	/** A thin bar that goes from one theme color to the other. */
 	static void themeBar(GuiGraphicsExtractor graphics, int x, int y, int width, int height) {
 		int parts = 32;
@@ -113,6 +180,16 @@ final class Look {
 		graphics.blit(RenderPipelines.GUI_TEXTURED, id("textures/gui/logo_" + pixels + ".png"), x, y, 0, 0, size, size, size, size);
 	}
 
+	/** One of the mod's icons. Made by tools/pixel-art.ps1. */
+	static void icon(GuiGraphicsExtractor graphics, String name, int x, int y, int size) {
+		int pixels = size * guiScale() * zoom <= 40 ? 32 : 64;
+		graphics.blit(RenderPipelines.GUI_TEXTURED, iconFile(name, pixels), x, y, 0, 0, size, size, size, size);
+	}
+
+	static Identifier iconFile(String name, int pixels) {
+		return id("textures/gui/icon/" + name + "_" + pixels + ".png");
+	}
+
 	// ---- Text ----
 
 	static Font font() {
@@ -121,13 +198,22 @@ final class Look {
 
 	/** Every size on screen has its own letters, so they are always sharp. */
 	private static Style style(boolean bold) {
-		if (!settings.smoothFont) return Style.EMPTY;
+		return settings.font == PIXEL && bold ? Style.EMPTY : readingStyle(bold);
+	}
+
+	private static Style readingStyle(boolean bold) {
+		if (settings.font == MINECRAFT) return Style.EMPTY;
 		int size = Math.clamp(Math.round(guiScale() * zoom), 1, LARGEST_FONT);
 		return Style.EMPTY.withFont(new FontDescription.Resource(id((bold ? "bold_" : "regular_") + size)));
 	}
 
-	static Component styled(String text, boolean bold) {
+	static MutableComponent styled(String text, boolean bold) {
 		return Component.literal(text).withStyle(style(bold));
+	}
+
+	/** For long text: bold words in it have the same kind of letters as the others. */
+	static MutableComponent reading(String text, boolean bold) {
+		return Component.literal(text).withStyle(readingStyle(bold));
 	}
 
 	static int width(String text, boolean bold) {
@@ -143,7 +229,7 @@ final class Look {
 	}
 
 	static void text(GuiGraphicsExtractor graphics, String text, int x, int y, int color, boolean bold) {
-		graphics.text(font(), styled(text, bold), x, y, color, !settings.smoothFont);
+		graphics.text(font(), styled(text, bold), x, y, color, settings.font == MINECRAFT);
 	}
 
 	static void centered(GuiGraphicsExtractor graphics, String text, int x, int y, int color, boolean bold) {
@@ -157,7 +243,7 @@ final class Look {
 
 	/** Text that goes from one theme color to the other. */
 	static void themeText(GuiGraphicsExtractor graphics, String text, int x, int y) {
-		graphics.text(font(), themed(text, style(true)), x, y, 0xFFFFFFFF, !settings.smoothFont);
+		graphics.text(font(), themed(text, style(true)), x, y, 0xFFFFFFFF, settings.font != SMOOTH);
 	}
 
 	private static MutableComponent themed(String text, Style style) {
@@ -184,7 +270,7 @@ final class Look {
 		scaled(graphics, x, y, scale, () -> {
 			int nameWidth = width(name, true), distanceWidth = distance.isEmpty() ? 0 : 5 + width(distance, true);
 			int width = TAG_PADDING * 2 + 8 + nameWidth + distanceWidth, left = -width / 2;
-			box(graphics, left, -TAG_HEIGHT, width, TAG_HEIGHT, LARGE, panelBackground());
+			frame(graphics, left, -TAG_HEIGHT, width, TAG_HEIGHT, MEDIUM, panelBackground(), ARGB.color(200, EDGE));
 			box(graphics, left + TAG_PADDING, -TAG_HEIGHT + 5, 5, 5, SMALL, color);
 			int textX = left + TAG_PADDING + 8, textY = -TAG_HEIGHT + 4;
 			text(graphics, name, textX, textY, TEXT, true);

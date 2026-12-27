@@ -1,4 +1,8 @@
-> **Terminals:** 21 / ll ee3 / 1 bl / 1
+> **S1:** terminal 2, then 1
+> **S2:** the left lever, then go into S3 first
+> **S3:** terminal 1, then both levers if they are free
+> **S4:** terminal 1
+> People write this in the chat as: 21 / ll ee3 / 1 bl / 1
 
 ![[Way - Tank.jpg]]
 

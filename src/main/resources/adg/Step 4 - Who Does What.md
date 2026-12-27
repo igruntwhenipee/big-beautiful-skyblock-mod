@@ -1,5 +1,7 @@
 The whole run in two tables. Your own class has a page with every step.
 
+The short words are explained in [[Step 2 - The Words|The Words]]: **bl** both levers, **ll** left lever, **rl** right lever, **dev** the device, **ss** Simon Says.
+
 ## Before the terminals
 
 | Class | Clearing | Maxor | Storm |

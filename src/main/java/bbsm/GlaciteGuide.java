@@ -302,13 +302,13 @@ public final class GlaciteGuide implements ClientModInitializer {
 			// That screen draws the panels itself.
 			if (client.gui.screen() instanceof MovePanelsScreen) return;
 			if (settings.panel && !lines.isEmpty()) {
-				InfoPanel.draw(graphics, settings, lines, settings.panelX, settings.panelY, panelAccent());
+				InfoPanel.draw(graphics, settings, lines, settings.panelX, settings.panelY, panelAccent(), panelIcon());
 			}
 			if (settings.money && money.shown()) {
-				InfoPanel.draw(graphics, settings, money.lines(), settings.moneyX, settings.moneyY, money.accent());
+				InfoPanel.draw(graphics, settings, money.lines(), settings.moneyX, settings.moneyY, money.accent(), "coin");
 			}
 			if (settings.slayer && onSkyblock && slayer.quest() != null) {
-				InfoPanel.draw(graphics, settings, slayer.lines(), settings.slayerX, settings.slayerY, slayer.accent());
+				InfoPanel.draw(graphics, settings, slayer.lines(), settings.slayerX, settings.slayerY, slayer.accent(), "skull");
 			}
 			long now = System.currentTimeMillis();
 			if (settings.abilityBar && showAbility()) {
@@ -469,7 +469,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 		LocalPlayer player = Minecraft.getInstance().player;
 		if (player != null && adg.onChat(message.getString(), player.getGameProfile().name(), GlaciteGuide::whereIs, System.currentTimeMillis()) && settings.adg && adg.role() != null && !adgHinted) {
 			adgHinted = true;
-			say(player, "The ADG line shows the " + adg.role().label() + " role. Your party plays another way? Switch it off in /bbsm under ADG Line.");
+			say(player, "The line shows you what to do as " + adg.role().label() + ". Does your party do it another way? Type /bbsm and turn off ADG Line.");
 		}
 		TreeKind cut = area.hasTrees() && player != null ? TreeGuide.gift(message.getString()) : null;
 		if (cut != null) {
@@ -720,7 +720,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 			}
 			if (corpses.answer() == Boolean.TRUE && stops.isEmpty() && !corpsesDone) {
 				corpsesDone = true;
-				say(player, corpses.allLooted() ? "All corpses are looted." : "No corpse spots left to check.");
+				say(player, corpses.allLooted() ? "You opened every corpse here." : "You looked at every spot where a corpse can be.");
 			}
 		}
 		if (corpseRoute.run(pos -> level.isLoaded(pos)
@@ -1589,27 +1589,32 @@ public final class GlaciteGuide implements ClientModInitializer {
 		if (target == null && best == null) return List.of();
 		List<InfoPanel.Line> lines = new ArrayList<>();
 		if (target != null && target.kind() == OreKind.TREE) {
-			return List.of(new InfoPanel.Line("Tree Route", Look.TEXT), new InfoPanel.Line(label() + "  " + Math.round(remaining) + "m", panelAccent()),
+			return List.of(new InfoPanel.Line("Next tree", Look.TEXT), new InfoPanel.Line(label() + "  " + Math.round(remaining) + "m", panelAccent()),
 					new InfoPanel.Line(trees.progress(), 0xFFFFFFFF));
 		}
-		lines.add(new InfoPanel.Line("Mining Guide", Look.TEXT));
-		if (best != null) lines.add(new InfoPanel.Line(mithrilName(best) + ", breaks " + best.blocks(), panelAccent()));
+		lines.add(new InfoPanel.Line("Go here next", Look.TEXT));
+		if (best != null) lines.add(new InfoPanel.Line(mithrilName(best) + ", breaks " + best.blocks() + " blocks", panelAccent()));
 		else lines.add(new InfoPanel.Line(label() + "  " + Math.round(remaining) + "m", panelAccent()));
-		lines.add(ability.isReady() ? new InfoPanel.Line("Ability ready", 0xFF6BE675)
-				: new InfoPanel.Line("Ability " + ability.timeLeft(), 0xFFA0A6B0));
+		lines.add(ability.isReady() ? new InfoPanel.Line("Pickaxe power ready", 0xFF6BE675)
+				: new InfoPanel.Line("Pickaxe power " + ability.timeLeft(), 0xFFC3CDE6));
 		if (target == null) return lines;
 		if (target.kind() == OreKind.CORPSE && corpses != null && !corpses.leftText(true).isEmpty()) {
-			lines.add(new InfoPanel.Line("Left: " + corpses.leftText(true), 0xFFFFFFFF));
+			lines.add(new InfoPanel.Line("Still to find: " + corpses.leftText(true), 0xFFFFFFFF));
 		}
 		if (target.kind() == OreKind.TUNGSTEN) {
 			String mined = veinMined + "% mined";
-			lines.add(new InfoPanel.Line(area == Area.MINESHAFT ? mined : "Vein " + tungstenRoute.position() + "/"
+			lines.add(new InfoPanel.Line(area == Area.MINESHAFT ? mined : "Ore spot " + tungstenRoute.position() + " of "
 					+ tungstenRoute.order().size() + ", " + mined, 0xFFFFFFFF));
 		}
 		if (settings.jadeRoute && area != Area.MINESHAFT && jadeRoute.position() > 0) {
-			lines.add(new InfoPanel.Line("Route stop " + jadeRoute.position() + "/" + jadeRoute.stops().size(), 0xFFFFFFFF));
+			lines.add(new InfoPanel.Line("Stop " + jadeRoute.position() + " of " + jadeRoute.stops().size(), 0xFFFFFFFF));
 		}
 		return lines;
+	}
+
+	String panelIcon() {
+		if (settings.adg && adg.part() != null) return "flag";
+		return target != null && target.kind() == OreKind.TREE ? "pin" : "pickaxe";
 	}
 
 	int panelAccent() {

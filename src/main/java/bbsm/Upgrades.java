@@ -278,7 +278,7 @@ final class Upgrades {
 	 * @param name as the game shows it
 	 */
 	static String drillPage(Profile.Item drill, String name, boolean ironman, Prices prices) {
-		if (drill == null) return "## Your drill\n\nYou have no drill with you. Take it along and open this tab to see what is missing on it.\n\n";
+		if (drill == null) return "## Your drill\n\nYou have no drill with you. Put it in your inventory and open this page again, then you see what it is missing.\n\n";
 		boolean big = named(drill, TUNNEL_DRILLS);
 		List<Upgrade> missing = (ironman ? IRONMAN : NORMAL).stream()
 				.filter(upgrade -> upgrade.onDrill != null && (big || upgrade.main) && !upgrade.onDrill.test(drill)).sorted(order(prices)).toList();
@@ -290,7 +290,7 @@ final class Upgrades {
 				page.append("| ").append(String.join(" | ", upgrade.name.replaceFirst(" (on|in) the drill", ""), cost(upgrade), upgrade.why)).append(" |\n");
 			}
 		}
-		return page.append(big ? "\n" : "\nSave the expensive things for a drill with breaking power 9.\n\n").toString();
+		return page.append(big ? "\n" : "\nDon't buy the expensive things for this drill. Wait until you have one with breaking power 9.\n\n").toString();
 	}
 
 	/**
@@ -325,7 +325,7 @@ final class Upgrades {
 				page.append("| ").append(String.join(" | ", upgrade.name, "" + upgrade.hotm, cost(upgrade), upgrade.why)).append(" |\n");
 			}
 		}
-		return page.append("\n## What I see\n\n").append(seen(profile)).toString();
+		return page.append("\n## What the mod knows about you\n\n").append(seen(profile)).toString();
 	}
 
 	private static String cost(Upgrade upgrade) {

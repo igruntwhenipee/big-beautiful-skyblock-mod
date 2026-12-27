@@ -1,0 +1,142 @@
+# The hard words of SkyBlock, said simply. One line each: the word and its other forms, then what it means.
+# A word written small also counts with a big first letter. A word with a big letter only counts like that.
+SkyBlock basics
+Bazaar|The shop where players sell each other lots of the same thing, like ores and shards. Type /bz
+Auction House|The shop where players sell single items, like swords and pets. Type /ah
+buy order,buy orders|You say what you want to pay at the Bazaar, and wait until somebody sells to you. Cheaper, but slower
+NPC,NPCs|A person the game controls, not a real player. Many of them are shops
+XP|Points you get for doing things. Collect enough and your level goes up
+Ironman|A way to play where you can't trade with others. You find or make everything yourself
+collection,collections|The game counts how much of each thing you ever picked up. Higher counts unlock recipes
+forge,Forge,forged|A place in the Dwarven Mines that makes special items. You put things in, wait, and come back later
+essence,Essence|A dungeon treasure. You pay with it to put stars on your gear
+bits,Bits|Special money from Booster Cookies. Spend it at Elizabeth in the Community Center
+warp,Warp|Teleporting to a place with a command, like /warp hub
+event,events,Events|Something special that happens for a short time and gives extra rewards
+Booster Cookie|An item you eat to get helpful bonuses for 4 days
+Fairy Souls,Fairy Soul|Little pink heads hidden all over SkyBlock. Collect them for more power
+sack,sacks,Sacks|A bag that keeps ores, wood or mob drops for you, so your inventory stays empty
+mayor|A character players vote for. Each one gives everybody different bonuses for a SkyBlock year
+lobby|One copy of an island. If yours is crowded, you can switch to another
+perk,perks|A bonus you pick and keep
+token,tokens|What you pay to unlock a new perk in a HOTM or HotF tree
+Numbers about you
+Mining Speed|How fast you break blocks
+Mining Fortune|Gives you more drops from each block. 100 means twice as much
+Foraging Fortune|Gives you more logs from each tree. 100 means twice as much
+Farming Fortune|Gives you more crops from each plant. 100 means twice as much
+Fortune|Gives you more drops from the same work. 100 means twice as much
+Mining Spread|Breaks some blocks around the one you mine, too. More of it means more blocks at once
+Pristine|The chance that a gemstone drops one size better
+breaking power,Breaking power,Breaking Power|How hard a block your tool can break. Too low, and nothing happens
+Sweep|How many logs of a tree one hit cuts
+Magic Find|Makes rare drops come more often
+Strength|Makes your hits stronger
+Crit Damage|How much more a lucky, critical hit does
+Crit Chance|How often you land a critical hit. 100 means always
+Ferocity|The chance that your hit counts twice or more
+Defense|Makes hits from monsters hurt less
+Intelligence|Gives you more Mana
+Mana,mana|The blue bar. You use it up for the special powers of your items
+true damage|Damage that Defense does not stop
+ability damage|How hard the right-click powers of your items hit
+melee|Hitting with a sword, up close
+Wisdom,Mining Wisdom,Combat Wisdom,Foraging Wisdom|Gives you more XP for the same work
+Accessory Power|All your accessories together make this number. Higher makes you stronger
+accessory,accessories,Accessories|Small items like rings and talismans. They help you just by being in your bag
+Making gear better
+gear|What you wear and carry: armor, weapons, tools
+equipment,Equipment|Four extra pieces you wear besides armor: necklace, cloak, belt and gloves. Type /stats
+loadout,loadouts|Your gear, pet and perks saved together. You change them all with one click
+rarity|How special an item is: common, uncommon, rare, epic, legendary, mythic
+reforge,Reforge,reforges|A small upgrade that puts a new word in front of an item's name. Done at the Blacksmith or with a special stone
+Recombobulator,Recombobulator 3000|An item that makes your gear one rarity better, for good
+enchantment,enchantments|A bonus put on an item with an enchanted book
+gem slot,gem slots|A hole in your gear where you can put a gemstone for a bonus
+Rough|The smallest size of a gemstone
+Flawed|The second size of a gemstone, made from 80 Rough ones
+Fine|The middle size of a gemstone, made from 80 Flawed ones
+Flawless|The second best size of a gemstone, made from 80 Fine ones
+Perfect|The best size of a gemstone, made from 5 Flawless ones
+attribute,attributes,Attributes|Small bonuses you unlock with shards. Collect more of the same shard to make one stronger
+shard,shards,Shards,attribute shard|An item that gives you one attribute. More of the same kind make it stronger
+fuse,fusing,Fusing,Fuse|Putting two kinds of shards together to get a different one
+cooldown|How long you wait before you can use a power again
+Mining
+HOTM|Heart of the Mountain, your mining level. Every level lets you unlock better mining perks. Type /hotm
+commission,commissions,Commissions|A small job from the miners, like "mine 350 Mithril". You get HOTM XP and powder for it
+powder,Powder|What you pay to make your HOTM perks stronger. You get it by mining
+Mithril Powder|Powder from the Dwarven Mines. Makes your first HOTM perks stronger
+Gemstone Powder|Powder from the Crystal Hollows. Makes HOTM perks stronger
+Glacite Powder|Powder from the Glacite Tunnels and mineshafts. Makes the best HOTM perks stronger
+Mithril|The gray and blue ore of the Dwarven Mines
+Titanium|A rare white ore that shows up in between Mithril
+Tungsten|A metal in the Glacite Tunnels. It looks like clay
+Umber|A brown metal in the Glacite Tunnels
+Glacite|The ice you mine in the Glacite Tunnels. Mineshafts can show up when you mine there
+Glacite Tunnels|The cold caves below the Dwarven Mines. You need HOTM 7 to get in
+mineshaft,mineshafts,Mineshafts|A small secret cave you can find while you mine in the Glacite Tunnels. It has gems and frozen corpses
+Core of the Mountain,Peak of the Mountain|The perk in the middle of your HOTM tree. Every level gives you something new
+fossil,fossils,Fossils|An old bone you dig out in the Glacite Tunnels. Dr. Stone wants them
+Emissary,Emissaries|A person in the mines who gives you commissions
+corpse,corpses,Corpses|A frozen miner in a mineshaft. Open it to get loot. Most of them need a key
+Cold|Goes up while you are in the tunnels. At 100 you freeze and have to start again
+Cold Resistance|Makes you freeze more slowly, so you can stay longer
+vein,veins|A group of ore blocks next to each other
+Crystal Hollows|A big cave full of gemstones, below the Dwarven Mines
+Crystal Nucleus,Nucleus|The middle of the Crystal Hollows. Bring five crystals there to get loot
+Scatha|A rare worm in the Crystal Hollows. It can drop a very good mining pet
+Pickobulus|A pickaxe power that throws a blast and breaks many blocks at once
+Mining Speed Boost|A pickaxe power that makes you mine much faster for some seconds
+drill,drills|A mining tool that is better than a pickaxe. It needs fuel
+Foraging
+HotF|Heart of the Forest, your tree cutting level on Galatea. Every level unlocks better perks
+Galatea|The island for cutting trees and hunting
+Tree Gift,Tree Gifts|The reward in the chat when a tree you cut is gone
+Agatha's Power|A bonus you make stronger with Agatha's Coupons
+coupon,coupons,Agatha's Coupon,Agatha's Coupons|What you win in a foraging contest. You trade it for upgrades
+contest,contests,Contests|A race: cut more of one kind of wood than the others before the time is over
+Hunting|A skill. You catch animals to get their shards
+critter,critters,Critters|A small animal you can catch
+Etherwarp|Sneak and right-click to teleport onto the block you look at
+Combat
+slayer,slayers,Slayer|A boss fight you pay for. First kill some monsters, then your own boss comes
+Slayer XP|Points for slaying bosses. They raise your slayer level
+tier,tiers|How hard the boss is. 1 is easy, 5 is very hard
+Maddox|The man in the Hub who starts slayer fights. He is in the cellar of the Tavern
+Attuned|The word next to the blaze boss. Hit it with the dagger that has the same word
+drop,drops|What a monster leaves behind for you
+drop chance|How often you get an item. 1 in 100 means about once in 100 tries
+RNG meter|A bar that fills while you play. When it is full, you get the drop you picked for sure
+Soulflow|Fuel that some items use to heal you or make you stronger
+Dungeons
+Catacombs|The dungeon. You run through it with four others and fight a boss at the end
+floor,floors|One level of the dungeon. Each has its own boss, and 7 is the hardest
+Master Mode|The same floors again, but much harder and with better loot
+class|Your job in the dungeon: Archer, Berserk, Healer, Mage or Tank
+party|The people you play with. A dungeon party has five
+secret,secrets,Secrets|Hidden chests, items and bats in dungeon rooms. They count for your score
+score|The points your party gets for a dungeon run. More points, better chests
+class milestone|Goes up when you do your job in the run, like dealing damage. Too low, and you get less XP
+dungeon item,dungeon gear|Gear that gets stronger inside the dungeon
+crypt,crypts,Crypts|A stone coffin in the dungeon. Blow it up and kill the zombie inside for extra score
+Mimic|A monster that hides in a trapped chest. Killing it gives extra score
+Blood Room,blood room|The room behind the big red door. You have to beat it before the boss
+blood rush,Blood rush|Opening the way to the red door first, as fast as you can
+blood camp,blood camping|Waiting in the Blood Room and killing each monster as it appears
+fairy room|The pink room in the middle of the way. It is always safe
+split,Split|Your part of the dungeon map to clear
+S1,S2,S3,S4|The four terminal rooms on floor 7. S1 is the first and S4 the last
+terminal,terminals,Terminals|A small puzzle in a menu during the floor 7 boss. Solve it to open the next gate
+device,devices,Device|A puzzle on a wall during the floor 7 boss
+melody|The terminal with moving notes. It takes the longest, so others help
+Simon Says|The device where you repeat the buttons that lit up
+leap,leaps,Leap,leaping|Teleporting to a friend in your party with a Spirit Leap or Infinileap
+pad,pads|A colored plate at Storm. Standing on it brings down a pillar that crushes him
+mask,masks|A hat that saves you once when you would die. Then it needs time to work again
+clearing,Clearing|Killing the monsters in the rooms before the boss
+starred|A monster with a star on its name. All of them must die to finish the room
+ADG|Advanced Dungeon Guides, a group that wrote down who does what on floor 7
+predev,Predev|Getting devices 2 and 3 almost ready early, so they need one click later
+early enter|Going into the next part first, so the others can teleport to you
+Goldor's tunnel|The long hall in the middle of the terminal rooms, where you fight Goldor

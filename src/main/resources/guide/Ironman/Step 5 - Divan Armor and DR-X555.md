@@ -19,9 +19,9 @@ Dig long tunnels with the Jungle Pickaxe. About 700,000 Hard Stone give you all 
 | Sapphire | 6 different robot parts | Automatons drop each kind at 5%. Bring them to Professor Robot |
 | Topaz | Nothing | Hit Bal once in Khazad-dum. He is back every minute |
 
-1. **Set up one good lobby and stay in it.** Find the five places with Wishing Compasses, save them and dig straight tunnels between them.
+1. **Set up one good lobby and stay in it.** Find the five places with Wishing Compasses and save them. Then dig straight tunnels between them.
 2. **Collect Jungle Keys, eggs and robot parts first**, then do several runs in a row.
-3. **More loot per run:** one item each from a Mole pet at level 100, Gemma's High Roller (Diamond Essence shop) and Miner's Blessing (HOTM 8, in the Nucleus Runs tree).
+3. **More loot per run:** three things give you one more item each. They are a Mole pet at level 100, Gemma's High Roller (Diamond Essence shop) and Miner's Blessing (HOTM 8, in the Nucleus Runs tree).
 
 What 70 runs bring on average:
 

@@ -33,18 +33,18 @@ final class MovePanelsScreen extends Screen {
 	@Override
 	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
 		graphics.fill(0, 0, width, height, 0x60000000);
-		Look.shadowed(graphics, "Drag a panel or the bar to move it", width / 2, height / 2 - 10, Look.TEXT, true);
+		Look.shadowed(graphics, "Hold the mouse on a box and drag it", width / 2, height / 2 - 10, Look.TEXT, true);
 		Look.shadowed(graphics, "Press Esc when you are done", width / 2, height / 2 + 2, Look.SOFT, false);
 		for (Panel panel : Panel.values()) {
 			Box box = box(panel);
 			if (box == null || !(dragging == panel || dragging == null && box.contains(mouseX, mouseY))) continue;
 			Look.box(graphics, box.x - 2, box.y - 2, box.width + 4, box.height + 4, Look.LARGE, Look.first());
 		}
-		if (settings.panel) InfoPanel.draw(graphics, settings, infoLines(), settings.panelX, settings.panelY, guide.panelAccent());
+		if (settings.panel) InfoPanel.draw(graphics, settings, infoLines(), settings.panelX, settings.panelY, guide.panelAccent(), guide.panelIcon());
 		if (settings.money) {
-			InfoPanel.draw(graphics, settings, guide.money().lines(), settings.moneyX, settings.moneyY, guide.money().accent());
+			InfoPanel.draw(graphics, settings, guide.money().lines(), settings.moneyX, settings.moneyY, guide.money().accent(), "coin");
 		}
-		if (settings.slayer) InfoPanel.draw(graphics, settings, slayerLines(), settings.slayerX, settings.slayerY, guide.slayer().accent());
+		if (settings.slayer) InfoPanel.draw(graphics, settings, slayerLines(), settings.slayerX, settings.slayerY, guide.slayer().accent(), "skull");
 		// An example, so there is something to see while the ability is ready.
 		if (settings.abilityBar) AbilityBar.draw(graphics, settings, 0.6, 16_000);
 	}
@@ -52,13 +52,13 @@ final class MovePanelsScreen extends Screen {
 	private List<InfoPanel.Line> infoLines() {
 		List<InfoPanel.Line> lines = guide.panelLines();
 		return lines.isEmpty() ? List.of(new InfoPanel.Line("Mining Guide", Look.TEXT),
-				new InfoPanel.Line("Shows up in the tunnels", 0xFFFFFFFF)) : lines;
+				new InfoPanel.Line("You see this in the tunnels", 0xFFFFFFFF)) : lines;
 	}
 
 	private List<InfoPanel.Line> slayerLines() {
 		List<InfoPanel.Line> lines = guide.slayer().lines();
 		return lines.isEmpty() ? List.of(new InfoPanel.Line("Slayer", Look.TEXT),
-				new InfoPanel.Line("Shows up during a slayer quest", 0xFFFFFFFF)) : lines;
+				new InfoPanel.Line("You see this in a slayer fight", 0xFFFFFFFF)) : lines;
 	}
 
 	/** Null if it is switched off. */

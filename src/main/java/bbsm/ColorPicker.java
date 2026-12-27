@@ -129,7 +129,7 @@ final class ColorPicker {
 			Look.box(graphics, swatchLeft(i), swatchTop(), SWATCH, SWATCH, Look.MEDIUM, SWATCHES.get(i));
 		}
 
-		Look.box(graphics, x + PADDING, codeTop(), 70, 16, Look.MEDIUM, Look.CARD);
+		Look.card(graphics, x + PADDING, codeTop(), 70, 16, 0);
 		Look.box(graphics, x + PADDING + 4, codeTop() + 5, 6, 6, Look.SMALL, color);
 		Look.text(graphics, code.getValue(), x + PADDING + 14, codeTop() + 4, Look.TEXT, false);
 		if (code.isFocused()) cursor(graphics, code, x + PADDING + 14, codeTop() + 4);

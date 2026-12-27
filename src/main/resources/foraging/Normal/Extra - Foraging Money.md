@@ -15,7 +15,7 @@ Sold at once at the Bazaar as enchanted logs, before tax.
 
 - Helix logs are worth a little more, but the wood is far tougher. With weak gear figs pay better.
 - **Measured by SkyCofl on 2026-12-24**, all players together: figs 14 million an hour, helix 12, mangroves 10.
-- **Good players make far more.** On the Foraging Islands Discord they say about 34 million an hour early on and 70 to 90 million with maxed gear, at 12 to 15 trees a minute.
+- **Good players make far more.** On the Foraging Islands Discord they say about 34 million an hour early on. With the best gear it is 70 to 90 million, at 12 to 15 trees a minute.
 - So after gear, a good route counts most: an empty lobby, a fixed round of trees, and teleporting instead of walking.
 - **Use the weather.** In Moonglade it changes every hour from :35 to :55. Every third time is a Thunderstorm: 25 Fortune and 10% more Forest Whispers.
 - **Stay in one round.** `/bbsm`, **Tree Route** leads you around 17 trees. When you finish, the first one is back.

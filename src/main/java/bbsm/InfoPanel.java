@@ -17,7 +17,8 @@ final class InfoPanel {
 	private static final int LINE_HEIGHT = 11;
 	/** The title has a thin line below it. */
 	private static final int TITLE_SPACE = 5;
-	private static final int DOT = 9;
+	/** The icon in front of the title, and the room it takes. */
+	private static final int ICON = 10, ICON_SPACE = 14;
 	private static final int COLUMN_GAP = 14;
 
 	private InfoPanel() {}
@@ -26,7 +27,7 @@ final class InfoPanel {
 		int width = 0;
 		for (int i = 0; i < lines.size(); i++) {
 			Line line = lines.get(i);
-			width = Math.max(width, (i == 0 ? DOT : 0) + Look.width(line.text, true)
+			width = Math.max(width, (i == 0 ? ICON_SPACE : 0) + Look.width(line.text, true)
 					+ (line.value.isEmpty() ? 0 : COLUMN_GAP + Look.width(line.value, true)));
 		}
 		return width + PADDING * 2;
@@ -44,18 +45,18 @@ final class InfoPanel {
 		return plainHeight(lines) * settings.panelSize / 100;
 	}
 
-	static void draw(GuiGraphicsExtractor graphics, Settings settings, List<Line> lines, int panelX, int panelY, int accent) {
+	static void draw(GuiGraphicsExtractor graphics, Settings settings, List<Line> lines, int panelX, int panelY, int accent, String icon) {
 		// Stay on screen when the window gets smaller.
 		int x = Math.clamp(panelX, 0, Math.max(0, graphics.guiWidth() - width(lines, settings)));
 		int y = Math.clamp(panelY, 0, Math.max(0, graphics.guiHeight() - height(lines, settings)));
 		Look.scaled(graphics, x, y, settings.panelSize / 100f, () -> {
 			int width = plainWidth(lines), textY = PADDING - 1;
-			Look.box(graphics, 0, 0, width, plainHeight(lines), Look.LARGE, Look.panelBackground());
+			Look.frame(graphics, 0, 0, width, plainHeight(lines), Look.LARGE, Look.panelBackground(), ARGB.color(220, Look.EDGE));
 			for (int i = 0; i < lines.size(); i++) {
 				Line line = lines.get(i);
 				boolean title = i == 0;
-				if (title) Look.box(graphics, PADDING, textY + 1, 5, 5, Look.SMALL, accent);
-				Look.text(graphics, line.text, PADDING + (title ? DOT : 0), textY, title ? Look.TEXT : line.color, true);
+				if (title) Look.icon(graphics, icon, PADDING, textY - 1, ICON);
+				Look.text(graphics, line.text, PADDING + (title ? ICON_SPACE : 0), textY, title ? Look.TEXT : line.color, true);
 				if (!line.value.isEmpty()) {
 					Look.text(graphics, line.value, width - PADDING - Look.width(line.value, true), textY, title ? Look.SOFT : line.color, true);
 				}

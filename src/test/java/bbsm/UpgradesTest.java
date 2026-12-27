@@ -102,7 +102,7 @@ class UpgradesTest {
 		assertFalse(page.contains("Efficiency") || page.contains("Flowstate") || page.contains("| Stellar") || page.contains("Haste"), page);
 		// A small drill is soon replaced.
 		page = Upgrades.drillPage(new Profile.Item("mithril drill sx-r226", List.of("x")), "Mithril Drill SX-R226", false, prices);
-		assertTrue(page.contains("| Lapidary V |") && !page.contains("Engine") && page.contains("Save the expensive"), page);
+		assertTrue(page.contains("| Lapidary V |") && !page.contains("Engine") && page.contains("Don't buy the expensive"), page);
 		assertFalse(Upgrades.drillPage(drill, "x", true, prices).contains("%%"));
 		assertTrue(Upgrades.drillPage(null, "", false, prices).contains("no drill with you"));
 	}

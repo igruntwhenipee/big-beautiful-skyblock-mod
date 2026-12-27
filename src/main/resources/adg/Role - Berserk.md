@@ -1,4 +1,8 @@
-> **Terminals:** i4 / 53 / 3 dev / 3 bl
+> **S1:** the device of S4, already now
+> **S2:** terminal 5, then 3
+> **S3:** terminal 3, then the device
+> **S4:** terminal 3, then both levers
+> People write this in the chat as: i4 / 53 / 3 dev / 3 bl
 
 ![[Way - Berserk.jpg]]
 

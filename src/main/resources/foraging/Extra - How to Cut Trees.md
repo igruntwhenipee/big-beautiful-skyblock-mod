@@ -10,7 +10,7 @@
 
 All other trees: as you like.
 
-**The mod shows you:** on Galatea a line leads to the next tree of a fixed round, and one log is marked. Cut that one. It is in the right part of the tree and takes the most logs with your Sweep. Settings: `/bbsm`, **Tree Route**.
+**The mod shows you:** on Galatea a line goes to the next tree, and one log is marked. Cut that one. It is in the right part of the tree and takes the most logs with your Sweep. Settings: `/bbsm`, **Tree Route**.
 
 - It remembers every tree you look at. So walk through the area once, then the round is complete.
 - Trees with a **Tree Protection Order** can't be cut. The round leaves them out.
@@ -75,7 +75,7 @@ You get one when a tree is gone. What counts is how much of it you cut:
 
 ## Moving around
 
-- **Etherwarp is the best way.** Players on the Foraging Islands Discord reach 18 to 19 trees a minute with it, and only about 12 with a double jump. It goes on an Aspect of the End or an Aspect of the Void. Putting it on takes Enderman Slayer 7, but a finished sword from the Auction House works without. Sneak and right click, up to 57 blocks for 180 Mana.
+- **Etherwarp is the best way.** Good players cut 18 to 19 trees a minute with it. With a double jump it is only about 12. It goes on an Aspect of the End or an Aspect of the Void. Putting it on takes Enderman Slayer 7, but a finished sword from the Auction House works without. Sneak and right click, up to 57 blocks for 180 Mana.
 - An **Aspect of the End** does the job until then.
 - **Look for an empty lobby** and always cut the same round of trees. If others cut on your round, change the lobby.
 - Start high enough on the trunk, but don't climb all the way up. That only costs time.

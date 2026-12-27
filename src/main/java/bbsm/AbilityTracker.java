@@ -102,7 +102,7 @@ public final class AbilityTracker {
 	public String timeLeft() {
 		if (lastTabValue != null && lastTabValue.matches(".*\\d.*")) return "in " + lastTabValue;
 		long left = millisLeft(System.currentTimeMillis());
-		return left > 0 ? "in " + (left + 999) / 1000 + "s" : "recharging";
+		return left > 0 ? "in " + (left + 999) / 1000 + "s" : "not ready yet";
 	}
 
 	public void onChat(String message) {

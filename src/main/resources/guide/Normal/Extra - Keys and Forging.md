@@ -14,7 +14,7 @@ Bazaar prices, sold at once after tax.
 
 - **Minus in the last column:** don't buy that key, and sell the ones you find.
 - **Always open Lapis corpses**, they need no key.
-- A key can still be worth it in a very good mineshaft, for the +1 Pristine from the Glacite Golem, or for Glacite Powder.
+- A key can still be worth it in a very good mineshaft. The Glacite Golem gives you 1 more Pristine for it, and you get Glacite Powder.
 
 ## Forge: what Refined adds
 

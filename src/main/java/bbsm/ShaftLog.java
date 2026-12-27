@@ -154,16 +154,16 @@ final class ShaftLog {
 	 */
 	String page(boolean toNpc, boolean measuring) {
 		StringBuilder page = new StringBuilder();
-		if (!measuring) page.append("> [!warning] Nothing is counted\n> Turn on the money panel under Money. It does the counting for this list.\n\n");
+		if (!measuring) page.append("> [!warning] Nothing is counted right now\n> Go to the Money tab and turn on the Money panel. This list needs it.\n\n");
 		List<Shaft> seen = seen();
 		if (seen.isEmpty()) {
-			return page.append("No mineshaft yet. Every one you mine or loot shows up here by itself, with its corpses, the time and the coins.\n").toString();
+			return page.append("You were in no mineshaft yet. When you mine in one or open a corpse, it shows up here.\n").toString();
 		}
 		if (!prices.hasBazaar() || !prices.hasItems()) return page.append("Getting prices...\n").toString();
 		List<Kind> kinds = kinds(toNpc);
 		Kind best = kinds.stream().filter(kind -> kind.visits >= ENOUGH_VISITS && kind.perHour() > 0).findFirst().orElse(null);
 		if (best == null) {
-			page.append("> [!tip] Keep going\n> After ").append(ENOUGH_VISITS).append(" visits to one kind of mineshaft you see your best one here.\n\n");
+			page.append("> [!tip] Keep going\n> After ").append(ENOUGH_VISITS).append(" visits to the same kind of mineshaft, this tells you which kind is best for you.\n\n");
 		} else {
 			page.append("> [!tip] Best for you: ").append(best.name).append("\n> About **").append(MoneyTracker.coins(best.perHour()))
 					.append("** an hour, from ").append(best.visits).append(" visits.\n\n");
@@ -179,8 +179,8 @@ final class ShaftLog {
 			row(page, Mineshafts.name(shaft.layout), format.format(Instant.ofEpochMilli(shaft.start).atZone(ZoneId.systemDefault())).replace('\u202F', ' '),
 					MoneyTracker.time(shaft.millis) + ", " + corpses(shaft.corpses), MoneyTracker.coins(coins(shaft, toNpc)));
 		}
-		return page.append("\n- Coins are what you mined and looted, at today's prices, minus the keys you used.\n"
-				+ "- The time is only inside, while you mine or walk. Finding the next mineshaft is not in it.\n").toString();
+		return page.append("\n- **Coins:** what you mined and found is worth today, minus the keys you paid for.\n"
+				+ "- **Time:** only counts while you are inside and doing something.\n").toString();
 	}
 
 	private static void row(StringBuilder page, String... cells) {

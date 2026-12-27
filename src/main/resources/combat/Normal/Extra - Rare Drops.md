@@ -29,4 +29,4 @@
 | Blaze | Derelict Ashe | 1k%%=sell:DERELICT_ASHE%% |
 
 - Tier 4 drops 32 to 64 Null Spheres and 64 to 96 Derelict Ashes.
-- How much Revenant Flesh there is differs between the game's own list and the wiki, so it is not in here.
+- Revenant Flesh is not in this list. The game and the wiki say different numbers for it.

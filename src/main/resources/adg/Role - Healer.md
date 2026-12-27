@@ -1,4 +1,8 @@
-> **Terminals:** ss / 1 (3 or rl) / 2 dev / 4 bl
+> **S1:** Simon Says
+> **S2:** terminal 1. Then help with terminal 3 or the right lever
+> **S3:** terminal 2, then the device
+> **S4:** terminal 4, then both levers
+> People write this in the chat as: ss / 1 (3 or rl) / 2 dev / 4 bl
 
 ![[Way - Healer.jpg]]
 

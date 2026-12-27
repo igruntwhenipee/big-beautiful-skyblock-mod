@@ -73,7 +73,7 @@ final class GuidePictures {
 			graphics.blit(RenderPipelines.GUI_TEXTURED, entry.texture, x, y, 0, 0, width, height, width, height);
 			return;
 		}
-		Look.box(graphics, x, y, width, height, Look.MEDIUM, Look.CARD);
+		Look.card(graphics, x, y, width, height, 0);
 		Look.centered(graphics, failed ? "This picture can't be read" : "...", x + width / 2, y + height / 2 - 4, Look.SOFT, false);
 	}
 

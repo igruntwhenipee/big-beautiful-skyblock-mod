@@ -1,6 +1,7 @@
 package bbsm;
 
 import bbsm.Config.Action;
+import bbsm.Config.Banner;
 import bbsm.Config.Category;
 import bbsm.Config.Choice;
 import bbsm.Config.Color;
@@ -8,11 +9,13 @@ import bbsm.Config.Fold;
 import bbsm.Config.Option;
 import bbsm.Config.Preview;
 import bbsm.Config.Slider;
+import bbsm.Config.Tiles;
 import bbsm.Config.Toggle;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import net.fabricmc.loader.api.FabricLoader;
@@ -20,9 +23,10 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
+
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+
 import net.minecraft.util.ARGB;
 import net.minecraft.util.FormattedCharSequence;
 
@@ -32,11 +36,13 @@ import net.minecraft.util.FormattedCharSequence;
  */
 final class SettingsScreen extends Screen {
 	private static final int MAX_WIDTH = 480, MAX_HEIGHT = 320, MARGIN = 10;
-	private static final int TITLE_HEIGHT = 32, SIDE_WIDTH = 114, TAB_HEIGHT = 20, TAB_GAP = 2, TAB_INDENT = 7, SEARCH_WIDTH = 104, SEARCH_HEIGHT = 16;
+	private static final int TITLE_HEIGHT = 32, SIDE_WIDTH = 124, TAB_HEIGHT = 20, LEAST_TAB_HEIGHT = 16, TAB_GAP = 2, TAB_INDENT = 7, SEARCH_WIDTH = 104, SEARCH_HEIGHT = 16;
 	private static final int PADDING = 8, CARD_GAP = 4;
 	private static final int CONTROL_WIDTH = 92, CONTROL_HEIGHT = 16, SWITCH_WIDTH = 26, SWITCH_HEIGHT = 14;
 	private static final int RESET_WIDTH = 30, RESET_HEIGHT = 12;
-	private static final int PREVIEW_HEIGHT = 52, LOGO = 20;
+	private static final int PREVIEW_HEIGHT = 52, LOGO = 20, CLOSE = 14;
+	/** The banner's own size, and the row of pictures below it. */
+	private static final int BANNER_WIDTH = 884, BANNER_HEIGHT = 194, TILE = 32, TILE_ROW = 60, TILES_IN_ROW = 4;
 	private static final int SCROLL_STEP = 28;
 	/** How quickly things move to where they belong. */
 	private static final double EASE = 16;
@@ -64,6 +70,8 @@ final class SettingsScreen extends Screen {
 	private int listHeight;
 	/** Where the list is going, and where it is. */
 	private double scroll, shownScroll;
+	/** How far the tabs on the left are scrolled, if they don't all fit. */
+	private int sideScroll;
 	private Slider held;
 	/** The open stop of {@link Config#TUTORIAL}, or -1. */
 	private int tip = -1;
@@ -115,6 +123,7 @@ final class SettingsScreen extends Screen {
 		addWidget(search);
 		picker = null;
 		layOut();
+		showTab(category);
 	}
 
 	private boolean searching() {
@@ -132,6 +141,7 @@ final class SettingsScreen extends Screen {
 
 	private void layOut() {
 		cards.clear();
+		GuideView.forgetMarks();
 		if (guideOpen()) {
 			listHeight = guideView.layOut(categories.get(category).name(), listRight() - listLeft(), search.getValue());
 			scrollTo(scroll);
@@ -146,9 +156,11 @@ final class SettingsScreen extends Screen {
 		int y = 0;
 		for (Option option : options) {
 			List<FormattedCharSequence> help = option.help().isEmpty() ? List.of()
-					: font.split(Look.styled(option.help(), false), resetLeft() - PADDING * 2 - listLeft());
+					: font.split(Words.marked(option.help(), new HashSet<>(), part -> Look.styled(part, false)), resetLeft() - PADDING * 2 - listLeft());
 			int cardHeight = option instanceof Preview ? PREVIEW_HEIGHT
-					: Math.max(CONTROL_HEIGHT, 9 + (help.isEmpty() ? 0 : 2 + help.size() * Look.LINE)) + PADDING * 2 - 2;
+					: option instanceof Banner ? (listRight() - listLeft()) * BANNER_HEIGHT / BANNER_WIDTH
+					: option instanceof Tiles tiles ? 16 + (tiles.tabs().size() + TILES_IN_ROW - 1) / TILES_IN_ROW * TILE_ROW + 2
+					: Math.max(CONTROL_HEIGHT, 9 + (help.isEmpty() ? 0 : 2 + help.size() * GuideView.LINE)) + PADDING * 2 - 2;
 			cards.add(new Card(option, help, y, cardHeight));
 			y += cardHeight + CARD_GAP;
 		}
@@ -166,7 +178,7 @@ final class SettingsScreen extends Screen {
 	}
 
 	private int searchLeft() {
-		return right - SEARCH_WIDTH - PADDING;
+		return right - SEARCH_WIDTH - PADDING * 2 - CLOSE;
 	}
 
 	private int searchTop() {
@@ -185,8 +197,27 @@ final class SettingsScreen extends Screen {
 		return top + TITLE_HEIGHT + PADDING + 1;
 	}
 
+	private int closeLeft() {
+		return right - PADDING - CLOSE;
+	}
+
+	private int closeTop() {
+		return top + (TITLE_HEIGHT - CLOSE) / 2;
+	}
+
+	/** The first tab has the banner in place of a heading. */
+	private boolean hasBanner() {
+		return !searching() && category == 0;
+	}
+
 	private int listTop() {
-		return headingTop() + Look.LINE + 4;
+		if (hasBanner()) return headingTop();
+		return headingTop() + Look.LINE + (hasTitle() ? 16 : 4);
+	}
+
+	/** Whether the open tab's name is above the list. A search and an open page have only one line there. */
+	private boolean hasTitle() {
+		return !searching() && !(guideOpen() && guideView.isPageOpen());
 	}
 
 	private int listBottom() {
@@ -237,6 +268,7 @@ final class SettingsScreen extends Screen {
 		if (!searching()) scrolled[category] = index == category ? 0 : scroll;
 		category = index;
 		if (fold(index) != null) openFold = fold(index);
+		if (tabTop(index) < top + TITLE_HEIGHT || tabTop(index) + tabHeight() > bottom) showTab(index);
 		search.setValue("");
 		scroll = shownScroll = scrolled[index];
 		layOut();
@@ -287,11 +319,22 @@ final class SettingsScreen extends Screen {
 	/** A tab that is folded away is where its fold-out is. */
 	private int tabTop(int index) {
 		List<Integer> tabs = tabs();
-		return top + TITLE_HEIGHT + PADDING + tabs.indexOf(tabs.contains(index) ? index : number(fold(index))) * (tabHeight() + TAB_GAP);
+		return top + TITLE_HEIGHT + PADDING - sideScroll + tabs.indexOf(tabs.contains(index) ? index : number(fold(index))) * (tabHeight() + TAB_GAP);
 	}
-	/** In a small window the tabs move closer together, so that all of them fit. */
+
+	/** In a small window the tabs move closer together. If they still don't fit, they scroll. */
 	private int tabHeight() {
-		return Math.min(TAB_HEIGHT, (bottom - top - TITLE_HEIGHT - PADDING * 3 / 2) / tabs().size() - TAB_GAP);
+		return Math.clamp((bottom - top - TITLE_HEIGHT - PADDING * 3 / 2) / tabs().size() - TAB_GAP, LEAST_TAB_HEIGHT, TAB_HEIGHT);
+	}
+
+	private void scrollSide(int to) {
+		int all = tabs().size() * (tabHeight() + TAB_GAP) - TAB_GAP + PADDING * 2;
+		sideScroll = Math.clamp(to, 0, Math.max(0, all - (bottom - top - TITLE_HEIGHT)));
+	}
+
+	/** Scrolls until this tab is in the middle, or as close as it gets. */
+	private void showTab(int index) {
+		scrollSide(sideScroll + tabTop(index) + tabHeight() / 2 - (top + TITLE_HEIGHT + bottom) / 2);
 	}
 
 	private static boolean inside(double x, double y, int left, int top, int width, int height) {
@@ -323,37 +366,49 @@ final class SettingsScreen extends Screen {
 		// Below the color picker and a large picture nothing reacts to the mouse.
 		boolean covered = picker != null || guideView.isLarge();
 		int mouseX = covered ? -1 : realX, mouseY = covered ? -1 : realY;
+		boolean overList = mouseX >= listLeft() && mouseX < right && mouseY >= listTop() && mouseY < listBottom();
+		GuideView.point(overList ? mouseX : -1, overList ? mouseY : -1);
 
 		// No blur, so changes to the line and the panels can be seen right away.
-		Look.box(graphics, left - 1, top - 1, right - left + 2, bottom - top + 2, Look.LARGE, Look.CONTROL);
-		Look.box(graphics, left, top, right - left, bottom - top, Look.LARGE, Look.INK);
-		Look.box(graphics, left, top + TITLE_HEIGHT, SIDE_WIDTH, bottom - top - TITLE_HEIGHT, Look.LARGE, Look.RAIL);
+		Look.frame(graphics, left - 3, top - 3, right - left + 6, bottom - top + 6, Look.LARGE, Look.RAIL, Look.CARD_EDGE);
+		Look.frame(graphics, left - 1, top - 1, right - left + 2, bottom - top + 2, Look.LARGE, Look.INK, Look.CONTROL_HOVER);
+		graphics.fill(left, top + TITLE_HEIGHT, left + SIDE_WIDTH, bottom - 4, Look.RAIL);
+		graphics.fill(left + SIDE_WIDTH, top + TITLE_HEIGHT, left + SIDE_WIDTH + 1, bottom, Look.CARD_EDGE);
 		Look.themeBar(graphics, left, top + TITLE_HEIGHT - 1, right - left, 1);
 		drawTitle(graphics);
+		drawClose(graphics, inside(mouseX, mouseY, closeLeft(), closeTop(), CLOSE, CLOSE));
 
 		int tabHeight = tabHeight(), iconSize = Math.min(16, tabHeight);
-		double openTab = ease("tab", tabTop(category));
+		// Without the scrolling, or the bar would lag behind.
+		double openTab = ease("tab", tabTop(category) + sideScroll) - sideScroll;
+		graphics.enableScissor(left, top + TITLE_HEIGHT, left + SIDE_WIDTH, bottom - 2);
 		if (!searching()) {
-			Look.box(graphics, left + 5, (int) Math.round(openTab), SIDE_WIDTH - 10, tabHeight, Look.MEDIUM, Look.CONTROL);
-			Look.box(graphics, left + 5, (int) Math.round(openTab) + 4, 3, tabHeight - 8, Look.SMALL, Look.first());
+			Look.frame(graphics, left + 5, (int) Math.round(openTab), SIDE_WIDTH - 10, tabHeight, Look.MEDIUM, ARGB.srgbLerp(0.35f, Look.deep(), Look.RAIL), Look.first());
 		}
 		for (int i : tabs()) {
 			boolean fold = i < 0;
 			String name = fold ? fold(i).name() : categories.get(i).name();
 			int y = tabTop(i), x = left + (!fold && fold(i) != null ? TAB_INDENT : 0);
 			boolean open = !searching() && (fold ? fold(i) != openFold && fold(i) == fold(category) : i == category);
-			boolean hovered = inside(mouseX, mouseY, left, y, SIDE_WIDTH, tabHeight);
-			Identifier icon = Identifier.withDefaultNamespace("textures/item/" + (fold ? fold(i).icon() : categories.get(i).icon()) + ".png");
-			graphics.blit(RenderPipelines.GUI_TEXTURED, icon, x + 20 - iconSize / 2, y + (tabHeight - iconSize) / 2, 0, 0, iconSize, iconSize, iconSize, iconSize);
+			boolean hovered = mouseY > top + TITLE_HEIGHT && mouseY < bottom && inside(mouseX, mouseY, left, y, SIDE_WIDTH, tabHeight);
+			Look.icon(graphics, fold ? fold(i).icon() : categories.get(i).icon(), x + 20 - iconSize / 2, y + (tabHeight - iconSize) / 2, iconSize);
 			int color = blend("tab" + i, open || hovered, Look.SOFT, Look.TEXT);
 			Look.text(graphics, name, x + 33, y + (tabHeight - 8) / 2, color, true);
 			if (fold) GuideView.arrow(graphics, left + SIDE_WIDTH - 15, y + (tabHeight - 8) / 2, fold(i) == openFold, color);
 		}
+		int side = bottom - top - TITLE_HEIGHT, allTabs = tabs().size() * (tabHeight + TAB_GAP) - TAB_GAP + PADDING * 2;
+		if (allTabs > side) {
+			Look.box(graphics, left + SIDE_WIDTH - 4, top + TITLE_HEIGHT + 2 + sideScroll * side / allTabs, 3, side * side / allTabs - 4, Look.SMALL, Look.CONTROL_HOVER);
+		}
+		graphics.disableScissor();
 
-		String heading = !searching() ? categories.get(category).help() : cards.isEmpty() ? "Nothing found" : "Search results";
+		String heading = !searching() ? categories.get(category).help() : cards.isEmpty() ? "Nothing found. Try another word" : "This is what I found";
 		if (guideOpen() && guideView.isPageOpen()) {
 			guideView.drawHeading(graphics, listLeft(), headingTop(), mouseX - listLeft(), mouseY - headingTop());
-		} else Look.text(graphics, heading, listLeft() + 2, headingTop(), Look.SOFT, false);
+		} else if (!hasBanner()) {
+			if (hasTitle()) Look.scaled(graphics, listLeft() + 2, headingTop() - 2, Look.sharp(1.3f), () -> Look.text(graphics, categories.get(category).name(), 0, 0, Look.TEXT, true));
+			Look.text(graphics, Look.cut(heading, false, listRight() - listLeft() - 4), listLeft() + 2, headingTop() + (hasTitle() ? 12 : 0), Look.SOFT, false);
+		}
 		graphics.enableScissor(listLeft(), listTop(), right, listBottom());
 		if (guideOpen()) guideView.draw(graphics, listLeft(), guideTop(), listTop(), listBottom(), mouseX, mouseY);
 		for (Card card : cards) {
@@ -368,6 +423,10 @@ final class SettingsScreen extends Screen {
 		}
 		graphics.disableScissor();
 		if (tip >= 0) drawTip(graphics, mouseX, mouseY);
+		if (GuideView.pointed() != null) {
+			graphics.nextStratum();
+			GuideView.drawPointed(graphics, width, height);
+		}
 		if (covered) graphics.nextStratum();
 		if (picker != null) {
 			graphics.fill(0, 0, width, height, 0x80000000);
@@ -378,8 +437,7 @@ final class SettingsScreen extends Screen {
 
 	private void drawTip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
 		int x = listLeft(), y = listBottom() + CARD_GAP, boxWidth = listRight() - x, textY = y + PADDING;
-		Look.box(graphics, x - 1, y - 1, boxWidth + 2, tipHeight() + 2, Look.LARGE, Look.first());
-		Look.box(graphics, x, y, boxWidth, tipHeight(), Look.LARGE, Look.CARD);
+		Look.frame(graphics, x - 1, y - 1, boxWidth + 2, tipHeight() + 2, Look.LARGE, Look.CARD, Look.first());
 		Look.text(graphics, Config.TUTORIAL.get(tip).tab(), x + PADDING, textY, Look.first(), true);
 		for (FormattedCharSequence line : tipLines()) graphics.text(font, line, x + PADDING, (textY += Look.LINE) + 1, Look.TEXT, false);
 		Look.text(graphics, tip + 1 + " of " + Config.TUTORIAL.size(), x + PADDING, tipButtonTop() + 4, Look.SOFT, false);
@@ -389,7 +447,9 @@ final class SettingsScreen extends Screen {
 	}
 
 	private void drawTipButton(GuiGraphicsExtractor graphics, String label, int x, int mouseX, int mouseY) {
-		drawButton(graphics, "tip " + label, label, x, tipButtonTop(), tipButtonWidth(), onTipButton(mouseX, mouseY, x));
+		boolean on = onTipButton(mouseX, mouseY, x);
+		if (label.equals("Next") || label.equals("Done")) Look.button(graphics, label, x, tipButtonTop(), tipButtonWidth(), CONTROL_HEIGHT, ease("tip next", on ? 1 : 0));
+		else drawButton(graphics, "tip " + label, label, x, tipButtonTop(), tipButtonWidth(), on);
 	}
 
 	private boolean onTipButton(double x, double y, int left) {
@@ -400,7 +460,7 @@ final class SettingsScreen extends Screen {
 		Look.logo(graphics, left + PADDING, top + (TITLE_HEIGHT - LOGO) / 2, LOGO);
 		int textX = left + PADDING + LOGO + 7, y = searchTop();
 		// Bigger, if there is room for it.
-		float scale = textX + Look.width(Look.NAME, true) * 1.5f + 30 < searchLeft() ? 1.5f : 1;
+		float scale = textX + Look.width(Look.NAME, true) * 1.5f + 30 < searchLeft() ? Look.sharp(1.5f) : 1;
 		int[] titleWidth = new int[1];
 		Look.scaled(graphics, textX, top + (TITLE_HEIGHT - 9 * scale) / 2, scale, () -> {
 			titleWidth[0] = Look.width(Look.NAME, true);
@@ -410,11 +470,18 @@ final class SettingsScreen extends Screen {
 		if (versionX + Look.width(version(), false) < searchLeft() - 4) {
 			Look.text(graphics, version(), versionX, top + (TITLE_HEIGHT - 9) / 2 + (scale > 1 ? 2 : 0), Look.SOFT, false);
 		}
-		if (search.isFocused()) Look.box(graphics, searchLeft() - 1, y - 1, SEARCH_WIDTH + 2, SEARCH_HEIGHT + 2, Look.MEDIUM, Look.first());
-		Look.box(graphics, searchLeft(), y, SEARCH_WIDTH, SEARCH_HEIGHT, Look.MEDIUM, Look.CARD);
+		Look.frame(graphics, searchLeft(), y, SEARCH_WIDTH, SEARCH_HEIGHT, Look.MEDIUM, Look.RAIL, search.isFocused() ? Look.first() : Look.EDGE);
 		if (search.getValue().isEmpty() && !search.isFocused()) Look.text(graphics, "Search...", searchLeft() + 6, y + 4, Look.SOFT, false);
 		else Look.text(graphics, search.getValue(), searchLeft() + 6, y + 4, Look.TEXT, false);
 		if (search.isFocused()) ColorPicker.cursor(graphics, search, searchLeft() + 6, y + 4);
+	}
+
+	private void drawClose(GuiGraphicsExtractor graphics, boolean hovered) {
+		int x = closeLeft() + 3, y = closeTop() + 3;
+		for (int i = 0; i < 8; i++) {
+			graphics.fill(x + i, y + i, x + i + 1, y + i + 1, hovered ? Look.first() : Look.TEXT);
+			graphics.fill(x + 7 - i, y + i, x + 8 - i, y + i + 1, hovered ? Look.first() : Look.TEXT);
+		}
 	}
 
 	private static String version() {
@@ -429,16 +496,21 @@ final class SettingsScreen extends Screen {
 			drawPreview(graphics, listLeft(), y, cardWidth, card.height);
 			return;
 		}
+		if (card.option instanceof Banner) {
+			drawBanner(graphics, listLeft(), y, cardWidth, card.height);
+			return;
+		}
+		if (card.option instanceof Tiles tiles) {
+			drawTiles(graphics, tiles, y, mouseX, mouseY);
+			return;
+		}
 		boolean inList = mouseY >= listTop() && mouseY < listBottom();
 		boolean hovered = inList && inside(mouseX, mouseY, listLeft(), y, cardWidth, card.height);
-		Look.box(graphics, listLeft(), y, cardWidth, card.height, Look.MEDIUM, blend("card" + name, hovered, Look.CARD, Look.CARD_HOVER));
+		Look.card(graphics, listLeft(), y, cardWidth, card.height, ease("card" + name, hovered ? 1 : 0));
 		int textY = card.help.isEmpty() ? y + (card.height - 8) / 2 : y + PADDING - 1;
 		Look.text(graphics, name, listLeft() + PADDING, textY, Look.TEXT, true);
 		textY += 11;
-		for (FormattedCharSequence line : card.help) {
-			graphics.text(font, line, listLeft() + PADDING, textY, Look.SOFT, false);
-			textY += Look.LINE;
-		}
+		GuideView.drawLines(graphics, card.help, listLeft() + PADDING, textY, Look.SOFT);
 
 		boolean onControl = inList && inside(mouseX, mouseY, x, controlY, CONTROL_WIDTH, CONTROL_HEIGHT);
 		switch (card.option) {
@@ -446,9 +518,9 @@ final class SettingsScreen extends Screen {
 				boolean on = toggle.value().getAsBoolean();
 				double along = ease("switch" + name, on ? 1 : 0);
 				int switchX = x + CONTROL_WIDTH - SWITCH_WIDTH, knob = switchX + 2 + (int) Math.round(along * (SWITCH_WIDTH - 14));
-				Look.box(graphics, switchX, controlY + 1, SWITCH_WIDTH, SWITCH_HEIGHT, Look.LARGE,
-						ARGB.srgbLerp((float) along, Look.CONTROL_HOVER, Look.first()));
-				Look.box(graphics, knob, controlY + 3, 10, 10, Look.MEDIUM, ARGB.srgbLerp((float) along, Look.SOFT, Look.INK));
+				Look.frame(graphics, switchX, controlY + 1, SWITCH_WIDTH, SWITCH_HEIGHT, Look.LARGE,
+						ARGB.srgbLerp((float) along, Look.RAIL, Look.deep()), ARGB.srgbLerp((float) along, Look.EDGE, Look.first()));
+				Look.box(graphics, knob, controlY + 3, 10, 10, Look.MEDIUM, ARGB.srgbLerp((float) along, Look.CONTROL_HOVER, Look.TEXT));
 				String word = on ? "On" : "Off";
 				Look.text(graphics, word, switchX - 6 - Look.width(word, true), controlY + 4, on ? Look.TEXT : Look.SOFT, true);
 			}
@@ -465,7 +537,7 @@ final class SettingsScreen extends Screen {
 				Look.text(graphics, ">", x + CONTROL_WIDTH - 11, controlY + 4,
 						onControl && mouseX >= x + CONTROL_WIDTH / 4 ? Look.first() : Look.SOFT, true);
 			}
-			case Action action -> drawButton(graphics, name, action.button(), x, controlY, onControl);
+			case Action action -> Look.button(graphics, action.button(), x, controlY, CONTROL_WIDTH, CONTROL_HEIGHT, ease("button" + name, onControl ? 1 : 0));
 			case Color color -> {
 				int value = color.value().getAsInt();
 				drawButton(graphics, name, "", x, controlY, onControl);
@@ -473,6 +545,8 @@ final class SettingsScreen extends Screen {
 				Look.text(graphics, ColorPicker.code(value), x + 34, controlY + 4, onControl ? Look.TEXT : Look.SOFT, false);
 			}
 			case Preview preview -> {}
+			case Banner banner -> {}
+			case Tiles tiles -> {}
 		}
 		if (!card.option.isDefault()) {
 			boolean onReset = inList && inside(mouseX, mouseY, resetLeft(), controlY + 2, RESET_WIDTH, RESET_HEIGHT);
@@ -485,8 +559,59 @@ final class SettingsScreen extends Screen {
 	}
 
 	private void drawButton(GuiGraphicsExtractor graphics, String name, String label, int x, int y, int buttonWidth, boolean hovered) {
-		Look.box(graphics, x, y, buttonWidth, CONTROL_HEIGHT, Look.MEDIUM, blend("button" + name, hovered, Look.CONTROL, Look.CONTROL_HOVER));
+		Look.frame(graphics, x, y, buttonWidth, CONTROL_HEIGHT, Look.MEDIUM, blend("button" + name, hovered, Look.RAIL, Look.CARD_HOVER), blend("button edge" + name, hovered, Look.EDGE, Look.first()));
 		Look.centered(graphics, label, x + buttonWidth / 2, y + 4, Look.TEXT, true);
+	}
+
+	/** Sky islands with the mod's name between them. */
+	private static void drawBanner(GuiGraphicsExtractor graphics, int x, int y, int boxWidth, int boxHeight) {
+		graphics.blit(RenderPipelines.GUI_TEXTURED, Look.id("textures/gui/banner.png"), x, y, 0, 0, boxWidth, boxHeight, boxWidth, boxHeight);
+		Look.edge(graphics, x, y, boxWidth, boxHeight, Look.SMALL, Look.CONTROL_HOVER);
+		String[] lines = {"Big Beautiful", "SkyBlock Mod"};
+		float scale = Look.sharp(Math.min(2, boxWidth * 0.42f / Look.width(lines[0], true)));
+		// In a small window the small words would be on top of the islands.
+		boolean roomy = boxWidth > 300;
+		int lineHeight = Math.round(10 * scale), textY = y + (boxHeight - lineHeight * 2 - (roomy ? 10 : 0)) / 2, middle = x + boxWidth * 52 / 100;
+		for (int i = 0; i < 2; i++) {
+			String line = lines[i];
+			Look.scaled(graphics, middle, textY + i * lineHeight, scale, () -> Look.shadowed(graphics, line, 0, 0, Look.TEXT, true));
+		}
+		if (roomy) Look.shadowed(graphics, "Your guide to all of SkyBlock", middle, textY + lineHeight * 2 + 1, Look.SOFT, false);
+	}
+
+	/** Where a tile is, from the left of the list and the top of its card. */
+	private int[] tilePlace(int number) {
+		int cell = (listRight() - listLeft()) / TILES_IN_ROW;
+		return new int[] {number % TILES_IN_ROW * cell + (cell - TILE) / 2, 16 + number / TILES_IN_ROW * TILE_ROW};
+	}
+
+	/** The tile at the mouse, or -1. */
+	private int tileAt(Tiles tiles, int cardTop, double x, double y) {
+		for (int i = 0; i < tiles.tabs().size(); i++) {
+			int[] place = tilePlace(i);
+			if (inside(x, y, listLeft() + place[0] - 8, cardTop + place[1], TILE + 16, TILE_ROW - 4)) return i;
+		}
+		return -1;
+	}
+
+	private int tab(Tiles tiles, int number) {
+		for (int i = 0; i < categories.size(); i++) if (categories.get(i).name().equals(tiles.tabs().get(number))) return i;
+		throw new IllegalArgumentException(tiles.tabs().get(number));
+	}
+
+	private void drawTiles(GuiGraphicsExtractor graphics, Tiles tiles, int y, int mouseX, int mouseY) {
+		// A little diamond in front of the name.
+		for (int i = 0; i < 4; i++) graphics.fill(listLeft() + 5 - i, y + 1 + i, listLeft() + 6 + i, y + 8 - i, Look.first());
+		Look.text(graphics, tiles.name(), listLeft() + 14, y + 1, Look.first(), true);
+		graphics.fill(listLeft() + 20 + Look.width(tiles.name(), true), y + 4, listRight(), y + 5, Look.EDGE);
+		int at = mouseY >= listTop() && mouseY < listBottom() ? tileAt(tiles, y, mouseX, mouseY) : -1;
+		for (int i = 0; i < tiles.tabs().size(); i++) {
+			int[] place = tilePlace(i);
+			int x = listLeft() + place[0], top = y + place[1];
+			Look.tile(graphics, categories.get(tab(tiles, i)).icon(), x, top, TILE, i == at);
+			String[] words = tiles.tabs().get(i).split(" ");
+			for (int j = 0; j < words.length; j++) Look.centered(graphics, words[j], x + TILE / 2, top + TILE + 3 + j * 10, i == at ? Look.first() : Look.TEXT, false);
+		}
 	}
 
 	/** A little scene: a line from the crosshair to a marked block, drawn with the player's settings. */
@@ -568,10 +693,15 @@ final class SettingsScreen extends Screen {
 			tutorial(Config.TUTORIAL.size());
 			return true;
 		}
+		if (inside(x, y, closeLeft(), closeTop(), CLOSE, CLOSE)) {
+			onClose();
+			return true;
+		}
 		for (int i : tabs()) {
-			if (!inside(x, y, left, tabTop(i), SIDE_WIDTH, tabHeight())) continue;
+			if (y < top + TITLE_HEIGHT || y >= bottom || !inside(x, y, left, tabTop(i), SIDE_WIDTH, tabHeight())) continue;
 			if (i < 0) {
 				openFold = fold(i) == openFold ? null : fold(i);
+				scrollSide(sideScroll);
 				return true;
 			}
 			// A click on the open guide leads back to its list.
@@ -591,6 +721,12 @@ final class SettingsScreen extends Screen {
 			return true;
 		}
 		for (Card card : cards) {
+			if (card.option instanceof Tiles tiles) {
+				int at = tileAt(tiles, cardTop(card), x, y);
+				if (at < 0) continue;
+				openTab(tab(tiles, at));
+				return true;
+			}
 			int controlY = controlTop(card);
 			if (!card.option.isDefault() && inside(x, y, resetLeft(), controlY + 2, RESET_WIDTH, RESET_HEIGHT)) {
 				card.option.reset();
@@ -610,6 +746,8 @@ final class SettingsScreen extends Screen {
 				case Action action -> action.run().run();
 				case Color color -> openPicker(color, controlY);
 				case Preview preview -> {}
+				case Banner banner -> {}
+				case Tiles tiles -> {}
 			}
 			// Another font takes other room.
 			layOut();
@@ -642,7 +780,9 @@ final class SettingsScreen extends Screen {
 
 	@Override
 	public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
-		if (picker == null && !guideView.isLarge()) scrollTo(scroll - vertical * SCROLL_STEP);
+		if (picker != null || guideView.isLarge()) return true;
+		if (tabHeight() == LEAST_TAB_HEIGHT && inside(x, y, left, top + TITLE_HEIGHT, SIDE_WIDTH, bottom - top - TITLE_HEIGHT)) scrollSide((int) (sideScroll - vertical * SCROLL_STEP));
+		else scrollTo(scroll - vertical * SCROLL_STEP);
 		return true;
 	}
 
@@ -671,6 +811,26 @@ final class SettingsScreen extends Screen {
 		search.setValue(text);
 	}
 
+	/** The middle of a picture on the first tab. Scrolls there. */
+	int[] tile(int number) {
+		for (Card card : cards) {
+			if (!(card.option instanceof Tiles)) continue;
+			int[] place = tilePlace(number);
+			scrollTo(card.y + place[1] - 20);
+			shownScroll = scroll;
+			return new int[] {listLeft() + place[0] + TILE / 2, cardTop(card) + place[1] + TILE / 2};
+		}
+		throw new IllegalStateException("No tiles");
+	}
+
+	int[] closeButton() {
+		return new int[] {closeLeft() + CLOSE / 2, closeTop() + CLOSE / 2};
+	}
+
+	String openFold() {
+		return openFold == null ? null : openFold.name();
+	}
+
 	ColorPicker picker() {
 		return picker;
 	}
@@ -688,14 +848,19 @@ final class SettingsScreen extends Screen {
 		return new int[] {tipBackLeft() + tipButtonWidth() / 2, tipButtonTop() + CONTROL_HEIGHT / 2};
 	}
 
-	/** Folds out what the tab is in. */
+	/** Folds out what the tab is in, and scrolls there. */
 	int[] tab(String name) {
 		for (Fold fold : Config.FOLDS) {
-			if (fold.name().equals(name)) return new int[] {left + SIDE_WIDTH / 2, tabTop(number(fold)) + tabHeight() / 2};
+			if (fold.name().equals(name)) {
+				showTab(number(fold));
+				return new int[] {left + SIDE_WIDTH / 2, tabTop(number(fold)) + tabHeight() / 2};
+			}
 			if (fold.tabs().contains(name)) openFold = fold;
 		}
 		for (int i = 0; i < categories.size(); i++) {
-			if (categories.get(i).name().equals(name)) return new int[] {left + SIDE_WIDTH / 2, tabTop(i) + tabHeight() / 2};
+			if (!categories.get(i).name().equals(name)) continue;
+			showTab(i);
+			return new int[] {left + SIDE_WIDTH / 2, tabTop(i) + tabHeight() / 2};
 		}
 		throw new IllegalArgumentException(name);
 	}

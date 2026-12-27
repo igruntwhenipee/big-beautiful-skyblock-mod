@@ -10,9 +10,9 @@
 3. **1,501 speed.** From there Hard Stone breaks at once, see below.
 4. **276,480 Hard Stone** for the armor, all from the Jungle so that Sludge Juice comes along. The recipe opens at 150,000.
 5. **Flamebreaker armor:** 480 Enchanted Hard Stone.
-6. **160 Yoggie.** Bal in Khazad-dum loses them when you hit him, about 8 to 12 in a fight, so that is 13 to 20 fights. He is back every minute. Every hit counts the same, so use something that hits fast, like a shortbow.
+6. **160 Yoggie.** Bal in Khazad-dum loses them when you hit him. You get about 8 to 12 in a fight, so you need 13 to 20 fights. He is back every minute. Every hit counts the same, so use something that hits fast, like a shortbow.
 7. **Yog armor:** 40 Yoggie around each piece.
-8. **Topaz into the free slot of all four pieces.** Rough Topaz from the Yogs right away, Fine Topaz from the Nucleus runs later.
+8. **Topaz into the free slot of all four pieces.** Use Rough Topaz from the Yogs right away. Later you get Fine Topaz from the Nucleus runs.
 9. **2,500 Yogs** over time, for 500 speed. All you ever killed count, and they drop about 125 Yoggie on the way.
 
 It gets hot down there. **Heat armor** makes you immune: 1,024 Hard Stone around Miner armor, at Hard Stone II.

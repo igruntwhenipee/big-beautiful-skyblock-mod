@@ -28,20 +28,22 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.Identifier;
+import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
 import org.slf4j.Logger;
@@ -51,7 +53,10 @@ import org.slf4j.LoggerFactory;
 final class GuideView {
 	private static final Logger LOGGER = LoggerFactory.getLogger(Look.ID);
 	private static final String BACK = "< Back";
-	private static final int LINE = 11, PADDING = 8, INDENT = 10;
+	/** The thin line below a word that can be explained. */
+	private static final int EXPLAINED = 0xB3FFFFFF;
+	static final int LINE = 11;
+	private static final int PADDING = 8, INDENT = 10;
 	private static final int ENTRY_HEIGHT = 24, PROFILE_HEIGHT = 20, GAP = 4;
 	private static final int CELL_PADDING = 5, ARROW = 9;
 	/** The table with this in its first cell has rows that fold out, see {@link LiveNote#details}. */
@@ -72,6 +77,16 @@ final class GuideView {
 	/** The open page's name in each tab, or null for the list. Kept while the game runs, so the guide opens where it was closed. */
 	private static final Map<String, String> open = new HashMap<>();
 
+	/** A word to explain, by its place in a line. */
+	private record Mark(int x, int width, Words.Word word) {}
+
+	private static final Map<FormattedCharSequence, List<Mark>> marks = new IdentityHashMap<>();
+	/** Where the mouse is, or outside of everything. And the word it is on, or null. */
+	private static int pointerX, pointerY;
+	private static Words.Word pointed;
+	/** The words with a line since the last heading. Null where nothing is explained. */
+	private Set<Words.Word> explained = new HashSet<>();
+
 	private final GuideFolder mining;
 	/** The guides of the other tabs. */
 	private final Map<String, GuideFolder> others;
@@ -89,17 +104,17 @@ final class GuideView {
 	private static final String FROM_GAME = """
 			## Where this comes from
 
-			From the menus you opened, remembered on this computer%s. Nothing is sent anywhere.
+			The mod looks at the menus you open and remembers them on this computer%s. It sends them to nobody.
 
-			- Bought something new? Wear it, carry it or open its menu again.
-			- Your wardrobe, equipment sets, ender chest and backpacks count, too, once you open them. Other chests don't.
-			- You are set to **%s**. The buttons in the Mining Guide tab change that.
+			- **Got something new?** Put it on, carry it, or open its menu again.
+			- Open your wardrobe, equipment sets, ender chest and backpacks once, then the mod knows what is in them. It can't see into other chests.
+			- You play **%s**. You can change that at the top of the Mining Guide.
 			""";
 	private static final String NO_KEY = """
-			## SkyCrypt, not needed
+			## SkyCrypt (you don't need this)
 
-			With a free key from sky.shiiyu.moe, this tab can read your profile there instead of from your menus. Then it sends your player id to \
-			SkyCrypt while it is open. The key stays in the settings file on this computer. Never show it to anybody.
+			SkyCrypt is a website that shows SkyBlock players. With a free key from sky.shiiyu.moe, this page can look you up there, so you don't have to open \
+			your menus. It then tells SkyCrypt which player you are. The key stays on this computer. It is like a password, so never show it to anybody.
 			""";	private boolean pasteFailed;
 	private final List<Piece> pieces = new ArrayList<>();
 	/** The methods that are folded out, and the rows to click by their method. */
@@ -199,11 +214,13 @@ final class GuideView {
 		pieces.clear();
 		methods.clear();
 		entries.clear();
+		explained = tab.equals(Config.WORDS) ? null : new HashSet<>();
 		Page page = page();
 		// A page needs a little room below its name.
 		height = page == null && !tab.equals(Config.NEXT) && !tab.equals(Config.LOG) && !tab.equals(Config.DROPS) ? 0 : 4;
 		if (tab.equals(Config.SHARDS)) shards.layOut(this, width, find);
 		else if (tab.equals(Config.UPDATES)) layOutPage(GuideText.read(updates()));
+		else if (tab.equals(Config.WORDS)) layOutPage(GuideText.read(Words.page()));
 		else if (tab.equals(Config.NEXT)) layOutNext();
 		else if (tab.equals(Config.LOG)) layOutPage(GuideText.read(money.earnings.shafts.page(settings.npcPrices, settings.money)));
 		else if (tab.equals(Config.DROPS)) layOutPage(GuideText.read(DungeonDrops.page(money.prices)));
@@ -271,17 +288,17 @@ final class GuideView {
 			if (steps && step == null) layOutPage(GuideText.read("## Extras"));
 			steps = step != null;
 			LiveNote live = new LiveNote(page.text(), money.prices);
-			entry(picture == null ? "written_book" : "painting", step, title(page.name()), () -> when(page, live),
+			entry(picture == null ? book() : "picture", step, title(page.name()), () -> when(page, live),
 					picture == null ? () -> open(page.name()) : () -> large = picture);
 			entries.put(page.name(), pieces.getLast());
 		}
 		if (pages.isEmpty()) {
-			layOutPage(GuideText.read("Nothing here yet. Notes (.md) and pictures (.png, .jpg) in the folder below show up here by themselves."));
+			layOutPage(GuideText.read("Nothing here yet. Put notes (.md) or pictures (.png, .jpg) in the folder below, and they show up here."));
 		}
 		Path own = ownOthers.getOrDefault(tab, ownMining);
 		boolean builtIn = !folder().folder().equals(own);
 		Path home = tab.equals(Config.TREES) && !builtIn ? own.resolve(tab) : own;
-		entry("item_frame", null, builtIn ? "Use my own guide" : "Open the folder", () -> builtIn ? "Put your notes in this folder" : "", () -> {
+		entry("folder", null, builtIn ? "Write my own guide" : "Open my folder", () -> builtIn ? "Opens a folder" : "", () -> {
 			try {
 				Files.createDirectories(home);
 				Blaze3D.openPath(home);
@@ -289,6 +306,16 @@ final class GuideView {
 				LOGGER.warn("Could not open {}", home, e);
 			}
 		});
+	}
+
+	/** The open tab's own book. */
+	private String book() {
+		return switch (tab) {
+			case Config.FORAGING -> "book_green";
+			case Config.COMBAT_GUIDE -> "book_red";
+			case Config.DUNGEON_GUIDE, Config.ADG -> "book_purple";
+			default -> "book_mining";
+		};
 	}
 
 	/** The drill in the player's hand, or else the first one in the inventory. Empty if there is none. */
@@ -310,11 +337,11 @@ final class GuideView {
 		if (skyCrypt.problem() != null) layOutPage(GuideText.read("> [!warning] No new data\n> " + skyCrypt.problem() + " It tries again every minute.\n"));
 		List<String> toOpen = fromSkyCrypt ? List.of() : gear.toOpen();
 		if (!toOpen.isEmpty()) {
-			layOutPage(GuideText.read("## Open these menus once\n\n" + (profile == null ? "Then this tab says what to get next." : "Until then, things you have may show up as missing.")
+			layOutPage(GuideText.read("## Open these menus once\n\n" + (profile == null ? "Then this page tells you what to get next." : "Until you do, it may say you are missing things you already have.")
 					+ " The mod remembers what it sees.\n\n" + toOpen.stream().map(line -> "- " + line + "\n").collect(Collectors.joining())));
 		}
 		if (!fromSkyCrypt && gear.asksForHotm()) {
-			entry("experience_bottle", null, "My HOTM level", () -> gear.ownHotm() == 0 ? "Click to set it" : "" + gear.ownHotm(), gear::nextOwnHotm);
+			entry("flask", null, "My HOTM level", () -> gear.ownHotm() == 0 ? "Click to choose" : "" + gear.ownHotm(), gear::nextOwnHotm);
 		}
 		if (profile != null) {
 			Path home = mining.folder();
@@ -331,7 +358,7 @@ final class GuideView {
 				gear.profileName().isEmpty() ? "" : " for your profile **" + gear.profileName() + "**", settings.guideIronman ? "Ironman" : "Normal")));
 		if (!hasKey) {
 			layOutPage(GuideText.read(NO_KEY));
-			entry("name_tag", null, "Paste my key", () -> pasteFailed ? "That is no SkyCrypt key" : "From the clipboard", () -> {
+			entry("key", null, "Paste my key", () -> pasteFailed ? "That is not a SkyCrypt key" : "Copy it first, then click", () -> {
 				String key = Minecraft.getInstance().keyboardHandler.getClipboard().trim();
 				pasteFailed = !SkyCrypt.isKey(key);
 				if (pasteFailed) return;
@@ -340,9 +367,9 @@ final class GuideView {
 			});
 			return;
 		}
-		entry("ender_eye", null, "Open my SkyCrypt page", () -> "sky.shiiyu.moe",
+		entry("link", null, "Open my SkyCrypt page", () -> "sky.shiiyu.moe",
 				() -> Blaze3D.openUri(URI.create("https://sky.shiiyu.moe/stats/" + Minecraft.getInstance().getUser().getProfileId())));
-		entry("barrier", null, "Remove my key", () -> "", () -> {
+		entry("trash", null, "Remove my key", () -> "", () -> {
 			settings.skyCryptKey = "";
 			skyCrypt.restart();
 		});
@@ -357,8 +384,8 @@ final class GuideView {
 		int buttonWidth = (width - GAP) / 2;
 		pieces.add(new Piece(left, height, buttonWidth, PROFILE_HEIGHT, (graphics, x, y, hovered) -> {
 			boolean chosen = settings.guideIronman == ironman;
-			Look.box(graphics, x, y, buttonWidth, PROFILE_HEIGHT, Look.MEDIUM, chosen ? Look.CONTROL : hovered ? Look.CARD_HOVER : Look.CARD);
-			Look.centered(graphics, name, x + buttonWidth / 2, y + 6, chosen ? Look.first() : hovered ? Look.TEXT : Look.SOFT, true);
+			Look.frame(graphics, x, y, buttonWidth, PROFILE_HEIGHT, Look.MEDIUM, chosen ? Look.CONTROL : hovered ? Look.CARD_HOVER : Look.CARD, chosen ? Look.first() : Look.CARD_EDGE);
+			Look.centered(graphics, name, x + buttonWidth / 2, y + 6, chosen || hovered ? Look.TEXT : Look.SOFT, true);
 		}, () -> {
 			settings.guideIronman = ironman;
 			turned.run();
@@ -372,13 +399,15 @@ final class GuideView {
 
 	/** @param step stands out before the name, or null */
 	private void entry(String icon, String step, String name, Supplier<String> note, Runnable click) {
-		int nameX = step == null ? 28 : 34 + Look.width(step, true);
-		Identifier texture = Identifier.withDefaultNamespace("textures/item/" + icon + ".png");
+		int nameX = 28;
+		String number = step == null ? "" : step.replaceAll("\\D", "");
 		add(GAP, ENTRY_HEIGHT, click, (graphics, x, y, hovered) -> {
-			Look.box(graphics, x, y, width, ENTRY_HEIGHT, Look.MEDIUM, hovered ? Look.CARD_HOVER : Look.CARD);
-			graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + 6, y + 4, 0, 0, 16, 16, 16, 16);
+			Look.card(graphics, x, y, width, ENTRY_HEIGHT, hovered ? 1 : 0);
+			if (number.isEmpty()) Look.icon(graphics, icon, x + 6, y + 4, 16);
+			else {
+				Look.number(graphics, number, x + 6, y + 4);
+			}
 			int noteWidth = Look.width(note.get(), false);
-			if (step != null) Look.text(graphics, step, x + 28, y + 8, Look.first(), true);
 			Look.text(graphics, Look.cut(name, true, width - nameX - PADDING * 2 - noteWidth), x + nameX, y + 8, hovered ? Look.first() : Look.TEXT, true);
 			Look.text(graphics, note.get(), x + width - PADDING - noteWidth, y + 8, Look.SOFT, false);
 		});
@@ -392,21 +421,28 @@ final class GuideView {
 			// The items of a list stay close together.
 			int space = item && afterItem ? 2 : 6;
 			switch (block) {
-				case Heading heading -> heading(heading);
+				case Heading heading -> {
+					if (explained != null) explained.clear();
+					heading(heading);
+				}
 				case Text text -> {
-					Lines lines = new Lines(text, width);
+					Lines lines = new Lines(text, width, explained);
 					add(space, lines.height(), null, (graphics, x, y, hovered) -> lines.draw(graphics, x, y));
 				}
-				case Box box -> box(box.lines().stream().map(line -> new Lines(line, width - PADDING * 2 - 4)).toList());
+				case Box box -> box(box.lines().stream().map(line -> new Lines(line, width - PADDING * 2 - 4, explained)).toList());
 				case Table table -> table(table.rows());
 				case GuideText.Picture picture -> picture(picture.file());
 			}
 		}
 	}
 
-	private static Component styled(List<Span> spans, boolean bold) {
+	/** @param explained the words that don't need explaining anymore, or null to explain none */
+	private static Component styled(List<Span> spans, boolean bold, Set<Words.Word> explained) {
 		MutableComponent result = Component.empty();
-		for (Span span : spans) result.append(Look.styled(span.text(), bold || span.bold()));
+		for (Span span : spans) {
+			Function<String, MutableComponent> style = part -> bold ? Look.styled(part, true) : Look.reading(part, span.bold());
+			result.append(explained == null ? style.apply(span.text()) : Words.marked(span.text(), explained, style));
+		}
 		return result;
 	}
 
@@ -416,11 +452,11 @@ final class GuideView {
 		final String marker;
 		final int markerLeft, left;
 
-		Lines(Text text, int width) {
+		Lines(Text text, int width, Set<Words.Word> explained) {
 			marker = text.marker();
 			markerLeft = text.indent() * INDENT;
 			left = markerLeft + (marker.isEmpty() ? 0 : Math.max(INDENT, Look.width(marker, true) + 4));
-			lines = Look.font().split(styled(text.text(), false), Math.max(INDENT, width - left));
+			lines = Look.font().split(styled(text.text(), false, explained), Math.max(INDENT, width - left));
 		}
 
 		int height() {
@@ -434,12 +470,73 @@ final class GuideView {
 		}
 	}
 
-	private static void drawLines(GuiGraphicsExtractor graphics, List<FormattedCharSequence> lines, int x, int y, int color) {
-		for (int i = 0; i < lines.size(); i++) graphics.text(Look.font(), lines.get(i), x, y + i * LINE, color, false);
+	static void drawLines(GuiGraphicsExtractor graphics, List<FormattedCharSequence> lines, int x, int y, int color) {
+		for (int i = 0; i < lines.size(); i++) {
+			int top = y + i * LINE;
+			graphics.text(Look.font(), lines.get(i), x, top, color, false);
+			for (Mark mark : marks.computeIfAbsent(lines.get(i), GuideView::marks)) {
+				boolean on = pointerX >= x + mark.x && pointerX < x + mark.x + mark.width && pointerY >= top - 1 && pointerY < top + LINE - 1;
+				graphics.fill(x + mark.x, top + 9, x + mark.x + mark.width, top + 10, on ? Look.first() : EXPLAINED);
+				if (on) pointed = mark.word;
+				if (shownMark == null) shownMark = new int[] {x + mark.x + mark.width / 2, top + 4};
+			}
+		}
+	}
+
+	/** Finds the words {@link Words#marked} left its name on. */
+	private static List<Mark> marks(FormattedCharSequence line) {
+		record Letter(Style style, int code) {}
+		List<Letter> letters = new ArrayList<>();
+		line.accept((index, style, code) -> letters.add(new Letter(style, code)));
+		List<Mark> found = new ArrayList<>();
+		for (int i = 0; i < letters.size(); i++) {
+			String form = letters.get(i).style.getInsertion();
+			Words.Word word = Words.find(form);
+			if (word == null) continue;
+			int from = i;
+			while (i + 1 < letters.size() && form.equals(letters.get(i + 1).style.getInsertion())) i++;
+			int start = width(letters.subList(0, from).stream().map(letter -> FormattedCharSequence.codepoint(letter.code, letter.style)).toList());
+			int end = width(letters.subList(0, i + 1).stream().map(letter -> FormattedCharSequence.codepoint(letter.code, letter.style)).toList());
+			found.add(new Mark(start, end - start, word));
+		}
+		return found;
+	}
+
+	private static int width(List<FormattedCharSequence> letters) {
+		return Look.font().width(FormattedCharSequence.fromList(letters));
+	}
+
+	/** Call this before drawing. @param x where the mouse is, or -1 if nothing should be explained */
+	static void point(int x, int y) {
+		pointerX = x;
+		pointerY = y;
+		pointed = null;
+	}
+
+	static void forgetMarks() {
+		marks.clear();
+	}
+
+	static Words.Word pointed() {
+		return pointed;
+	}
+
+	/** The word at the mouse on a small card next to it. */
+	static void drawPointed(GuiGraphicsExtractor graphics, int screenWidth, int screenHeight) {
+		if (pointed == null) return;
+		List<FormattedCharSequence> lines = Look.font().split(Look.styled(pointed.meaning(), false), Math.min(190, screenWidth - 30));
+		int wide = Look.width(pointed.name(), true);
+		for (FormattedCharSequence line : lines) wide = Math.max(wide, Look.font().width(line));
+		int cardWidth = wide + PADDING * 2, cardHeight = PADDING * 2 + 12 + lines.size() * LINE - 2;
+		int x = Math.clamp(pointerX - cardWidth / 2, 4, Math.max(4, screenWidth - cardWidth - 4));
+		int y = pointerY + 12 + cardHeight < screenHeight ? pointerY + 12 : Math.max(4, pointerY - cardHeight - 8);
+		Look.frame(graphics, x - 1, y - 1, cardWidth + 2, cardHeight + 2, Look.LARGE, Look.RAIL, Look.first());
+		Look.text(graphics, pointed.name(), x + PADDING, y + PADDING, Look.first(), true);
+		for (int i = 0; i < lines.size(); i++) graphics.text(Look.font(), lines.get(i), x + PADDING, y + PADDING + 12 + i * LINE, Look.TEXT, false);
 	}
 
 	private void heading(Heading heading) {
-		List<FormattedCharSequence> lines = Look.font().split(styled(heading.text(), true), width);
+		List<FormattedCharSequence> lines = Look.font().split(styled(heading.text(), true, null), width);
 		boolean main = heading.level() < 3;
 		add(10, lines.size() * LINE + (main ? 3 : 0), null, (graphics, x, y, hovered) -> {
 			drawLines(graphics, lines, x, y, main ? Look.first() : Look.second());
@@ -450,7 +547,7 @@ final class GuideView {
 	private void box(List<Lines> box) {
 		int boxHeight = box.stream().mapToInt(Lines::height).sum() + PADDING * 2 - 2;
 		add(6, boxHeight, null, (graphics, x, y, hovered) -> {
-			Look.box(graphics, x, y, width, boxHeight, Look.MEDIUM, Look.CARD);
+			Look.card(graphics, x, y, width, boxHeight, 0);
 			graphics.fill(x + 3, y + 5, x + 5, y + boxHeight - 5, Look.first());
 			int lineY = y + PADDING;
 			for (Lines lines : box) {
@@ -466,9 +563,9 @@ final class GuideView {
 		for (int row = 0; row < rows.size(); row++) {
 			for (int i = 0; i < rows.get(row).size(); i++) {
 				List<Span> cell = rows.get(row).get(i);
-				wanted[i] = Math.max(wanted[i], Look.font().width(styled(cell, row == 0)));
+				wanted[i] = Math.max(wanted[i], Look.font().width(styled(cell, row == 0, null)));
 				for (Span span : cell) {
-					for (String word : span.text().split(" ")) least[i] = Math.max(least[i], Look.width(word, row == 0 || span.bold()));
+					for (String word : span.text().split(" ")) least[i] = Math.max(least[i], Look.font().width(row == 0 ? Look.styled(word, true) : Look.reading(word, span.bold())));
 				}
 			}
 		}
@@ -481,18 +578,18 @@ final class GuideView {
 		for (int row = 0; row < rows.size(); row++) {
 			List<List<FormattedCharSequence>> line = new ArrayList<>();
 			for (int i = 0; i < rows.get(row).size(); i++) {
-				line.add(Look.font().split(styled(rows.get(row).get(i), row == 0), widths[i]));
+				line.add(Look.font().split(styled(rows.get(row).get(i), row == 0, explained), widths[i]));
 				heights[row] = Math.max(heights[row], line.getLast().size() * LINE + 6);
 			}
 			cells.add(line);
 			String detail = folds && unfolded.contains(plain(rows.get(row))) ? note.details.get(plain(rows.get(row))) : null;
 			details.add(detail == null ? List.of() : GuideText.read(detail).stream().filter(Text.class::isInstance)
-					.map(text -> new Lines((Text) text, width - indent - PADDING * 2)).toList());
+					.map(text -> new Lines((Text) text, width - indent - PADDING * 2, explained)).toList());
 			full[row] = heights[row] + (detail == null ? 0 : details.getLast().stream().mapToInt(text -> text.height() + 2).sum() + PADDING);
 		}
 		int tableHeight = Arrays.stream(full).sum();
 		add(6, tableHeight, null, (graphics, x, y, hovered) -> {
-			Look.box(graphics, x, y, width, tableHeight, Look.MEDIUM, Look.CARD);
+			Look.card(graphics, x, y, width, tableHeight, 0);
 			int rowY = y;
 			for (int row = 0; row < cells.size(); row++) {
 				if (row > 0) graphics.fill(x, rowY, x + width, rowY + 1, Look.CONTROL);
@@ -663,6 +760,9 @@ final class GuideView {
 		if (!entries.containsKey(name)) throw new IllegalArgumentException(name + " is not in " + entries.keySet());
 		return middle(entries.get(name));
 	}
+
+	/** The middle of an explained word on the screen, for the in-game test. Set it to null to get a new one. */
+	static int[] shownMark;
 
 	int[] last() {
 		return middle(pieces.getLast());

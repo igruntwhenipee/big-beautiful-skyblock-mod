@@ -98,17 +98,17 @@ public final class Mineshafts {
 		Gem gem = gem(layout);
 		if (gem == null) {
 			String metal = layout.length() < 4 ? null : METALS.get(layout.substring(0, 4));
-			if (metal != null) return new Verdict(Answer.SKIP, metal + " pays less than the next mineshaft. Open the Lapis corpses, then leave.");
+			if (metal != null) return new Verdict(Answer.SKIP, metal + " gives less money. Open the Lapis corpses, then leave.");
 			if (layout.startsWith("FAIR")) {
 				return new Verdict(Answer.SKIP, "No gems, only a Vanguard corpse." + (vanguardKey > 0 ? " Its key costs " + MoneyTracker.coins(vanguardKey) + "." : ""));
 			}
 			return layout.startsWith("LITT") ? new Verdict(Answer.SKIP, "No gems, only Littlefoot.") : null;
 		}
-		if (gem.corpses == NEVER) return new Verdict(Answer.SKIP, gem.name + " pays too little. Open the Lapis corpses, then leave.");
+		if (gem.corpses == NEVER) return new Verdict(Answer.SKIP, gem.name + " gives too little money. Open the Lapis corpses, then leave.");
 		String worth = gem.name + (gem.corpses <= 2 ? " is the best gem. " : gem.corpses == 3 ? " is a good gem. " : " is a weak gem. ");
 		int needed = gem.corpses - (keys ? 0 : 1);
 		String kind = keys ? "" : "Lapis ";
-		if (corpses < 0) return new Verdict(Answer.CHECK, worth + "Mine it from " + count(needed, kind) + ".");
+		if (corpses < 0) return new Verdict(Answer.CHECK, worth + "Mine it if you find " + count(needed, kind) + " or more.");
 		return corpses >= needed ? new Verdict(Answer.MINE, worth + count(corpses, kind) + ", " + needed + (needed == 1 ? " is" : " are") + " enough.")
 				: new Verdict(Answer.SKIP, worth + count(corpses, kind) + ", it needs " + needed + "." + (corpses > 0 ? " Open them, then leave." : ""));
 	}

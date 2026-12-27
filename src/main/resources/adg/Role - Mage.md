@@ -1,4 +1,8 @@
-> **Terminals:** bl i2 ee2 / 2 / core / recore
+> **S1:** both levers, then go into S2 first and do its device
+> **S2:** terminal 2
+> **S3:** walk through Goldor's tunnel and wait at S4
+> **S4:** go back into the tunnel
+> People write this in the chat as: bl i2 ee2 / 2 / core / recore
 
 ![[Way - Mage.jpg]]
 
@@ -16,4 +20,4 @@ Your way through the terminals, seen from above. Follow the numbers. **White das
 | **Goldor** | Hit him as soon as you can. His swords count, too, even while he is in the wall. Then dig into the far wall |
 | **Necron** | Hit him while he pulls you, so he looks at you. Don't stop |
 
-- **The others wait for you.** S2 begins when you are inside, so practise the way from the levers to the gate.
+- **The others wait for you.** They can only leap when you are inside S2. Practise the way from the levers to the gate.

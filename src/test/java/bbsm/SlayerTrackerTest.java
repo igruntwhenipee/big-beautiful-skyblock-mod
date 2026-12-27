@@ -38,7 +38,7 @@ class SlayerTrackerTest {
 		sidebar("Voidgloom Seraph IV", "(1.2k/22k) Combat XP");
 		assertEquals(new Quest(Boss.ENDERMAN, 4), slayer.quest());
 		assertTrue(shows("Combat XP", "1.2k / 22k"));
-		assertTrue(shows("Slay one boss to see your level", ""));
+		assertTrue(shows("Beat one boss to see your level", ""));
 		sidebar("Voidgloom Seraph IV", "38/40 Kills");
 		assertTrue(shows("Kills", "38 / 40"));
 		sidebar("Voidgloom Seraph IV", "Slay the boss!");
@@ -91,7 +91,7 @@ class SlayerTrackerTest {
 		assertEquals(0, slayer.bossesLeft());
 		assertTrue(shows("Blaze Slayer 8", ""));
 		slayer.onChat("   Blaze Slayer LVL 9 - LVL MAXED OUT!");
-		assertTrue(shows("Blaze Slayer 9", "maxed"));
+		assertTrue(shows("Blaze Slayer 9", "highest"));
 		assertEquals(0, slayer.coinsLeft());
 	}
 
@@ -100,7 +100,7 @@ class SlayerTrackerTest {
 		// This one was already going, so nobody knows how long it took.
 		sidebar("Revenant Horror IV", "(4k/5,000) Combat XP");
 		slayer.onChat("  SLAYER QUEST COMPLETE!");
-		assertTrue(shows("Bosses per hour", "measuring"));
+		assertTrue(shows("Bosses per hour", "counting..."));
 		quest("Revenant Horror IV", 120);
 		quest("Revenant Horror IV", 120);
 		assertEquals(3, slayer.slain());

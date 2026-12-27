@@ -1,3 +1,14 @@
+## 1.21.0
+
+- **Everything is easier to read now.** All settings, boxes and the tutorial are written in simple words
+- **Hard words explain themselves:** a word with a line below it is a hard word. Point at it with your mouse to see what it means. The new page **Hard Words** has all of them
+- **A whole new look:** purple pixel art with floating islands, and a new picture for every tab
+- **All guides at a glance:** the first page has a picture for each guide. Click it to go there
+- **New letters:** pixel letters for names, and smooth, thicker ones for reading. Under **Look** you can choose
+- **Every page has its name on top**, and the steps of the guides have big numbers. There is an X to close the screen, too
+- You picked your own colors before? They stay. The new ones are the theme **Sky Islands**, under Look
+- **The ADG pages** now say in full words what to do, not only in short codes
+
 ## 1.20.1
 
 - **Fixed:** the money panel came up when you hit a wither door or stained glass in a dungeon. It only comes up on mining islands now: Gold Mine, Deep Caverns, Dwarven Mines and Crystal Hollows

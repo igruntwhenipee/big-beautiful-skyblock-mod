@@ -48,7 +48,7 @@ With mineshafts on the way it goes faster.
 
 1. **Commissions** give 1,500 each. Between them use Pickobulus on glacite. With good gear one cast gives about 3,000.
 2. Take the Glacite Golem pet, it gives 20% more.
-3. Hold a drill with a **Spicy Goblin Omelette** (20% more) when you hand in a commission, open a corpse or leave a mineshaft.
+3. Put a **Spicy Goblin Omelette** in a drill, it gives 20% more. Hold that drill when you hand in a commission, open a corpse or leave a mineshaft.
 4. Powder Buff counts here too. Finish it before the big perks.
 
 What to put it into first: **[[1 Tokens and Powder|Tokens and Powder]]**, in the HOTM Trees tab.

@@ -1,4 +1,8 @@
-> **Terminals:** 43 / 4 rl / 4 bl / 2
+> **S1:** terminal 4, then 3
+> **S2:** terminal 4, then the right lever
+> **S3:** terminal 4, then both levers
+> **S4:** terminal 2
+> People write this in the chat as: 43 / 4 rl / 4 bl / 2
 
 ![[Way - Archer.jpg]]
 

@@ -10,7 +10,7 @@ Refining is the longest job on Ironman. A DR-X655 takes 3,200 hours in the forge
 | **DR-X555**, HOTM 5 | 9 / 1,200 / 70 | 50 Refined Mithril, 26 Refined Titanium, 30 Refined Diamond, 50 Glacite Jewels, 20 Plasma | 1,092 |
 | **DR-X655**, HOTM 6 | 9 / 1,600 / 120 | 50 Refined Mithril, 42 Refined Titanium, 15 Refined Diamond, 50 Glacite Jewels, 16 Gemstone Mixtures, 30 Corleonite, 1 Flawless Ruby | 1,228 |
 
-The hours are for one slot. **With all seven slots at HOTM 7 and Quick Forge 20, a tenth of it.** So the first four take at least 8 days, the DR-X655 5 more.
+The hours are for one slot. **At HOTM 7 you have seven slots. With Quick Forge 20 too, it takes only a tenth of the time.** So the first four drills take at least 8 days. The DR-X655 takes 5 more.
 
 ## What goes in, from the DR-X355 to the DR-X655
 

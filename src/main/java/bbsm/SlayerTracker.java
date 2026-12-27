@@ -224,24 +224,24 @@ final class SlayerTracker {
 		Matcher counting = PROGRESS.matcher(progress);
 		if (counting.matches()) lines.add(new InfoPanel.Line(counting.group(2), counting.group(1).replace("/", " / "), accent()));
 		else if (progress.equals(FIGHT)) lines.add(new InfoPanel.Line(FIGHT, RED));
-		else if (progress.equals(SLAIN)) lines.add(new InfoPanel.Line("Boss slain, start the next one", GREEN));
+		else if (progress.equals(SLAIN)) lines.add(new InfoPanel.Line("You won! Start the next one", GREEN));
 		Level level = levels.get(quest.boss);
 		String name = quest.boss.slayer() + " Slayer ";
-		if (level == null) lines.add(new InfoPanel.Line("Slay one boss to see your level", GRAY));
-		else if (level.left <= 0) lines.add(new InfoPanel.Line(name + level.level, level.left == 0 ? "maxed" : "", WHITE));
+		if (level == null) lines.add(new InfoPanel.Line("Beat one boss to see your level", GRAY));
+		else if (level.left <= 0) lines.add(new InfoPanel.Line(name + level.level, level.left == 0 ? "highest" : "", WHITE));
 		else {
 			lines.add(new InfoPanel.Line("XP to " + name + (level.level + 1), String.format(Locale.ROOT, "%,d", level.left), WHITE));
 			int bosses = bossesLeft();
 			if (bosses > 0) {
-				lines.add(new InfoPanel.Line("Bosses left", String.format(Locale.ROOT, "%,d", bosses), WHITE));
-				if (coinsLeft() > 0) lines.add(new InfoPanel.Line("Quests cost", MoneyTracker.coins(coinsLeft()), MoneyTracker.GOLD));
+				lines.add(new InfoPanel.Line("Bosses to go", String.format(Locale.ROOT, "%,d", bosses), WHITE));
+				if (coinsLeft() > 0) lines.add(new InfoPanel.Line("Coins you need", MoneyTracker.coins(coinsLeft()), MoneyTracker.GOLD));
 				if (!Double.isNaN(perHour())) {
-					lines.add(new InfoPanel.Line("Time left", MoneyTracker.time(Math.round(bosses / perHour() * 3_600_000)), WHITE));
+					lines.add(new InfoPanel.Line("Time to go", MoneyTracker.time(Math.round(bosses / perHour() * 3_600_000)), WHITE));
 				}
 			}
 		}
-		lines.add(new InfoPanel.Line("Bosses per hour", Double.isNaN(perHour()) ? "measuring" : String.format(Locale.ROOT, "%.1f", perHour()), GREEN));
-		if (slain > 0) lines.add(new InfoPanel.Line("Slain", "" + slain, GRAY));
+		lines.add(new InfoPanel.Line("Bosses per hour", Double.isNaN(perHour()) ? "counting..." : String.format(Locale.ROOT, "%.1f", perHour()), GREEN));
+		if (slain > 0) lines.add(new InfoPanel.Line("Bosses beaten", "" + slain, GRAY));
 		return lines;
 	}
 }

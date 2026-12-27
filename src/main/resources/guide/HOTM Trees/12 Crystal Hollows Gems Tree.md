@@ -1,4 +1,4 @@
-For gems on a fixed route in the Crystal Hollows. Made for topaz in the Magma Fields and jasper in the Fairy Grotto, but amber, jade, sapphire and amethyst need nothing else.
+For gems on a fixed route in the Crystal Hollows. It is made for topaz in the Magma Fields and jasper in the Fairy Grotto. It also works for amber, jade, sapphire and amethyst.
 
 - Mining Speed Boost whenever it is ready.
 - **Front Loaded** makes your first 2,500 gems of a day worth more: 150 Fortune, 250 speed and triple powder.

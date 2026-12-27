@@ -1,4 +1,4 @@
-What to do every day, what to put into the forge, what to make when Cole is mayor, and how to mine for coins.
+What to do every day and what to put into the forge. Also what to make when Cole is mayor, and how to mine for coins.
 
 ## Every day
 
@@ -64,7 +64,7 @@ A **Fiesta Flask** doubles it for an hour: 2.5M coins from Brynmor, only while t
 | Titanium Talisman, Ring, Artifact, Relic | 2, 6, 12 and 20 Refined Titanium | 15, 30, 45, then 60 speed. After the drills |
 | King Talisman | Talk to all seven Kings | 10 HOTM XP per commission |
 
-**A lantern** helps you and everyone near you. The Titanium one (HOTM 5) gives 60 speed and 15 Fortune. Buy the first one from Lumina for 10,000 coins, then the forge takes 1 Refined Mithril, 2 Refined Titanium and a few emeralds.
+**A lantern** helps you and everyone near you. The Titanium one (HOTM 5) gives 60 speed and 15 Fortune. Buy the first one from Lumina for 10,000 coins. Then make it better in the forge with 1 Refined Mithril, 2 Refined Titanium and a few emeralds.
 
 ## Coins
 
