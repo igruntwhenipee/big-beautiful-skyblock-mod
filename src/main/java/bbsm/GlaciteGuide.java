@@ -546,8 +546,7 @@ public final class GlaciteGuide implements ClientModInitializer {
 				readGear(client, player, tabList);
 				slayer.tick(sidebar, tabList, gear.profileName(), System.currentTimeMillis());
 			}
-			if (settings.adgClass > 0) adg.setRole(AdgGuide.Role.values()[settings.adgClass - 1]);
-			else adg.onTabList(tabList, player.getGameProfile().name());
+			adg.onTabList(tabList, player.getGameProfile().name(), settings.adgClass > 0 ? AdgGuide.Role.values()[settings.adgClass - 1] : null);
 			area = Area.detect(sidebar, tabList);
 			miningIsland = onSkyblock && Area.isMiningIsland(sidebar, tabList);
 			String before = layout;

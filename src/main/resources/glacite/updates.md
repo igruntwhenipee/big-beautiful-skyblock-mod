@@ -1,3 +1,9 @@
+## 1.21.1
+
+- **ADG Line:** leaping to somebody no longer skips your terminals. Only the leap that is next in your role counts, so you can help a friend in between
+- **ADG Line:** the leaps after Maxor and Storm show at the right time now, and the second terminal section can't be skipped anymore
+- **ADG Line:** new steps for the Berserk (prepare the Lights) and the Archer (blow up the gate). The Mage and the Tank are told to wait until everybody has leaped
+
 ## 1.21.0
 
 - **Everything is easier to read now.** All settings, boxes and the tutorial are written in simple words

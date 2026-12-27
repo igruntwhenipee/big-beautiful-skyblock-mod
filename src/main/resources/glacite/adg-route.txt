@@ -39,21 +39,24 @@ spot|pad.purple|114|170|94
 spot|pad.yellow|32|170|94
 spot|under.yellow|46|169|65
 spot|between|100|169|53
+spot|gate.3|12|116|52
 spot|ee3|2|109|104
 spot|core|54|115|51
 spot|inside|54|115|58
 spot|middle|54|66|76
 # class|part|kind|place or class|text
-# job: over when somebody did it. go: over on arriving. crystal, place: over with the message. leap: over when you leaped. do: over with the part, or a leap
+# job: over when somebody did it. go: over on arriving. crystal, place: over with the message. do: over with the part, or a leap
+# leap: over when you leaped to that class. As the first step of a part it is also over once you are down there
 ARCHER|MAXOR|crystal|crystal.L|Get the left crystal
 ARCHER|MAXOR|leap|TANK|Leap to the Tank
 ARCHER|MAXOR|place|platform.L|Place it
 ARCHER|MAXOR|crystal|crystal.L|Left crystal again
 ARCHER|MAXOR|leap|TANK|Leap to the Tank
 ARCHER|MAXOR|place|platform.L|Place it
-ARCHER|MAXOR|leap|BERSERK|Leap to the Berserk
+ARCHER|MAXOR|do||Kill Maxor, wait for the Berserk to drop
+ARCHER|STORM|leap|BERSERK|Leap to the Berserk
 ARCHER|STORM|do|pad.yellow|Yellow pad, step on it at 35.5 s
-ARCHER|STORM|leap|HEALER|Leap to the Healer
+ARCHER|S1|leap|HEALER|Leap to the Healer
 ARCHER|S1|job|S1.4|Terminal 4
 ARCHER|S1|job|S1.3|Drop down to terminal 3
 ARCHER|S1|leap|MAGE|Leap to the Mage
@@ -63,6 +66,7 @@ ARCHER|S2|leap|TANK|Leap to the Tank
 ARCHER|S3|job|S3.4|Terminal 4
 ARCHER|S3|job|S3.R|Right lever
 ARCHER|S3|job|S3.L|Left lever
+ARCHER|S3|do|gate.3|Blow up the gate
 ARCHER|S3|leap|MAGE|Leap to the Mage
 ARCHER|S4|job|S4.2|Terminal 2
 ARCHER|S4|leap|MAGE|Leap to the Mage
@@ -75,8 +79,9 @@ BERSERK|MAXOR|crystal|crystal.R|Right crystal again
 BERSERK|MAXOR|leap|HEALER|Leap to the Healer
 BERSERK|MAXOR|place|platform.R|Place it
 BERSERK|MAXOR|do||Dig down to Storm
-BERSERK|STORM|go|between|Between purple and red
-BERSERK|STORM|do|S4.D|Through the core to device 4
+BERSERK|STORM|go|between|Between purple and red, they leap to you
+BERSERK|STORM|go|S2.D|All here? Dig in at yellow, prepare the Lights
+BERSERK|STORM|do|S4.D|Lights ready? Through the core to device 4
 BERSERK|S1|job|S4.D|Device 4
 BERSERK|S1|leap|MAGE|Leap to the Mage
 BERSERK|S2|job|S2.5|Terminal 5
@@ -109,28 +114,30 @@ HEALER|S4|leap|MAGE|Leap to the Mage
 HEALER|GOLDOR|do|inside|Dig down, then into the far wall
 HEALER|NECRON|go|middle|To the middle
 MAGE|MAXOR|do|laser|Lure Maxor into the laser
-MAGE|MAXOR|leap|BERSERK|Leap to the Berserk
+MAGE|MAXOR|do||Kill Maxor, wait for the Berserk to drop
+MAGE|STORM|leap|BERSERK|Leap to the Berserk
 MAGE|STORM|do|under.yellow|Hit Storm from under yellow
-MAGE|STORM|leap|HEALER|Leap to the Healer
+MAGE|S1|leap|HEALER|Leap to the Healer
 MAGE|S1|job|S1.L|Left lever
 MAGE|S1|job|S1.R|Right lever
-MAGE|S1|do|S2.D|Blow up the gate, do the device and wait
-MAGE|S2|job|S2.2|Run off, terminal 2
+MAGE|S1|do|S2.D|Blow up the gate, do the device, wait for all
+MAGE|S2|job|S2.2|All here? Run off, terminal 2
 MAGE|S2|do|core|Dig into the wall, through the core
-MAGE|S3|do|core|Wait here, they leap to you
-MAGE|S4|do|inside|Back into the core
+MAGE|S3|do|core|Wait here until all have leaped
+MAGE|S4|do|inside|All here? Back into the core
 MAGE|GOLDOR|do|inside|Hit Goldor, then dig into the far wall
 MAGE|NECRON|go|middle|Hit Necron while he pulls you
 TANK|MAXOR|do|platform.L|Left platform, keep mobs away
 TANK|STORM|do|pad.purple|Purple pad, step on it at 29.5 s
 TANK|STORM|leap|MAGE|Leap to the Mage at 33 s
-TANK|STORM|leap|HEALER|After yellow, leap to the Healer
+TANK|STORM|do||Stand at the back of the yellow ledge
+TANK|S1|leap|HEALER|Leap to the Healer
 TANK|S1|job|S1.2|Terminal 2
 TANK|S1|job|S1.1|To the left, terminal 1
 TANK|S1|leap|MAGE|Leap to the Mage
 TANK|S2|job|S2.L|Left lever
-TANK|S2|do|ee3|Blow up the gate, go in and wait here
-TANK|S3|job|S3.1|Hold back and jump, terminal 1
+TANK|S2|do|ee3|Blow up the gate, go in, wait for all
+TANK|S3|job|S3.1|All here? Hold back and jump, terminal 1
 TANK|S3|leap|MAGE|Leap to the Mage
 TANK|S4|job|S4.1|Terminal 1
 TANK|S4|leap|MAGE|Leap to the Mage

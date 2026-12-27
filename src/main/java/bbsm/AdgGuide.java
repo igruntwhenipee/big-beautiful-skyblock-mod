@@ -35,17 +35,20 @@ final class AdgGuide {
 	/** @param place the name of a spot, a class for a leap, or empty */
 	record Step(Part part, Kind kind, String place, String text) {}
 
+	/** Without exclamation marks, because Maxor's line comes with and without them. */
 	private static final Map<String, Part> LINES = Map.of(
-			"[BOSS] Maxor: WELL! WELL! WELL! LOOK WHO'S HERE!", Part.MAXOR,
+			"[BOSS] Maxor: WELL WELL WELL LOOK WHO'S HERE", Part.MAXOR,
 			"[BOSS] Storm: Pathetic Maxor, just like expected.", Part.STORM,
 			"[BOSS] Storm: I should have known that I stood no chance.", Part.S1,
-			"The Core entrance is opening!", Part.GOLDOR,
+			"The Core entrance is opening", Part.GOLDOR,
 			"[BOSS] Necron: You went further than any human before, congratulations.", Part.NECRON,
 			"[BOSS] Necron: Finally, I heard so much about you. The Eye likes you very much.", Part.NECRON);
 	private static final Pattern DONE = Pattern.compile("(\\w{1,16}) (?:activated a (terminal|lever)|completed a (device))! \\((\\d+)/(\\d+)\\)");
 	private static final Pattern PICKED_UP = Pattern.compile("(\\w{1,16}) picked up an Energy Crystal!");
 	private static final Pattern PLACED = Pattern.compile("\\d/2 Energy Crystals are now active!");
-	private static final Pattern LEAPED = Pattern.compile("You have teleported to \\w{1,16}!?");
+	private static final Pattern LEAPED = Pattern.compile("You have teleported to (\\w{1,16})!?");
+	/** Who is below this height has left the part before, so the leap down is over. */
+	private static final Map<Part, Integer> BELOW = Map.of(Part.STORM, 196, Part.S1, 150);
 	/** In a dungeon the tab list says "[312] Name (Mage XLIV)". */
 	private static final Pattern IN_TAB = Pattern.compile("(?:\\[\\d+\\] )?(?:\\[[^\\]]+\\] )?(\\w{1,16})\\b.*\\((Archer|Berserk|Healer|Mage|Tank) [IVXLC\\d]+\\)");
 
@@ -57,6 +60,8 @@ final class AdgGuide {
 	private long partSince;
 	/** The terminals, levers and devices somebody did. */
 	private final Set<String> done = new HashSet<>();
+	/** The class of everybody in the party, by name. */
+	private final Map<String, Role> classes = new HashMap<>();
 
 	AdgGuide(List<String> lines) {
 		for (String line : lines) {
@@ -71,15 +76,14 @@ final class AdgGuide {
 		}
 	}
 
-	/** The player's class. @return whether the tab list says it */
-	boolean onTabList(List<String> tabList, String player) {
+	/** Reads the class of everybody. @param chosen the class from the settings, or null for the one in the tab list */
+	void onTabList(List<String> tabList, String player, Role chosen) {
 		for (String line : tabList) {
 			Matcher found = IN_TAB.matcher(AbilityTracker.clean(line));
-			if (!found.matches() || !found.group(1).equals(player)) continue;
-			setRole(Role.valueOf(found.group(2).toUpperCase(Locale.ROOT)));
-			return true;
+			if (found.matches()) classes.put(found.group(1), Role.valueOf(found.group(2).toUpperCase(Locale.ROOT)));
 		}
-		return false;
+		Role now = chosen == null ? classes.get(player) : chosen;
+		if (now != null) setRole(now);
 	}
 
 	void setRole(Role now) {
@@ -95,6 +99,7 @@ final class AdgGuide {
 		part = null;
 		next = 0;
 		done.clear();
+		classes.clear();
 	}
 
 	/**
@@ -103,7 +108,7 @@ final class AdgGuide {
 	 */
 	boolean onChat(String message, String player, Function<String, Vec3> where, long now) {
 		String text = AbilityTracker.clean(message);
-		Part begins = LINES.get(text);
+		Part begins = LINES.get(text.replace("!", ""));
 		if (begins != null) {
 			if (begins == Part.MAXOR) done.clear();
 			begin(begins, now);
@@ -116,7 +121,8 @@ final class AdgGuide {
 			String nearest = nearest(what, where.apply(found.group(1)));
 			if (nearest != null) done.add(nearest);
 			// The last one opens the next section. After the fourth, the core opens with a line of its own.
-			if (found.group(4).equals(found.group(5)) && part.compareTo(Part.S1) >= 0 && part.compareTo(Part.S4) < 0) begin(Part.values()[part.ordinal() + 1], now);
+			// A device done early says the full number of the section before once more, so the number has to fit.
+			if (found.group(4).equals(found.group(5)) && found.group(5).equals(part == Part.S2 ? "8" : "7") && part.compareTo(Part.S1) >= 0 && part.compareTo(Part.S4) < 0) begin(Part.values()[part.ordinal() + 1], now);
 			else moveOn();
 			return false;
 		}
@@ -125,7 +131,10 @@ final class AdgGuide {
 		found = PICKED_UP.matcher(text);
 		if (found.matches() && found.group(1).equals(player) && step.kind == Kind.CRYSTAL) advance();
 		else if (step.kind == Kind.PLACE && PLACED.matcher(text).matches()) advance();
-		else if (LEAPED.matcher(text).matches()) leaped();
+		else {
+			found = LEAPED.matcher(text);
+			if (found.matches()) leaped(classes.get(found.group(1)));
+		}
 		return false;
 	}
 
@@ -156,11 +165,15 @@ final class AdgGuide {
 		return best;
 	}
 
-	/** Whatever was before the leap is over then, even if the mod missed it. */
-	private void leaped() {
+	/**
+	 * Whatever was before the leap is over then, even if the mod missed it. A leap to somebody else, like to help with a terminal, changes nothing.
+	 * @param to null if the class is not known, then only a leap that is next counts
+	 */
+	private void leaped(Role to) {
 		List<Step> steps = steps();
-		for (int i = next; i < steps.size(); i++) {
-			if (steps.get(i).kind != Kind.LEAP) continue;
+		for (int i = next; i < (to == null ? next + 1 : steps.size()); i++) {
+			Step step = steps.get(i);
+			if (step.kind != Kind.LEAP || to != null && !step.place.equals(to.name())) continue;
 			next = i + 1;
 			moveOn();
 			return;
@@ -180,7 +193,9 @@ final class AdgGuide {
 
 	void tick(Vec3 player) {
 		Step step = step();
-		if (step != null && step.kind == Kind.GO && Vec3.atCenterOf(goal()).distanceTo(player) < ARRIVED) advance();
+		if (step == null) return;
+		if (step.kind == Kind.GO && Vec3.atCenterOf(goal()).distanceTo(player) < ARRIVED) advance();
+		else if (step.kind == Kind.LEAP && next == 0 && player.y < BELOW.getOrDefault(part, Integer.MIN_VALUE)) advance();
 	}
 
 	/** Goes on by hand. */
