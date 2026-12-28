@@ -110,6 +110,8 @@ public final class Settings {
 	public boolean guideIronman = false;
 	/** For the dungeon upgrades, a place in {@link NextBest#CLASSES}. */
 	public int upgradeClass = 0;
+	/** For the combat upgrades, a place in {@link Fight}. */
+	public int upgradeFight = 0;
 	/** Whether the dungeon upgrades are those for Master Mode. */
 	public boolean upgradeMaster = false;
 	/** In the list of shards: only those the player does not have yet. */
@@ -203,6 +205,7 @@ public final class Settings {
 		guideFolder = values.getProperty("guideFolder", guideFolder).trim();
 		guideIronman = Boolean.parseBoolean(values.getProperty("guideIronman", "" + guideIronman));
 		upgradeClass = number(values, "upgradeClass", upgradeClass, 0, NextBest.CLASSES.size() - 1);
+		upgradeFight = number(values, "upgradeFight", upgradeFight, 0, Fight.values().length - 1);
 		upgradeMaster = Boolean.parseBoolean(values.getProperty("upgradeMaster", "" + upgradeMaster));
 		hideOwnedShards = Boolean.parseBoolean(values.getProperty("hideOwnedShards", "" + hideOwnedShards));
 		skyCryptKey = values.getProperty("skyCryptKey", "").trim();
@@ -291,6 +294,7 @@ public final class Settings {
 		values.setProperty("guideFolder", guideFolder);
 		values.setProperty("guideIronman", "" + guideIronman);
 		values.setProperty("upgradeClass", "" + upgradeClass);
+		values.setProperty("upgradeFight", "" + upgradeFight);
 		values.setProperty("upgradeMaster", "" + upgradeMaster);
 		values.setProperty("hideOwnedShards", "" + hideOwnedShards);
 		values.setProperty("skyCryptKey", skyCryptKey);

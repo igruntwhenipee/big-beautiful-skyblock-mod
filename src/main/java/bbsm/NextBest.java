@@ -21,16 +21,16 @@ final class NextBest {
 	private static final Pattern SLAYER = Pattern.compile("(\\w+) Slayer (\\d+)");
 	private static final String[] CLEAVERS = {"super cleaver", "hyper cleaver", "giant cleaver"},
 			BIG_SWORDS = {"bouquet of lies", "giant's sword", "dark claymore", "hyperion", "valkyrie", "scylla", "astraea", "terminator"};
-	private static final String[] GOOD_ARMOR = {"dragon", "shadow assassin", "final destination", "mastiff", "necron", "storm", "goldor", "maxor"};
-	private static final String[] WITHER = {"necron", "storm", "goldor", "maxor"};
+	static final String[] GOOD_ARMOR = {"dragon", "crimson", "shadow assassin", "final destination", "mastiff", "necron", "storm", "goldor", "maxor"};
+	static final String[] WITHER = {"necron", "storm", "goldor", "maxor"};
 	/** These kill the lower slayer bosses without any help. */
 	private static final String[] TOP = {"hyperion", "valkyrie", "scylla", "astraea", "dark claymore"};
 	/** One name for every slot of an armor whose pieces have names of their own, with what replaces it. */
 	private static final String[] CANOPY = {"canopy mask,fig cap,helix helmet", "canopy shirt,figmail,helix chestplate",
 			"canopy pants,fig trousers,helix leggings", "canopy sandals,fig striders,helix boots"},
 			FIG = {"fig cap,helix helmet", "figmail,helix chestplate", "fig trousers,helix leggings", "fig striders,helix boots"},
-			HELIX = {"helix helmet", "helix chestplate", "helix leggings", "helix boots"},
-			MASTIFF = {"mastiff crown", "mastiff chestplate", "mastiff leggings", "mastiff boots"};
+			HELIX = {"helix helmet", "helix chestplate", "helix leggings", "helix boots"};
+	static final String[] MASTIFF = {"mastiff crown", "mastiff chestplate", "mastiff leggings", "mastiff boots"};
 	private static final String[] AXES = {"helix chopper", "figstone splitter", "fig hew", "treecapitator"};
 	private static final String FORAGING_PETS = "Ocelot|Frog|Sloth|Jade Dragon";
 
@@ -41,7 +41,7 @@ final class NextBest {
 	enum Skill {
 		FORAGING(Config.FORAGING, List.of("Stats & Equipment", "Pets", "Accessory Bag", "Attribute Menu"),
 				"Agatha's Power, Miria's Power, boosters, gem slots and Rosemary's shop. They are worth it, look into the Foraging Guide."),
-		COMBAT(Config.COMBAT_GUIDE, List.of("Stats & Equipment"), "Your Accessory Power. Endermen need a lot of it, look into the Combat Guide."),
+		COMBAT(Config.COMBAT_GUIDE, List.of("Stats & Equipment", "Pets"), ""),
 		DUNGEONS(Config.DUNGEON_GUIDE, List.of("Stats & Equipment"),
 				"Your Accessory Power and your Catacombs level. Get 250 Accessory Power before your first run, it matters more than any sword."),
 		MASTER(Config.DUNGEON_GUIDE, List.of("Stats & Equipment", "Pets"),
@@ -71,7 +71,7 @@ final class NextBest {
 	}
 
 	/**
-	 * @param step of the guide
+	 * @param step of the guide, or 0 if it is in an extra note
 	 * @param classes the first letters of the dungeon classes it is for, or empty for all
 	 * @param needs a level like "Zombie Slayer 3", or empty
 	 * @param cost a formula like in {@link LiveNote}, or words
@@ -109,7 +109,7 @@ final class NextBest {
 		return profile -> profile.items.stream().anyMatch(item -> item.name().contains(name) && fiveStars(item));
 	}
 
-	private static Predicate<Profile> whole(String[] slots) {
+	static Predicate<Profile> whole(String[] slots) {
 		return profile -> Stream.of(slots).allMatch(slot -> profile.has(slot.split(",")));
 	}
 
@@ -118,11 +118,11 @@ final class NextBest {
 		return pieces(3, sets).or(pieces(3, WITHER));
 	}
 
-	private static String[] orTop(String... names) {
+	static String[] orTop(String... names) {
 		return Stream.concat(Stream.of(names), Stream.of(TOP)).toArray(String[]::new);
 	}
 
-	private static Predicate<Profile> pieces(int count, String... sets) {
+	static Predicate<Profile> pieces(int count, String... sets) {
 		return profile -> profile.pieces(ARMOR, sets) >= count;
 	}
 
@@ -159,7 +159,7 @@ final class NextBest {
 		return pets.isEmpty() || pets.stream().anyMatch(pet -> pet.held().contains(item));
 	}
 
-	private static String set(String id) {
+	static String set(String id) {
 		return "bin:" + id + "_HELMET + bin:" + id + "_CHESTPLATE + bin:" + id + "_LEGGINGS + bin:" + id + "_BOOTS";
 	}
 
@@ -247,83 +247,8 @@ final class NextBest {
 			item(7, "Veilshroom Bracelet", "Foraging 30, Ruby Veilshroom IX", "4 Helixis, 2 Veilshroom Bunches, Vial of Spring Water, Mangrove Grippers", "5 Sweep, 25 Fortune", "veilshroom bracelet"),
 			goal(7, "Legendary Jade Dragon pet", "", "500M coins, 20 of Agatha's Prizes, 64 each of Figstone, Mangcore and Helixis", "Only for the very end", profile -> profile.pet("Jade Dragon", "legendary")));
 
-	// ---- Combat ----
-
-	private static final String[] ALL_SWORDS = {"undead sword", "revenant falchion", "reaper falchion", "halberd of the shredded", "aspect of the dragons", "hyper cleaver", "giant cleaver",
-			"hyperion", "valkyrie", "dark claymore"};
-	private static final Predicate<Profile> TARANTULA = profile -> profile.has("tarantula helmet") || Stream.of(WITHER)
+	static final Predicate<Profile> TARANTULA = profile -> profile.has("tarantula helmet") || Stream.of(WITHER)
 			.anyMatch(lord -> profile.has(lord + "'s helmet", lord + " head"));
-
-	/** The big swords come last, because the next slayer does not need them. */
-	private static final List<Goal> COMBAT_NORMAL = List.of(
-			item(1, "Undead Sword", "", "bin:UNDEAD_SWORD", "100% more damage to zombies. Enough for tiers 1 and 2", ALL_SWORDS),
-			item(1, "Wand of Healing", "Zombie Slayer 1", "bin:WAND_OF_HEALING", "Heals you", "wand of healing", "wand of mending", "wand of restoration", "wand of atonement"),
-			item(1, "Revenant Falchion", "Zombie Slayer 3", "bin:REVENANT_SWORD", "150% more damage to zombies", Stream.of(ALL_SWORDS).skip(1).toArray(String[]::new)),
-			goal(1, "Strong Dragon Armor", "Combat 16", set("STRONG_DRAGON"), "Damage and health, from tier 3 on", pieces(3, GOOD_ARMOR)),
-			item(1, "Wand of Mending", "Zombie Slayer 3", "bin:WAND_OF_MENDING", "Heals you more", "wand of mending", "wand of restoration", "wand of atonement"),
-			item(1, "Reaper Falchion", "Zombie Slayer 6", "bin:REAPER_SWORD", "200% more damage to zombies, 45 Combat Wisdom", "reaper falchion", "halberd of the shredded"),
-			item(2, "Artisanal Shortbow", "Combat 4", "bin:ARTISANAL_SHORTBOW", "For the egg sacs of the spider boss", "shortbow", "terminator"),
-			item(2, "Recluse Fang", "Spider Slayer 2", "bin:RECLUSE_FANG", "150% more damage to spiders, and it cuts webs", orTop("recluse fang", "tarantula fang", "scorpion foil", "sting")),
-			item(2, "Spider Shortbow", "Spider Slayer 3", "bin:SCORPION_BOW", "Double damage to egg sacs", "spider shortbow", "juju shortbow", "terminator"),
-			goal(2, "Tarantula Helmet", "Spider Slayer 4", "bin:TARANTULA_HELMET", "Better than almost every other helmet here", TARANTULA),
-			item(2, "Tarantula Fang", "Spider Slayer 4", "bin:TARANTULA_FANG", "200% more damage to spiders", orTop("tarantula fang", "scorpion foil", "sting")),
-			item(3, "Radiant Power Orb", "Wolf Slayer 2", "bin:RADIANT_POWER_ORB", "Heals you", "radiant power orb", "mana flux", "overflux", "plasmaflux"),
-			item(3, "Edible Mace", "Wolf Slayer 2", "bin:EDIBLE_MACE", "50% more damage to wolves, 20% less damage taken", orTop("edible mace", "shaman sword", "pooch sword")),
-			item(3, "Shaman Sword", "Wolf Slayer 4", "bin:SHAMAN_SWORD", "100% more damage to wolves", orTop("shaman sword", "pooch sword")),
-			item(3, "Mana Flux Power Orb", "Wolf Slayer 4", "bin:MANA_FLUX_POWER_ORB", "Heals more, and gives Strength", "mana flux", "overflux", "plasmaflux"),
-			goal(3, "Mastiff Armor", "Wolf Slayer 5", set("MASTIFF"), "Enough health for tier 4", whole(MASTIFF).or(pieces(3, WITHER))),
-			item(4, "Wand of Atonement", "Zombie Slayer 7", "bin:WAND_OF_ATONEMENT", "The best healing wand, for every slayer", "wand of atonement"),
-			item(5, "Voidwalker Katana", "", "bin:VOIDWALKER_KATANA", "150% more damage to endermen", "voidwalker", "voidedge", "vorpal", "atomsplit"),
-			item(5, "Voidedge Katana", "Enderman Slayer 3", "bin:VOIDEDGE_KATANA", "200% more, and Soulcry", "voidedge", "vorpal", "atomsplit"),
-			goal(5, "Final Destination Armor", "Enderman Slayer 3", set("FINAL_DESTINATION"), "Grows with every enderman you kill", pieces(4, "final destination")),
-			item(5, "Vorpal Katana", "Enderman Slayer 5", "bin:VORPAL_KATANA", "250% more, stronger Soulcry", "vorpal", "atomsplit"),
-			item(5, "Atomsplit Katana", "Enderman Slayer 6", "bin:ATOMSPLIT_KATANA", "300% more, strongest Soulcry", "atomsplit"),
-			goal(6, "Firedust and Twilight Dagger", "Blaze Slayer 2", "bin:FIREDUST_DAGGER + bin:MAWDUST_DAGGER", "You need both for the shield",
-					daggers("firedust", "kindlebane", "pyrochaos").and(daggers("twilight", "mawdredge", "deathripper"))),
-			goal(6, "Kindlebane and Mawdredge Dagger", "Blaze Slayer 4", "bin:BURSTFIRE_DAGGER + bin:BURSTMAW_DAGGER", "The same, stronger",
-					daggers("kindlebane", "pyrochaos").and(daggers("mawdredge", "deathripper"))),
-			item(6, "Scorpion Foil", "Spider Slayer 6", "bin:SCORPION_FOIL", "250% more damage to spiders", orTop("scorpion foil", "sting")),
-			item(6, "Pooch Sword", "Wolf Slayer 6", "bin:POOCH_SWORD", "200% more damage to wolves", orTop("pooch sword")),
-			item(6, "Halberd of the Shredded", "Zombie Slayer 8", "bin:AXE_OF_THE_SHREDDED", "For the tier 5 zombie", "halberd of the shredded"),
-			goal(6, "Pyrochaos and Deathripper Dagger", "Blaze Slayer 6", "bin:HEARTFIRE_DAGGER + bin:HEARTMAW_DAGGER", "The strongest daggers", daggers("pyrochaos").and(daggers("deathripper"))),
-			item(6, "Sting", "Spider Slayer 8", "bin:STING", "For the tier 5 spider", "sting"));
-
-	private static final List<Goal> COMBAT_IRONMAN = List.of(
-			item(1, "Undead Sword", "", "Free from the Bartender in the Hub", "100% more damage to zombies. Enough for tiers 1 and 2", ALL_SWORDS),
-			item(1, "Super Cleaver", "", "88,000 coins, Ophelia in the Dungeon Hub", "For everything that is no zombie", Stream.concat(Stream.of(CLEAVERS), Stream.of(BIG_SWORDS)).toArray(String[]::new)),
-			goal(1, "Hardened Diamond Armor", "Diamond V", "24 Enchanted Diamonds", "Enough for tiers 1 and 2", pieces(3, Stream.concat(Stream.of(GOOD_ARMOR), Stream.of("hardened diamond")).toArray(String[]::new))),
-			item(1, "Wand of Healing", "Zombie Slayer 1", "16 Revenant Flesh and a stick", "Heals you", "wand of healing", "wand of mending", "wand of restoration", "wand of atonement"),
-			goal(1, "Unstable Dragon Armor", "Combat 16", "240 Unstable Dragon Fragments, from Lost Adventurers in the Catacombs", "Damage and health, from tier 3 on. Any dragon armor is fine", pieces(3, GOOD_ARMOR)),
-			item(1, "Wand of Mending", "Zombie Slayer 3", "Wand of Healing, 1 Revenant Viscera, 12 Enchanted Dark Oak Logs", "Heals you more", "wand of mending", "wand of restoration", "wand of atonement"),
-			item(1, "Revenant Falchion", "Zombie Slayer 3", "Undead Sword, 1 Undead Catalyst, 1 Crystallized Heart", "150% more damage to zombies", "revenant falchion", "reaper falchion", "halberd of the shredded"),
-			item(1, "Reaper Falchion", "Zombie Slayer 6", "Revenant Falchion, 1 Revenant Catalyst, 1 Revived Heart", "200% more damage to zombies", "reaper falchion", "halberd of the shredded"),
-			item(2, "Artisanal Shortbow", "Combat 4", "600 coins from the Weaponsmith", "For the egg sacs of the spider boss", "shortbow", "terminator"),
-			item(2, "Recluse Fang", "Spider Slayer 2", "Spider Sword, 16 Tarantula Webs, 1 Spider Catalyst", "150% more damage to spiders, and it cuts webs", orTop("recluse fang", "tarantula fang", "scorpion foil", "sting")),
-			goal(2, "Tarantula Helmet", "Spider Slayer 4", "3 Tarantula Silk, 128 Enchanted Iron", "Better than almost every other helmet here", TARANTULA),
-			item(2, "Tarantula Fang", "Spider Slayer 4", "Recluse Fang, 16 Tarantula Silk, 1 Tarantula Catalyst", "200% more damage to spiders", orTop("tarantula fang", "scorpion foil", "sting")),
-			item(3, "Radiant Power Orb", "Wolf Slayer 2", "16 Wolf Teeth, 8 Enchanted Emeralds", "Heals you", "radiant power orb", "mana flux", "overflux", "plasmaflux"),
-			item(3, "Edible Mace", "Wolf Slayer 2", "32 Wolf Teeth, 18 Enchanted Raw Mutton", "50% more damage to wolves, 20% less damage taken", orTop("edible mace", "shaman sword", "pooch sword")),
-			item(3, "Shaman Sword", "Wolf Slayer 4", "Edible Mace, 2 Golden Teeth, 64 Enchanted Iron", "100% more damage to wolves", orTop("shaman sword", "pooch sword")),
-			goal(3, "Mastiff Armor", "Wolf Slayer 5", "Armor of the Pack, 16 Golden Teeth, 256 Enchanted Fig Logs, 128 Enchanted Gold, 128 Enchanted Diamonds", "Enough health for tier 4", whole(MASTIFF).or(pieces(3, WITHER))),
-			item(3, "Mana Flux Power Orb", "Wolf Slayer 4", "Radiant Power Orb, 32 Golden Teeth, 4 Enchanted Lapis Blocks", "Heals more, and gives Strength", "mana flux", "overflux", "plasmaflux"),
-			item(4, "Wand of Restoration", "Zombie Slayer 6", "Wand of Mending, 16 Revenant Viscera, 64 Enchanted Dark Oak Logs", "Heals you more", "wand of restoration", "wand of atonement"),
-			item(4, "Wand of Atonement", "Zombie Slayer 7", "Wand of Restoration, 64 Revenant Viscera, 64 Enchanted Dark Oak Logs", "The best healing wand, for every slayer", "wand of atonement"),
-			item(5, "Voidwalker Katana", "Enderman Slayer 1", "32 Null Spheres and a stick", "150% more damage to endermen", "voidwalker", "voidedge", "vorpal", "atomsplit"),
-			item(5, "Voidedge Katana", "Enderman Slayer 3", "Voidwalker, 1 Null Ovoid, 1 Refined Mithril", "200% more, and Soulcry", "voidedge", "vorpal", "atomsplit"),
-			goal(5, "Final Destination Armor", "Enderman Slayer 3", "12 Null Ovoids, 768 Enchanted Redstone", "Grows with every enderman you kill", pieces(4, "final destination")),
-			item(5, "Vorpal Katana", "Enderman Slayer 5", "Voidedge, 1 Null Edge, 8 Null Ovoids, 8 Refined Mithril", "250% more, stronger Soulcry", "vorpal", "atomsplit"),
-			item(5, "Juju Shortbow", "Enderman Slayer 5", "32 Null Ovoids, 192 Enchanted String, 32 Enchanted Eyes of Ender, 32 Enchanted Quartz Blocks", "The bow for dungeons, and fast hits on the shield", "juju shortbow", "terminator"),
-			item(5, "Aspect of the Void", "Enderman Slayer 6", "32 Null Ovoids and your Aspect of the End", "Teleports you everywhere", "aspect of the void"),
-			item(5, "Gyrokinetic Wand", "Enderman Slayer 6", "96 Null Ovoids, 30 Enchanted Eyes of Ender, 30 Enchanted Blaze Rods", "For floor 6 and Master Mode", "gyrokinetic wand"),
-			item(5, "Atomsplit Katana", "Enderman Slayer 6", "Vorpal, 2 Null Blades", "300% more, strongest Soulcry", "atomsplit"),
-			item(6, "Firedust Dagger", "Blaze Slayer 2", "30 Silver Magmafish, 1 Molten Powder, a stick", "For the words Ashen and Auric", "firedust", "kindlebane", "pyrochaos"),
-			item(6, "Twilight Dagger", "Blaze Slayer 2", "5 Enchanted Sulphur, 1 Molten Powder, a stick", "For the words Spirit and Crystal", "twilight", "mawdredge", "deathripper"),
-			item(6, "Kindlebane Dagger", "Blaze Slayer 4", "Firedust, 1 Gold Magmafish, 8 Molten Powder", "The same, stronger", "kindlebane", "pyrochaos"),
-			item(6, "Mawdredge Dagger", "Blaze Slayer 4", "Twilight, 1 Enchanted Sulphur Cube, 8 Molten Powder", "The same, stronger", "mawdredge", "deathripper"));
-
-	private static Predicate<Profile> daggers(String... names) {
-		return profile -> Stream.of(names).anyMatch(name -> profile.has(name + " dagger"));
-	}
 
 	// ---- Dungeons ----
 
@@ -410,7 +335,8 @@ final class NextBest {
 			of("BA", item(5, "Terminator", "Enderman Slayer 7", "1 Judgement Core, 3 Null Blades, 128 Tarantula Silk, 8 Tessellated Ender Pearls, 4 Braided Griffin Feathers", "The goal for your class", "terminator")),
 			of("M", item(5, "Hyperion", "Floor 7", "Necron's Handle, 24 Wither Catalysts, 8 L.A.S.R.'s Eyes", "The goal for your class", "hyperion", "astraea", "scylla", "valkyrie")));
 
-	private static final String JUJU = "Juju Shortbow", TERM_GIVES = "All classes but Mage shoot from Master Mode 4 on. Swords do too little there";
+	private static final String JUJU = "Juju Shortbow", TERM_GIVES = "All classes but Mage shoot from Master Mode 4 on. Swords do too little there",
+			TANK_PET = "The best pet for Tanks: half of your Defense also becomes Strength";
 	private static final Goal GOLDEN_HEAD = of("BATH", goal(6, "Golden Boss Head", "", "Free after 100 wins against one boss, in /collections. A master floor counts as 2",
 			"The best helmet. Twice as strong on the floor of its boss", HEAD));
 
@@ -427,7 +353,7 @@ final class NextBest {
 			Stream.of(item(6, "Fire Freeze Staff", "", "bin:FIRE_FREEZE_STAFF", "Freezes the Professor on Master Mode 3", "fire freeze staff"),
 					GOLDEN_HEAD,
 					of("H", item(6, "Tribal Spear", "", "bin:TRIBAL_SPEAR", "Stuns Thorn on Master Mode 4. That is the Healer's job", "tribal spear", "bonemerang")),
-					of("T", goal(6, "Baby Yeti pet, legendary", "", "bin:PET-BABY_YETI-LEGENDARY", "Lets you survive in Necron's Armor", profile -> profile.pet("Baby Yeti", "legendary"))),
+					of("T", goal(6, "Ankylosaurus pet", "", "bin:PET-ANKYLOSAURUS-LEGENDARY", TANK_PET, profile -> profile.pet("Ankylosaurus", "legendary"))),
 					of("BATH", item(6, "Terminator", "Enderman Slayer 7, Catacombs 27", "bin:TERMINATOR", TERM_GIVES, "terminator")),
 					of("BATM", item(6, "Gyrokinetic Wand", "Enderman Slayer 6", "bin:GYROKINETIC_WAND", "Pulls mobs together, for Master Mode 4 to 6", "gyrokinetic wand")),
 					item(6, "Spirit Mask", "Master Mode 4, Catacombs 15", "bin:SPIRIT_MASK", "Saves you from one more death", "spirit mask"),
@@ -447,7 +373,7 @@ final class NextBest {
 			Stream.of(item(6, "Fire Freeze Staff", "", "5 Spell Powder from Mage Outlaws, 20 Wither Souls, a stick", "Freezes the Professor on Master Mode 3", "fire freeze staff"),
 					GOLDEN_HEAD,
 					of("H", item(6, "Bonemerang", "Floor 4", "5 Spirit Bones, 10 Enchanted Bone Blocks, 15 Enchanted String", "Stuns Thorn on Master Mode 4. That is the Healer's job", "bonemerang", "tribal spear")),
-					of("T", goal(6, "Baby Yeti pet, legendary", "", "From Yetis you fish up at Jerry's Workshop", "Lets you survive in Necron's Armor", profile -> profile.pet("Baby Yeti", "legendary"))),
+					of("T", goal(6, "Ankylosaurus pet", "", "Forge it at HOTM 7: 1 Clubbed Fossil, 1 Flawless Opal", TANK_PET, profile -> profile.pet("Ankylosaurus", "legendary"))),
 					of("BATH", item(6, "Terminator", "Enderman Slayer 7", "1 Judgement Core, 3 Null Blades, 128 Tarantula Silk, 8 Tessellated Ender Pearls, 4 Braided Griffin Feathers", TERM_GIVES, "terminator")),
 					of("BATM", item(6, "Gyrokinetic Wand", "Enderman Slayer 6", "96 Null Ovoids, 30 Enchanted Eyes of Ender, 30 Enchanted Blaze Rods", "Pulls mobs together, for Master Mode 4 to 6", "gyrokinetic wand")),
 					item(6, "Spirit Mask", "Master Mode 4, Catacombs 15", "Obsidian Chest on Master Mode 4, about 1 in 289. 15M coins to take", "Saves you from one more death", "spirit mask"),
@@ -458,11 +384,13 @@ final class NextBest {
 
 	// ---- The page ----
 
-	static List<Goal> goals(Skill skill, boolean ironman, int playedClass) {
-		String letter = CLASSES.get(playedClass).substring(0, 1);
+	/** @param choice the button: a place in {@link #CLASSES} for dungeons, in {@link Fight} for combat */
+	static List<Goal> goals(Skill skill, boolean ironman, int choice) {
+		if (skill == Skill.COMBAT) return Fight.values()[choice].goals(ironman);
+		String letter = CLASSES.get(choice).substring(0, 1);
 		return (switch (skill) {
 			case FORAGING -> ironman ? FORAGING_IRONMAN : FORAGING_NORMAL;
-			case COMBAT -> ironman ? COMBAT_IRONMAN : COMBAT_NORMAL;
+			case COMBAT -> throw new IllegalStateException();
 			case DUNGEONS -> ironman ? DUNGEONS_IRONMAN : DUNGEONS_NORMAL;
 			case MASTER -> ironman ? MASTER_IRONMAN : MASTER_NORMAL;
 		}).stream().filter(goal -> goal.classes.isEmpty() || goal.classes.contains(letter)).toList();
@@ -473,9 +401,9 @@ final class NextBest {
 	 *
 	 * @param slayer the level of a slayer, or -1 if it is not known
 	 */
-	static List<Goal> missing(Skill skill, Profile profile, int playedClass, ToIntFunction<String> slayer) {
+	static List<Goal> missing(Skill skill, Profile profile, int choice, ToIntFunction<String> slayer) {
 		List<Goal> open = new ArrayList<>(), locked = new ArrayList<>();
-		for (Goal goal : goals(skill, profile.ironman, playedClass)) if (!goal.done.test(profile)) (locked(goal, slayer) ? locked : open).add(goal);
+		for (Goal goal : goals(skill, profile.ironman, choice)) if (!goal.done.test(profile)) (locked(goal, slayer) ? locked : open).add(goal);
 		open.addAll(locked);
 		return open;
 	}
@@ -492,8 +420,8 @@ final class NextBest {
 	 *
 	 * @param title the name of a step of the guide
 	 */
-	static String page(Skill skill, Profile profile, int playedClass, ToIntFunction<String> slayer, Prices prices, Function<Integer, String> title) {
-		List<Goal> missing = missing(skill, profile, playedClass, slayer);
+	static String page(Skill skill, Profile profile, int choice, ToIntFunction<String> slayer, Prices prices, Function<Integer, String> title) {
+		List<Goal> missing = missing(skill, profile, choice, slayer);
 		StringBuilder page = new StringBuilder();
 		if (!profile.inventoryOpen) {
 			page.append("> [!warning] SkyCrypt can't see your items\n> Turn on the inventory API in SkyBlock: menu, Settings, Personal, API Settings.\n\n");
@@ -504,7 +432,7 @@ final class NextBest {
 			page.append("## Next upgrade: ").append(next.name).append("\n\n> **").append(next.hasPrice() ? "Costs" : "How").append(":** ").append(cost(next))
 					.append(money(next, profile, prices)).append("\n");
 			if (!next.needs.isEmpty()) page.append("> **You need:** ").append(next.needs).append("\n");
-			page.append("> **Gives:** ").append(next.gives).append("\n> **From the guide:** ").append(title.apply(next.step)).append("\n\n");
+			page.append("> **Gives:** ").append(next.gives).append("\n> **From the guide:** ").append(next.step == 0 ? Fight.values()[choice].note : title.apply(next.step)).append("\n\n");
 		}
 		if (missing.size() > 1) {
 			page.append("## After that\n\n| Upgrade | You need | ").append(profile.ironman ? "How" : "Costs").append(" | Gives |\n| --- | --- | --- | --- |\n");
@@ -513,9 +441,9 @@ final class NextBest {
 			}
 			page.append("\n");
 		}
-		int all = goals(skill, profile.ironman, playedClass).size();
+		int all = goals(skill, profile.ironman, choice).size();
 		return page.append("You have **").append(all - missing.size()).append(" of ").append(all).append("** things on this list.\n\n")
-				.append("> [!info] The mod can't see\n> ").append(skill.unseen).append("\n\n").toString();
+				.append("> [!info] The mod can't see\n> ").append(skill == Skill.COMBAT ? Fight.values()[choice].unseen : skill.unseen).append("\n\n").toString();
 	}
 
 	private static String cost(Goal goal) {

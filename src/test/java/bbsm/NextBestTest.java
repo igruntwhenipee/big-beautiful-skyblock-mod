@@ -28,9 +28,26 @@ class NextBestTest {
 		return NextBest.missing(skill, gear.anyProfile(false), playedClass, slayer).stream().map(Goal::name).toList();
 	}
 
+	private List<String> combat(Fight fight) {
+		return missing(Skill.COMBAT, fight.ordinal(), UNKNOWN);
+	}
+
+	/** Every fight without a step has its own note, and dungeons no longer send Tanks after a pet that lost its shield. */
+	@Test
+	void everyFightHasItsNote() {
+		for (Fight fight : Fight.values()) {
+			assertEquals(fight.note == null, fight.goals(false).getFirst().step() > 0, fight.title);
+			if (fight.note != null) assertTrue(Files.exists(Path.of("src/main/resources/combat", fight.note + ".md")), fight.note);
+		}
+		List<String> tank = missing(Skill.MASTER, TANK, UNKNOWN);
+		assertTrue(tank.contains("Ankylosaurus pet") && !tank.toString().contains("Yeti"), tank.toString());
+		String page = NextBest.page(Skill.COMBAT, gear.anyProfile(false), Fight.DIANA.ordinal(), UNKNOWN, new Prices(), step -> "Step " + step);
+		assertTrue(page.contains("**From the guide:** Extra - Diana") && page.contains("Taming level"), page);
+	}
+
 	@Test
 	void everyListFollowsItsGuide() throws IOException {
-		for (Skill skill : Skill.values()) for (boolean ironman : new boolean[] {false, true}) for (int i = 0; i < NextBest.CLASSES.size(); i++) {
+		for (Skill skill : Skill.values()) for (boolean ironman : new boolean[] {false, true}) for (int i = 0; i < (skill == Skill.COMBAT ? Fight.values() : NextBest.CLASSES.toArray()).length; i++) {
 			Path folder = Path.of("src/main/resources", Config.GUIDES.get(skill.guide));
 			List<String> steps;
 			try (Stream<Path> files = Files.walk(folder)) {
@@ -38,9 +55,9 @@ class NextBestTest {
 			}
 			List<Goal> goals = NextBest.goals(skill, ironman, i);
 			assertEquals(goals.size(), new HashSet<>(goals.stream().map(Goal::name).toList()).size(), "Twice in " + skill);
-			int last = 1;
+			int last = 0;
 			for (Goal goal : goals) {
-				assertTrue(steps.contains("Step " + goal.step()), skill + ": " + goal.name() + ", step " + goal.step());
+				assertTrue(steps.contains(goal.step() == 0 ? "Extra" : "Step " + goal.step()), skill + ": " + goal.name() + ", step " + goal.step());
 				assertTrue(goal.step() >= last, goal.name() + " is out of order");
 				last = goal.step();
 				assertFalse(ironman && goal.hasPrice(), goal.name() + " can't be bought on Ironman");
@@ -51,12 +68,15 @@ class NextBestTest {
 
 	@Test
 	void neverAsksForSomethingWorseThanWhatYouHave() {
-		assertEquals("Undead Sword", missing(Skill.COMBAT, BERSERK, UNKNOWN).getFirst());
-		own("Heroic Reaper Falchion", "Atomsplit Katana \u272a", "Wand of Atonement", "Pyrochaos Dagger", "Mawdredge Dagger", "Mastiff Crown", "Mastiff Chestplate", "Mastiff Leggings");
-		List<String> combat = missing(Skill.COMBAT, BERSERK, UNKNOWN);
-		for (String done : List.of("Undead Sword", "Revenant Falchion", "Reaper Falchion", "Wand of Healing", "Wand of Mending", "Voidwalker Katana", "Vorpal Katana",
-				"Firedust and Twilight Dagger", "Kindlebane and Mawdredge Dagger")) assertFalse(combat.contains(done), done);
-		assertTrue(combat.containsAll(List.of("Mastiff Armor", "Pyrochaos and Deathripper Dagger", "Halberd of the Shredded")), combat.toString());
+		assertEquals("Undead Sword", combat(Fight.ZOMBIE).getFirst());
+		own("Heroic Reaper Falchion", "Atomsplit Katana \u272a", "Wand of Atonement", "Pyrochaos Dagger", "Mawdredge Dagger", "Mastiff Crown", "Mastiff Chestplate", "Mastiff Leggings",
+				"Ancient Fiery Crimson Chestplate", "Ancient Burning Crimson Leggings", "Ancient Infernal Crimson Boots");
+		assertEquals(List.of("Ankylosaurus pet", "Halberd of the Shredded", "Warden Helmet"), combat(Fight.ZOMBIE));
+		List<String> enderman = combat(Fight.ENDERMAN), blaze = combat(Fight.BLAZE);
+		for (String done : List.of("Voidwalker Katana", "Vorpal Katana", "Final Destination Armor", "Wand of Healing", "Burning Crimson Armor")) assertFalse(enderman.contains(done), done);
+		for (String done : List.of("Firedust and Twilight Dagger", "Kindlebane and Mawdredge Dagger", "Crimson Armor", "Burning Crimson Armor")) assertFalse(blaze.contains(done), done);
+		assertTrue(blaze.contains("Pyrochaos and Deathripper Dagger") && blaze.contains("Fiery Crimson Armor"), blaze.toString());
+		assertTrue(combat(Fight.WOLF).contains("Mastiff Armor"));
 
 		own("Withered Hyperion \u272a\u272a\u272a\u272a\u272a", "Storm's Helmet", "Storm's Chestplate", "Storm's Leggings", "Storm's Boots");
 		List<String> mage = missing(Skill.DUNGEONS, MAGE, UNKNOWN);
@@ -76,9 +96,9 @@ class NextBestTest {
 				assertFalse(left.contains(done), NextBest.CLASSES.get(i) + ": " + done);
 			assertEquals(i != MAGE, left.contains("Adaptive Belt"));
 		}
-		List<String> combat = missing(Skill.COMBAT, BERSERK, UNKNOWN);
-		for (String done : List.of("Recluse Fang", "Tarantula Fang", "Edible Mace", "Shaman Sword", "Mastiff Armor", "Tarantula Helmet")) assertFalse(combat.contains(done), done);
-		assertTrue(combat.contains("Voidwalker Katana"));
+		List<String> small = Stream.of(Fight.SPIDER, Fight.WOLF).flatMap(fight -> combat(fight).stream()).toList();
+		for (String done : List.of("Recluse Fang", "Tarantula Fang", "Edible Mace", "Shaman Sword", "Mastiff Armor", "Tarantula Helmet")) assertFalse(small.contains(done), done);
+		assertTrue(small.containsAll(List.of("Scorpion Foil", "Pooch Sword")) && combat(Fight.ENDERMAN).contains("Voidwalker Katana"));
 	}
 
 	/** The menu scrolls, and the core is not on the first screen. */
@@ -132,8 +152,8 @@ class NextBestTest {
 	@Test
 	void putsWhatIsLockedBehindTheRest() {
 		own("Undead Sword");
-		assertEquals("Wand of Healing", missing(Skill.COMBAT, BERSERK, UNKNOWN).getFirst());
-		List<String> locked = missing(Skill.COMBAT, BERSERK, name -> name.equals("Zombie") ? 0 : 9);
+		assertEquals("Wand of Healing", combat(Fight.ZOMBIE).getFirst());
+		List<String> locked = missing(Skill.COMBAT, Fight.ZOMBIE.ordinal(), name -> name.equals("Zombie") ? 0 : 9);
 		assertEquals("Strong Dragon Armor", locked.getFirst());
 		assertEquals(List.of("Wand of Healing", "Revenant Falchion"), locked.subList(locked.indexOf("Wand of Healing"), locked.indexOf("Wand of Healing") + 2));
 	}
@@ -161,7 +181,7 @@ class NextBestTest {
 		String page = new LiveNote(NextBest.page(Skill.COMBAT, gear.anyProfile(false), BERSERK, UNKNOWN, prices, step -> "Step " + step), prices).text;
 		assertTrue(page.contains("## Next upgrade: Undead Sword") && page.contains("**From the guide:** Step 1") && page.contains("| Wand of Healing | Zombie Slayer 1 | 69k |"), page);
 		assertFalse(page.contains("%%"), page);
-		assertEquals(List.of("Stats & Equipment"), gear.toOpen(Skill.COMBAT.menus).stream().map(line -> line.replaceAll("\\*\\*(.*)\\*\\*.*", "$1")).toList());
+		assertEquals(List.of("Stats & Equipment", "Pets"), gear.toOpen(Skill.COMBAT.menus).stream().map(line -> line.replaceAll("\\*\\*(.*)\\*\\*.*", "$1")).toList());
 		assertFalse(gear.toOpen(Skill.FORAGING.menus).toString().contains("Heart of the Mountain"));
 	}
 }

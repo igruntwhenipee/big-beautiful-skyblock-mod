@@ -364,6 +364,7 @@ final class GuideView {
 			floors("Master Mode", "M1 to M7", (width + GAP) / 2, true);
 			height += FLOORS_HEIGHT + GAP;
 		}
+		if (opened == Skill.COMBAT) fights();
 		if (!fromSkyCrypt) {
 			profile("Normal", 0, false);
 			profile("Ironman", (width + GAP) / 2, true);
@@ -386,7 +387,7 @@ final class GuideView {
 		}
 		if (profile != null) {
 			note = new LiveNote(skill == null ? Upgrades.page(profile, money.prices, step -> step(step, profile.ironman))
-					: NextBest.page(skill, profile, settings.upgradeClass, this::slayerLevel, money.prices, step -> step(step, profile.ironman)), money.prices);
+					: NextBest.page(skill, profile, skill == Skill.COMBAT ? settings.upgradeFight : settings.upgradeClass, this::slayerLevel, money.prices, step -> step(step, profile.ironman)), money.prices);
 			layOutPage(GuideText.read(note.text));
 		}
 		if (skill == null) {
@@ -432,6 +433,23 @@ final class GuideView {
 			settings.upgradeMaster = master;
 			turned.run();
 		}));
+	}
+
+	/** The buttons above the combat upgrades, one for each thing to fight. */
+	private void fights() {
+		int columns = 4, buttonWidth = (width - GAP * (columns - 1)) / columns;
+		for (Fight fight : Fight.values()) {
+			int i = fight.ordinal();
+			pieces.add(new Piece(i % columns * (buttonWidth + GAP), height + i / columns * PROFILE_HEIGHT, buttonWidth, PROFILE_HEIGHT - GAP, (graphics, x, y, hovered) -> {
+				boolean chosen = settings.upgradeFight == i;
+				Look.frame(graphics, x, y, buttonWidth, PROFILE_HEIGHT - GAP, Look.MEDIUM, chosen ? Look.CONTROL : hovered ? Look.CARD_HOVER : Look.CARD, chosen ? Look.first() : Look.CARD_EDGE);
+				Look.centered(graphics, fight.title, x + buttonWidth / 2, y + (PROFILE_HEIGHT - GAP - 8) / 2, chosen ? Look.first() : hovered ? Look.TEXT : Look.SOFT, true);
+			}, () -> {
+				settings.upgradeFight = i;
+				turned.run();
+			}));
+		}
+		height += (Fight.values().length + columns - 1) / columns * PROFILE_HEIGHT + GAP;
 	}
 
 	/** One of the two buttons above the list. */

@@ -20,7 +20,7 @@ A master floor counts as **two** normal runs for the boss collection. You need a
 | **Boots** | Maxor's | Storm's |
 | **Weapon** | Terminator | Hyperion, later a Dark Claymore |
 
-- **Almost nobody wears Goldor's Armor here.** A Tank has to clear rooms, too. In Necron's Armor take a legendary **Baby Yeti** pet for the boss.
+- **Almost nobody wears Goldor's Armor here.** A Tank has to clear rooms, too. The best Tank pet is the **Ankylosaurus**. The Baby Yeti lost its shield, don't buy it any more.
 - A **Skeleton Master Chestplate** does a bit less damage, but your special arrows never run out.
 - No head yet? Wear a Spirit Mask or Necron's Helmet.
 - The **Dungeon Next Best Upgrade** tab has a **Master Mode** button. It tells you what to get next.

@@ -1,3 +1,11 @@
+## 1.26.0
+
+- **Combat upgrades: pick what you want to fight.** 8 buttons: Zombie, Spider, Wolf, Enderman, Blaze, Diana, Dragons and Kuudra. Each one has its own list for Normal and Ironman
+- **More than slayer swords:** the lists now have the armor, helmets, pets, belts, cloaks and gloves that players use, like Crimson Armor, Warden Helmet and the Ankylosaurus pet
+- **The Combat Guide** has new pages for Diana, Ender Dragons and Kuudra
+- **Fixed for Tanks:** the Baby Yeti pet lost its shield, so the mod no longer tells you to buy it. The Ankylosaurus is the best Tank pet now
+- **Fixed numbers:** the Pooch Sword does 150% more damage to wolves, not 200%. The Mana Flux orb costs 16 Golden Teeth, not 32
+
 ## 1.25.0
 
 - **Dungeon upgrades have two big buttons now: Regular and Master Mode.** Each one has its own list for Normal and Ironman

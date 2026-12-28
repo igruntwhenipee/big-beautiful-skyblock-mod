@@ -15,7 +15,7 @@ Arrows and abilities do nothing to this boss, at any tier. Hit it with a sword.
 | **Aspect of the End** | 700k%%=bin:ASPECT_OF_THE_END%% | nothing | Enough for tier 1 |
 | **Edible Mace** | 500k%%=bin:EDIBLE_MACE%% | Wolf Slayer 2 | 50% more damage, 20% less damage taken |
 | **Shaman Sword** | 1.4M%%=bin:SHAMAN_SWORD%% | Wolf Slayer 4 | 100% more, 30 Combat Wisdom |
-| **Pooch Sword** | 31.7M%%=bin:POOCH_SWORD%% | Wolf Slayer 6 | 200% more, 45 Combat Wisdom |
+| **Pooch Sword** | 31.7M%%=bin:POOCH_SWORD%% | Wolf Slayer 6 | 150% more, 45 Combat Wisdom. The same again in Mastiff Armor |
 
 ## 2. Get armor and healing
 

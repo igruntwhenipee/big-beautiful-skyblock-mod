@@ -14,7 +14,7 @@ Arrows and abilities do nothing to this boss, at any tier. Hit it with a sword.
 | **Aspect of the End** | 32 Enchanted Eyes of Ender, 1 Enchanted Diamond, at Ender Pearl VIII | Enough for tier 1. So is a Super Cleaver |
 | **Edible Mace**, Wolf Slayer 2 | 32 Wolf Teeth, 18 Enchanted Raw Mutton | 50% more damage, 20% less damage taken |
 | **Shaman Sword**, Wolf Slayer 4 | Edible Mace, 2 Golden Teeth, 64 Enchanted Iron | 100% more, 30 Combat Wisdom |
-| **Pooch Sword**, Wolf Slayer 6 | Shaman Sword, 64 Golden Teeth, 32 Figstone, **2 Grizzly Salmon** | 200% more, 45 Combat Wisdom |
+| **Pooch Sword**, Wolf Slayer 6 | Shaman Sword, 64 Golden Teeth, 32 Figstone, **2 Grizzly Salmon** | 150% more, 45 Combat Wisdom. The same again in Mastiff Armor |
 
 - **Golden Tooth:** 128 Wolf Teeth and 32 Enchanted Gold.
 - **Grizzly Salmon** is 1 in 1,000 from tier 4. So the **Shaman Sword** is your sword for a long time.
@@ -26,7 +26,7 @@ Arrows and abilities do nothing to this boss, at any tier. Hit it with a sword.
 | **Radiant Power Orb**, Wolf Slayer 2 | 16 Wolf Teeth, 8 Enchanted Emeralds | Do this first |
 | **Armor of the Pack**, Wolf Slayer 3 | Each piece: Growth Armor piece, 128 Wolf Teeth, 64 Enchanted Raw Mutton | 512 teeth, 256 mutton, 384 Enchanted Dark Oak Logs |
 | **Mastiff Armor**, Wolf Slayer 5 | Each piece: Pack piece, 4 Golden Teeth, 64 Enchanted Fig Logs, 64 Enchanted Gold or Diamonds | 2,048 more teeth |
-| **Mana Flux Power Orb**, Wolf Slayer 4 | Radiant Power Orb, 32 Golden Teeth, 4 Enchanted Lapis Blocks | 4,096 teeth. After the armor |
+| **Mana Flux Power Orb**, Wolf Slayer 4 | Radiant Power Orb, 16 Golden Teeth, 4 Enchanted Lapis Blocks | 2,048 teeth. After the armor |
 
 - **Mastiff:** gold for the helmet and chestplate, diamonds for the leggings and boots.
 - The wolf swords hit even harder with a full Pack or Mastiff set.

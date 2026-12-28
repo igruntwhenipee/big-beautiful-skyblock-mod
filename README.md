@@ -20,7 +20,7 @@ A mining, foraging, combat and dungeons mod for Hypixel SkyBlock, for Minecraft 
 - **Pad timer:** counts down to the purple and the yellow pad in the Storm fight, on floor 7 and Master Mode 7.
 - **Fire Freeze timer:** when to use the Fire Freeze Staff on the Professor, on floor 3 and Master Mode 3.
 - **Simple terminals:** the terminals on floor 7 are all black, with only what you have to click in green. You click everything yourself.
-- **Upgrades:** the next best upgrade for mining, foraging, combat and dungeons, for Normal and Ironman. It looks at your gear and at the menus you open, and needs no API key.
+- **Upgrades:** the next best upgrade for mining, foraging, combat and dungeons, for Normal and Ironman. For combat you pick what you want to fight: zombies, spiders, wolves, endermen, blazes, Diana, dragons or Kuudra. It looks at your gear and at the menus you open, and needs no API key.
 - **Money per hour**, measured from what you really get.
 - **Best mithril or titanium block** in the Dwarven Mines.
 - A bar for your pickaxe ability, live prices, themes, colors and line styles.
